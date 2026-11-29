@@ -158,7 +158,7 @@ Server: Edge Function `app` v30 (payAtEnd), repo file in sync.
 When you add word cards, give each new card a date in its META entry: `"added": "YYYY-MM-DD"` (the day you add it).
 All pages share one rule (`tools/new_cards_first.py`, already applied to every page; `build_page.py` applies it to new ones):
 cards added in the last 14 days go first in Today while they are still new, and the Word cards box and the Today
-summary say "N new cards from our lessons — they come first. Practise them today and this week." (Russian on Russian pages).
+summary say "✨ N new cards to practise" (Russian on Russian pages). Anything longer goes in the focus of the week.
 Once a page has any `added` date, the old hand lists (`FIRST`, `NEW_FIRST`, `PROFILE.newFirst`) are ignored for this.
 A page's own new-cards line (Sabina's "New cards" pill, Olga's small-talk line, Jane's line) is kept, and the shared note is not added twice.
 Dated so far: Lilia's 13 and Maria's 11 cards (29 Nov).

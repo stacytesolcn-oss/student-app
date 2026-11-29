@@ -927,8 +927,8 @@ function newNote(){
   try{
     const n = newLeft().length, ru = /[а-яё]/i.test((($("pcCards")||{}).textContent||"") + ((($("cardsSummary")||{}).textContent)||""));
     const txt = ru
-      ? n+" "+(n%10===1&&n%100!==11 ? "новая карточка" : (n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)) ? "новые карточки" : "новых карточек")+" с наших уроков — они идут первыми. Потренируй их сегодня и на этой неделе."
-      : n+" new card"+(n>1?"s":"")+" from our lessons — "+(n>1?"they come":"it comes")+" first. Practise "+(n>1?"them":"it")+" today and this week.";
+      ? n+" "+(n%10===1&&n%100!==11 ? "новая карточка" : (n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)) ? "новые карточки" : "новых карточек")+" для практики"
+      : n+" new card"+(n>1?"s":"")+" to practise";
     ["pcCards","cardsSummary"].forEach(id=>{
       const el = $(id); if(!el) return;
       el.querySelectorAll(".newnote").forEach(x=>x.remove());
