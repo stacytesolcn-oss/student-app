@@ -259,5 +259,11 @@ s, n = _re.subn(r"""'<a class="open" href="'\+esc\(h\.url\)\+'" target="_blank" 
 if n and "const hwHref" not in s:
     s = s.replace(INAPP, INAPP + "\n" + HWHREF, 1) if INAPP in s else s.replace("function renderHomework", INAPP + "\n" + HWHREF + "\nfunction renderHomework", 1)
 if "esc(h.url)+'\" target=\"_blank\"" in s: print("WARNING: a homework link still opens in a new window — check it")
+# 7) shared "new cards first" rule (Nov 29, 2026): cards with META.added in the last 14 days come first, box says so
 open(out, "w", encoding="utf-8").write(s)
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from new_cards_first import patch as _ncf
+_ncf(out)
+s = open(out, encoding="utf-8").read()
 print("ok", len(s))
