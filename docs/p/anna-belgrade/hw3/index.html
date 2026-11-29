@@ -140,16 +140,27 @@
   ];
 
   /* Task 2: situation + person + keywords → her sentence */
+  /* Task 2A: guided discovery (who does what, word order, me/him/her) */
+  const DQ = [
+    {s:"I want Michael to buy some bread.", q:"Who wants?", o:["I (Anna)","Michael"], a:0},
+    {s:"I want Michael to buy some bread.", q:"Who buys the bread?", o:["I (Anna)","Michael"], a:1},
+    {s:"The salon wanted me to pay for the fix.", q:"Who wanted?", o:["the salon","me (Anna)"], a:0},
+    {s:"The salon wanted me to pay for the fix.", q:"Who pays?", o:["the salon","me (Anna)"], a:1}
+  ];
+  const ORDER = {tiles:["The salon","wanted","me","to","pay","for the fix","I"], a:[0,1,2,3,4,5], mix:[4,6,1,5,0,3,2]};
+  const PRON = [
+    {b:"Michael wants", o:["I","me"], a:1, m:"to call", o2:["he","him"], a2:1, e:"after my performance."},
+    {b:"My clients want", o:["I","me"], a:1, m:"to give", o2:["they","them"], a2:1, e:"exercises for their back."}
+  ];
   const WANT = [
-    {who:"The nail salon", sit:"Your nail broke after 8 days. The salon fixes it for free only in the first 7 days. What did they want?", kw:["the salon","pay for the fix"], ex:"The salon wanted me to pay for the fix."},
-    {who:"Christina", sit:"Christina is a coach. She asked you about your mobility lessons for her and her girls. What did she want?", kw:["Christina","teach","mobility lessons","her and her girls"], ex:"Christina wanted me to teach mobility lessons for her and her girls."},
-    {who:"A new client", sit:"A Serbian man asked you for training sessions, but in English. What did he want?", kw:["a man","give","training sessions in English"], ex:"A Serbian man wanted me to give him training sessions in English."},
-    {who:"Your client", sit:"Your client has pain in her lower back. She asks you for some exercises she can do at home. What does she want?", kw:["my client","give","exercises for her lower back"], ex:"My client wants me to give her exercises for her lower back."},
+    {who:"Christina", sit:"Christina is a coach. She asked you about your mobility lessons for her and her girls. What did she want?", kw:["Christina","teach her and her girls","mobility lessons"], ex:"Christina wanted me to teach her and her girls mobility lessons."},
+    {who:"A new client", sit:"A Serbian man asked you for training sessions, but in English. What did he want?", kw:["a Serbian man","give him","training sessions in English"], ex:"A Serbian man wanted me to give him training sessions in English."},
+    {who:"Your client", sit:"Your client has pain in her lower back. She asks you for some exercises she can do at home. What does she want?", kw:["my client","give her","exercises for her lower back"], ex:"My client wants me to give her exercises for her lower back."},
     {who:"The girls", sit:"Who booked the studio in Hungary? You did! Why? What did the girls want?", kw:["the girls","book","the studio"], ex:"The girls wanted me to book the studio."},
     {who:"Michael", sit:"Michael will be in Belgrade on Saturday. What do you want him to do?", kw:["I want Michael","text","call","root for me"], ex:"I want Michael to root for me. I want him to text me before my performance."}
   ];
   const OPEN = [
-    {q:"Your trip to Hungary: who booked the apartment? Who is driving? Who will take videos? What did the girls (or Tanya) want you to do?"},
+    {q:"Your trip to Hungary: who booked the apartment? Who is driving? Who will take videos of your performance? What do you want Tanya or Christina to do? What did the girls want you to do?", voice:true},
     {q:"Your clients and students: what do they usually want you to do? (For example in a mobility class.)"}
   ];
 
@@ -167,7 +178,10 @@
   const S = {
     step:0,
     s: SENT.map(()=>({tries:[],ok:false,done:false,val:"",ftries:[],fok:false,fdone:false})),
-    look:{tries:[],ok:false,done:false},
+    dq: DQ.map(()=>({tries:[],ok:false,done:false})),
+    ord:{order:[],tries:[],ok:false,done:false},
+    pr: PRON.map(()=>({t1:[],t2:[],ok1:false,ok2:false,d1:false,d2:false})),
+    ovoice:false,
     w: WANT.map(()=>({val:"",shown:false})),
     o: OPEN.map(()=>""),
     plan:"", voice:false, used:[], feel:""
@@ -245,23 +259,74 @@
 
   /* ================= TASK 2 ================= */
   function t2(app){
-    hwHead(app,2,"Who wanted me to do what?","On Friday you said: <b>“They wanted me to pay.”</b> Let's practise this with real people from your life.");
-    /* quick noticing */
-    const lk=el("div","q");
-    lk.append(el("div","then","<p><b>I want Michael to buy</b> some bread.</p><p><b>The salon wanted me to pay</b> for the fix.</p>"));
-    lk.append(el("div","prompt","Look at the second sentence. Who pays?"));
-    const st=S.look; const opts=["the salon","me (Anna)"]; const wrap=el("div","opts row");
-    opts.forEach((t,j)=>{ const b=el("button","opt"); b.textContent=t;
-      if(st.done){ b.disabled=true; if(j===1)b.classList.add("correct"); else if(st.tries.indexOf(t)>-1)b.classList.add("wrong"); }
-      else if(st.tries.indexOf(t)>-1){ b.disabled=true; b.classList.add("wrong"); }
-      b.onclick=()=>{ if(st.done||locked())return; st.tries.push(t); if(j===1){st.ok=true;st.done=true;} else if(st.tries.length>=2)st.done=true; render(); };
-      wrap.append(b); });
-    lk.append(wrap);
-    if(st.done) lk.append(el("div","fb "+(st.ok?"ok":"no"), (st.ok?"✓ Yes! ":"✗ It's me, Anna. ")+"The salon wants, but <b>I</b> pay. So: <b>want + person + to + verb</b>: wanted <u>me</u> to pay, wants <u>her</u> to teach."));
-    else if(st.tries.length) lk.append(el("div","fb no","Not quite. Who gives the money?"));
-    app.append(lk);
+    hwHead(app,2,"Who wanted me to do what?","On Friday you said: <b>“They wanted me to pay.”</b> First, let's look at how this works. Then you'll make sentences about real people from your life.");
+    /* Part A · discover the pattern */
+    app.append(el("div","sub","Part A · Who does what?"));
+    DQ.forEach((it,i)=>{
+      if(i>0 && !S.dq[i-1].done) return;            /* one question at a time */
+      const q=el("div","q");
+      if(i===0||DQ[i-1].s!==it.s) q.append(el("div","then",`<p><b>${esc(it.s)}</b></p>`));
+      q.append(el("div","prompt",esc(it.q)));
+      mcq(q,it.o,it.a,S.dq[i]);
+      if(S.dq[i].done) q.append(el("div","fb "+(S.dq[i].ok?"ok":"no"),(S.dq[i].ok?"✓ ":"✗ ")+it.o[it.a]+"."));
+      app.append(q);
+    });
+    if(S.dq.every(d=>d.done)){
+      app.append(el("div","then","<p>So <b>two people</b> are in one sentence: one person <b>wants</b>, another person <b>does</b> the action.</p><p>The salon <b>wanted</b> → <b>me</b> → <b>to pay</b>.</p>"));
 
-    app.append(el("div","sub","Now you: make a sentence for each situation"));
+      /* Part A2 · word order */
+      app.append(el("div","sub","Build the sentence"));
+      const q=el("div","q"); const st=S.ord; const T=ORDER.tiles;
+      q.append(el("div","prompt","Tap the parts in the right order. One part is extra!"));
+      const built=el("div","built");
+      st.order.forEach((ti,pos)=>{ const b=el("button","tile in"); b.textContent=T[ti];
+        b.onclick=()=>{ if(st.done||locked())return; st.order.splice(pos,1); render(); }; built.append(b); });
+      q.append(built);
+      if(!st.done){
+        const pool=el("div","tiles");
+        ORDER.mix.forEach(ti=>{ if(st.order.indexOf(ti)>-1)return; const b=el("button","tile"); b.textContent=T[ti];
+          b.onclick=()=>{ if(locked())return; st.order.push(ti); render(); }; pool.append(b); });
+        q.append(pool);
+        if(st.order.length>=ORDER.a.length){
+          const c=el("button","btn sec small","Check"); c.style.marginTop="8px";
+          c.onclick=()=>{ if(locked())return; st.tries.push(st.order.map(t=>T[t]).join(" "));
+            if(st.order.length===ORDER.a.length && st.order.every((t,k)=>t===ORDER.a[k])){st.ok=true;st.done=true;}
+            else if(st.tries.length>=2){st.done=true; st.order=ORDER.a.slice();}
+            else st.order=[];
+            render(); };
+          q.append(c);
+        }
+        if(st.tries.length) q.append(el("div","fb no","Not quite. Who wanted? Then who pays? Try once more."));
+      } else q.append(el("div","fb "+(st.ok?"ok":"no"),(st.ok?"✓ Yes! ":"✗ Here is the right order. ")+"We don't say <i>wanted I</i> or <i>wanted to pay</i> here: <b>wanted me to pay</b>."));
+      app.append(q);
+
+      /* Part A3 · me / him / them */
+      if(st.done){
+        app.append(el("div","sub","I or me? He or him?"));
+        PRON.forEach((it,i)=>{
+          const p=S.pr[i]; const q=el("div","q");
+          const mk=(opts,a,tr,okk,dk)=>{ const w=el("span"); w.style.display="inline-flex"; w.style.gap="6px"; w.style.margin="0 4px";
+            opts.forEach((t,j)=>{ const b=el("button","opt"); b.style.minHeight="40px"; b.style.padding="6px 12px"; b.textContent=t;
+              if(p[dk]){ b.disabled=true; if(j===a)b.classList.add("correct"); else if(p[tr].indexOf(t)>-1)b.classList.add("wrong"); }
+              else if(p[tr].indexOf(t)>-1){ b.disabled=true; b.classList.add("wrong"); }
+              b.onclick=()=>{ if(p[dk]||locked())return; p[tr].push(t); if(j===a){p[okk]=true;p[dk]=true;} else if(p[tr].length>=2)p[dk]=true; render(); };
+              w.append(b); }); return w; };
+          const line=el("div","prompt"); line.style.lineHeight="2.4";
+          line.append(el("span","num",(i+1)+"."), document.createTextNode(it.b+" "), mk(it.o,it.a,"t1","ok1","d1"),
+            document.createTextNode(" "+it.m+" "), mk(it.o2,it.a2,"t2","ok2","d2"), document.createTextNode(" "+it.e));
+          q.append(line);
+          if(p.d1&&p.d2) q.append(el("div","fb "+(p.ok1&&p.ok2?"ok":"no"),(p.ok1&&p.ok2?"✓ ":"✗ ")+`${it.b} ${it.o[it.a]} ${it.m} ${it.o2[it.a2]} ${it.e}`));
+          app.append(q);
+        });
+        if(S.pr.every(p=>p.d1&&p.d2)){
+          app.append(el("div","stems","<div>want + me / him / her / them / Michael + to + verb</div>"));
+          app.append(el("div","then","<p>After <b>want</b> and after the verb we say <b>me, him, her, them</b> (not I, he, she, they): wanted <b>me</b> to give <b>him</b> lessons.</p>"));
+        }
+      }
+    }
+    if(!(S.dq.every(d=>d.done) && S.ord.done && S.pr.every(p=>p.d1&&p.d2))){ app.append(el("div","fb","Finish Part A to see Part B.")); return; }
+
+    app.append(el("div","sub","Part B · Now you: make a sentence for each situation"));
     app.append(el("div","stems","<div>___ wanted me to ___.</div><div>My client wants me to ___.</div><div>I want Michael to ___.</div>"));
     WANT.forEach((it,i)=>{
       const q=el("div","q"); const w=S.w[i];
@@ -270,22 +335,38 @@
       const ta=el("textarea"); ta.style.minHeight="64px"; ta.style.marginTop="8px"; ta.placeholder="Write your sentence"; ta.value=w.val; ta.disabled=locked();
       ta.oninput=()=>{ w.val=ta.value; HW.save(); }; q.append(ta);
       if(!w.shown){
-        const b=el("button","btn sec small","Done: show my example"); b.style.marginTop="8px";
+        const b=el("button","btn sec small","Check: show the correct sentence"); b.style.marginTop="8px";
         b.onclick=()=>{ if(locked())return; if(w.val.trim().length<6){ alertBox(q,"Write your sentence first."); return; } w.shown=true; render(); };
         q.append(b);
       } else {
         const good=usesWant(w.val);
         q.append(el("div","fb "+(good?"ok":"no"), good ? "✓ Nice, you used want + person + to." : "Check: do you have <b>want + me / him / her + to</b>?"));
-        q.append(el("div","then",`<p>My example: <b>${esc(it.ex)}</b></p>`));
+        q.append(el("div","then",`<p>Correct sentence: <b>${esc(it.ex)}</b></p>`));
       }
       app.append(q);
     });
-    app.append(el("div","sub","Your life: 2–3 sentences each"));
+    app.append(el("div","sub","Part C · Your life: 2–3 sentences each"));
     OPEN.forEach((it,i)=>{
       const q=el("div","q"); q.append(el("div","prompt",esc(it.q)));
       const ta=el("textarea"); ta.style.minHeight="80px"; ta.placeholder="Write here"; ta.value=S.o[i]; ta.disabled=locked();
-      ta.oninput=()=>{ S.o[i]=ta.value; HW.save(); }; q.append(ta); app.append(q);
+      ta.oninput=()=>{ S.o[i]=ta.value; HW.save(); }; q.append(ta);
+      if(it.voice){
+        q.append(el("p",null,"Or, if you prefer, record a <b>voice message</b> in Telegram about your trip instead of writing. <b>Don't read aloud.</b>"));
+        const c=el("label","check"); const cb=el("input"); cb.type="checkbox"; cb.checked=S.ovoice; cb.disabled=locked();
+        cb.onchange=()=>{ S.ovoice=cb.checked; HW.save(); }; c.append(cb, document.createTextNode("I sent a voice message about my trip")); q.append(c);
+      }
+      app.append(q);
     });
+  }
+  function mcq(box, opts, a, st){
+    const wrap=el("div","opts row");
+    opts.forEach((t,j)=>{ const b=el("button","opt"); b.textContent=t;
+      if(st.done){ b.disabled=true; if(j===a)b.classList.add("correct"); else if(st.tries.indexOf(t)>-1)b.classList.add("wrong"); }
+      else if(st.tries.indexOf(t)>-1){ b.disabled=true; b.classList.add("wrong"); }
+      b.onclick=()=>{ if(st.done||locked())return; st.tries.push(t); if(j===a){st.ok=true;st.done=true;} else if(st.tries.length>=2)st.done=true; render(); };
+      wrap.append(b); });
+    box.append(wrap);
+    if(!st.done && st.tries.length) box.append(el("div","fb no","Not quite. Try once more."));
   }
   function alertBox(q,t){ let f=q.querySelector(".fb.tmp"); if(!f){ f=el("div","fb no tmp"); q.append(f);} f.textContent=t; }
 
@@ -362,10 +443,14 @@
     });
     L.push("","Task 2 · Who wanted me to do what?");
     const n=S.w.filter(w=>usesWant(w.val)).length;
-    L.push(`Noticing (who pays?): ${S.look.tries.join(" → ")||"not done"}${S.look.done?(S.look.ok?" ✓":" ✗"):""}`);
+    L.push(`Who does what: ${S.dq.filter(d=>d.ok).length}/${DQ.length}`);
+    DQ.forEach((it,i)=>{ const d=S.dq[i]; L.push((d.done?(d.ok?"✓ ":"✗ "):"— ")+`${it.q} (${it.s}) → ${d.tries.join(" → ")||"not done"}`); });
+    L.push((S.ord.done?(S.ord.ok?"✓ ":"✗ "):"— ")+`Build the sentence → ${S.ord.tries.join(" | ")||"not done"}${S.ord.tries.length?" ("+tries(S.ord.tries.length)+")":""}`);
+    PRON.forEach((it,i)=>{ const p=S.pr[i]; const dn=p.d1&&p.d2; L.push((dn?(p.ok1&&p.ok2?"✓ ":"✗ "):"— ")+`${it.b} [${p.t1.join("→")||"?"}] ${it.m} [${p.t2.join("→")||"?"}] ${it.e}`); });
     L.push(`want + person + to in ${n}/${WANT.length} sentences`);
     WANT.forEach((it,i)=>{ const v=S.w[i].val.trim(); L.push((v?(usesWant(v)?"✓ ":"✗ "):"— ")+`${it.who}: ${v||"—"}`); });
     OPEN.forEach((it,i)=>L.push(`${i===0?"Trip":"Clients"}: ${S.o[i].trim()||"—"}`));
+    L.push(`Trip voice message: ${S.ovoice?"sent":"not ticked"}`);
     L.push("","Task 3 · Your sports story");
     L.push(`Plan: ${S.plan.trim()||"—"}`);
     L.push(`Voice message: ${S.voice?"sent":"not ticked"}`);
@@ -380,7 +465,10 @@
     if(typeof z.step==="number") S.step=z.step;
     const same=(k,n)=>Array.isArray(z[k])&&z[k].length===n;
     if(same("s",SENT.length)) S.s=z.s;
-    if(z.look&&Array.isArray(z.look.tries)) S.look=z.look;
+    if(same("dq",DQ.length)) S.dq=z.dq;
+    if(z.ord&&Array.isArray(z.ord.order)) S.ord=z.ord;
+    if(same("pr",PRON.length)) S.pr=z.pr;
+    S.ovoice=!!z.ovoice;
     if(same("w",WANT.length)) S.w=z.w;
     if(same("o",OPEN.length)) S.o=z.o;
     if(typeof z.plan==="string") S.plan=z.plan;
