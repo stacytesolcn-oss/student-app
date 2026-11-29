@@ -155,10 +155,10 @@
 
   /* Task 3: word bank */
   const BANK = {
-    "Sports": ["play volleyball","do competitive swimming","do pole sport","do stretching","do yoga","do functional training","take heels classes","do exotic","go to the gym","lift weights","teach mobility and recovery classes"],
+    "Sports": ["do sports","play volleyball","do competitive swimming","do pole sport","do stretching","do yoga","do functional training","take heels classes","do exotic","go to the gym","lift weights","teach mobility and recovery classes"],
     "When": ["when I was in primary school","when I was in middle school","when I was at school","when I was ___ years old","when I moved to Sweden","last summer","this summer"],
     "How long": ["for six years","for a year and a few months","since November","since January","all my life","on and off"],
-    "Useful": ["My first sport was ___.","After that, I ___.","I stopped because ___.","Now I ___."]
+    "Useful": ["After that, I ___.","I stopped because ___.","Now I ___."]
   };
 
   const STEPS = ["Right or wrong?","Who wanted me to do what?","Your sports story"];
@@ -294,7 +294,7 @@
     hwHead(app,3,"Your sports story","Tell me your whole sports story, from your first sport to now. First make a short plan with the words below, then record it.");
     const q=el("div","q");
     q.append(el("div","prompt","Think about it:"));
-    q.append(el("p",null,"What was your first sport? What did you do after that, and for how long? Why did you stop? What are you still doing now? What do you do on and off?"));
+    q.append(el("p",null,"When did you start doing sports? What did you do first, and after that, and for how long? Why did you stop? What are you still doing now? What do you do on and off?"));
     q.append(el("div","stems","<div>I started ___ing when ___.</div><div>I did ___ for ___ years. I stopped because ___.</div><div>I have been ___ing for / since ___.</div>"));
     q.append(el("p",null,"<b>Remember:</b> finished → <b>I did it for</b> five years · still now → <b>I have been doing it for / since</b> · not all the time → <b>on and off</b>."));
     app.append(q);
