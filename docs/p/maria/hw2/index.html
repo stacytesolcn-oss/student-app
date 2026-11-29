@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My week and my yoga story</title>
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FCFAF5; --ink:#231815; --muted:#6E5C52; --line:#E3D9C8;
+  --brown:#643A24; --on-brown:#F6F1E7; --butter:#F4DC96; --butter-soft:#FAF0CF;
+  --blue-soft:#E3EEF4; --sand:#CCBB9F; --sand-soft:#EDE4D4; --pink:#F1DEDA;
+  --ok:#2F6B3A; --ok-soft:#DCEBD8; --bad:#8A2A1E; --bad-soft:#F6DDD8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 80px}
+a.back{color:var(--brown);font-weight:600;text-decoration:none}
+header h1{font:700 26px/1.15 Georgia,"Times New Roman",serif;margin:10px 0 2px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.progress{display:flex;gap:6px;margin:14px 0 16px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.on{background:var(--brown)}
+.head{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.head .n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.head h2{font:700 21px/1.2 Georgia,serif;margin:2px 0 6px}
+.head p{margin:0;font-size:15px}
+.head p+p{margin-top:6px}
+.btn{font:700 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 18px;min-height:46px;background:var(--brown);color:var(--on-brown);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+/* step 1 */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.box{background:var(--card);border:2px solid var(--sand);border-radius:14px;padding:10px;min-height:86px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.box b{display:block;font:700 20px Georgia,serif;margin-bottom:4px}
+.box.armed{border-color:var(--brown);background:var(--butter-soft)}
+.box .got{display:block;font-size:14px;color:var(--ok)}
+.bank{background:var(--sand-soft);border-radius:14px;padding:12px}
+.bank .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px inherit;font-family:inherit;min-height:42px;padding:8px 12px;border-radius:999px;border:2px solid var(--sand);background:var(--card);color:var(--ink);cursor:pointer}
+.chip.sel{border-color:var(--brown);background:var(--brown);color:var(--on-brown)}
+.msg{min-height:24px;margin:10px 2px 0;font-size:15px}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+/* step 2 */
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.sent{line-height:2.5;font-size:17px}
+.gap{display:inline-block;vertical-align:middle}
+.gap input{font:500 16px inherit;font-family:inherit;width:var(--w);min-width:4ch;padding:5px 6px;border:2px solid var(--sand);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.gap input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gap input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14px;margin-top:4px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.link{background:none;border:0;padding:0;color:var(--brown);font:600 15px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+/* steps 3-4 */
+.stems{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.stems p{margin:0;font-weight:600}
+.stems p+p{margin-top:8px}
+.wb{background:var(--sand-soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.wb summary{font-weight:700;cursor:pointer}
+.wb .row{margin-top:8px}
+.wb .row span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.voice{background:var(--pink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.voice p{margin:0}
+label.chk{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+label.chk input{width:22px;height:22px}
+label.stem{display:block;font-weight:600;margin:12px 0 6px}
+textarea{width:100%;min-height:64px;font:16px/1.4 inherit;font-family:inherit;padding:10px;border:2px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+.hw-sent{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:12px;padding:12px 14px}
+.btn.primary{width:100%}
+
+/* hw2 */
+.zones{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);padding:6px 0 8px}
+.zone{background:var(--card);border:2px dashed var(--sand);border-radius:14px;padding:8px 6px;min-height:110px;max-height:200px;overflow-y:auto;cursor:pointer}
+.zone b{display:block;font:700 15px/1.15 Georgia,serif;margin-bottom:2px}
+.zone .it{display:block;font-size:12.5px;line-height:1.25;padding:4px 5px;margin-top:4px;border-radius:8px;background:var(--sand-soft);cursor:pointer}
+.zone.armed{border-color:var(--brown);background:var(--butter-soft)}
+.zone.over{border-style:solid;border-color:var(--brown);background:var(--butter)}
+.chip{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.drag{touch-action:none}
+.chip.used{opacity:.45}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.chip.lk{background:var(--butter-soft);border-color:var(--butter)}
+.chip.lk.sel{background:var(--brown);border-color:var(--brown);color:var(--on-brown)}
+.dragghost{position:fixed;z-index:120;pointer-events:none;transform:translate(-50%,-130%);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.tabs{display:flex;gap:8px;margin:6px 0 10px}
+.tabs .chip{flex:1;text-align:center}
+.ex{background:var(--butter-soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col{display:flex;flex-direction:column;gap:6px}
+.col .chip{border-radius:12px;text-align:left}
+.tl{position:relative;margin:4px 0 12px;padding-left:28px}
+.tl:before{content:"";position:absolute;left:10px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--sand)}
+.stop{position:relative;min-height:40px;margin-bottom:6px}
+.stop:before{content:"";position:absolute;left:-24px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--sand)}
+.stop.fill:before{background:var(--brown);border-color:var(--brown)}
+.stop .tbox{display:inline-block;padding:8px 12px;border-radius:12px;background:var(--butter-soft);font-size:15px}
+.stop.fill.edit .tbox{cursor:pointer}
+.stop.empty .tbox{background:transparent;border:2px dashed var(--sand);color:var(--muted)}
+.story{font-size:16px;line-height:1.85}
+.story mark{background:var(--butter);color:inherit;padding:0 3px;border-radius:4px}
+.slot{display:inline-block;min-width:4.5em;padding:0 6px;border-bottom:2px dashed var(--sand);border-radius:4px;cursor:pointer;color:var(--brown);font-weight:600}
+.slot.ok{background:var(--ok-soft);border-bottom-color:var(--ok);color:var(--ok)}
+.slot.bad{background:var(--bad-soft);border-bottom-color:var(--bad)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.fn{background:var(--card);border:2px dashed var(--sand);border-radius:12px;padding:6px 8px;min-height:56px;cursor:pointer}
+.fn b{display:block;font-size:15px}
+.fn span{display:block;font-size:13px;margin-top:3px;color:var(--ok)}
+.fn.armed{border-color:var(--brown);background:var(--butter-soft)}
+.stickbank{position:sticky;bottom:0;background:var(--bg);padding:8px 0 6px;border-top:1px solid var(--line);z-index:4}
+.part{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brown);margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../" data-hw-back>← My English</a>
+  <header>
+    <h1>My week and my yoga story</h1>
+    <p>Фразы с уроков 14, 21 и 28 ноября · в своём темпе, можно в несколько подходов</p>
+  </header>
+  <div class="progress" id="progress"></div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+/* ---------- data ---------- */
+const WHO = ["Me","My boyfriend","Someone I know"];
+const PHR = ["sleep in on weekends / days off","set the alarm for 7 a.m.","never set the alarm on weekends","fall asleep watching YouTube","wear earplugs","make breakfast","have breakfast at work","go to the gym two or three times a week","go to the gym before work","do yoga","go for long walks to recharge my batteries","come home late","work overtime","get paid for working overtime","work shifts","take extra shifts","work night shifts","work from home","talk to people all day","collect books","get itchy feet when I see photos of Bali","get itchy feet after three years in the same job"];
+const PEOPLE = [["Me","I …"],["My boyfriend","He …"],["Someone I know","My friend / My colleague …"]];
+const PAIRS = [["started doing yoga","about two years ago"],["tried","different kinds of yoga"],["wasn't ready","for some poses"],["hurt myself","doing Ashtanga"],["stopped doing yoga","for about a year"],["wanted to try","yoga again"],["found my studio","by accident"],["decided","to keep going"]];
+const RIGHT = [5,2,7,0,4,1,6,3];
+const TL = PAIRS.map(p => p.join(" "));
+const MIX = [3,6,0,5,1,7,2,4];
+const STORY = "I started doing yoga about two years ago. [At first], I tried different kinds of yoga: Hatha, Ashtanga and Vinyasa. In Ashtanga, I wasn't ready for some poses, [but] I did them [anyway], [because] everyone else was doing them. I hurt myself doing Ashtanga, [so] I stopped doing yoga for about a year. [About a year later], I wanted to try yoga again, but a different kind. I found my Jivamukti studio by accident, and it was a perfect match for me. Jivamukti combines old yoga traditions with modern music, and the classes are voice-led. [What I really liked about Jivamukti was] the careful guidance. My first teacher always made sure I didn't hurt myself. [That was important for me because] I was afraid of hurting myself again. [I also liked] the music. At the end of the class, she played very touching music, and sometimes I had tears in my eyes. I'm a very sensitive person, and the music really touched me. [So] I decided to keep going.";
+const SLOTS = [...STORY.matchAll(/\[(.+?)\]/g)].map(m => m[1]);
+const FN = ["Time","Contrast","Reason","Result","What I liked"];
+const LK = [["At first",0],["About a year later",0],["but",1],["anyway",1],["because",2],["That was important for me because",2],["so",3],["What I really liked about Jivamukti was",4],["I also liked",4]];
+const STEPS = 8;
+
+/* ---------- state ---------- */
+const S = {
+  step: 0,
+  zones: WHO.map(() => []), zlog: [],
+  mode1: "", text1: PEOPLE.map(() => ""), voice1: false,
+  match: PAIRS.map(() => ({tries: [], ok: false, shown: false})),
+  tl: [], tlTries: [], tlOk: false, tlShown: false,
+  mode2: "", tell1: "", voice2: false,
+  lk: LK.map(() => ({tries: [], ok: false, shown: false})),
+  slots: SLOTS.map(() => ({tries: [], ok: false, shown: false})),
+  picks: [], mode3: "", tell2: "", voice3: false
+};
+let armed = null, armL = null, armK = null, armB = null, flash = null;
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const low = s => String(s).toLowerCase();
+
+function hwHead(n, part, ttl, ps){
+  const h = el("div","head");
+  h.append(el("div","n", n ? "Часть "+part+" · шаг "+n+" из "+STEPS : "Готово"), el("h2","",ttl));
+  ps.forEach(p => h.append(el("p","",p)));
+  return h;
+}
+function nav(app){
+  const n = el("div","nav");
+  const b = el("button","btn ghost","← Назад"); b.onclick = () => go(S.step-1);
+  b.style.visibility = S.step ? "visible" : "hidden";
+  const f = el("button","btn", S.step === STEPS-1 ? "Завершить →" : "Дальше →"); f.onclick = () => go(S.step+1);
+  n.append(b, f); app.append(n);
+}
+function go(n){ S.step = Math.max(0, Math.min(STEPS, n)); armed = armL = armK = armB = null; flash = null; render(); window.scrollTo(0,0); }
+function msg(app, extra){ app.append(el("div","msg"+(flash?" "+flash[0]:""), flash ? esc(flash[1]) : (extra||""))); }
+function modePick(app, key){
+  const t = el("div","tabs");
+  [["text","Напишу"],["voice","Запишу голосовое"]].forEach(([m, x]) => { const b = el("button","chip"+(S[key]===m?" sel":""), x); b.onclick = () => { S[key] = m; render(); }; t.append(b); });
+  app.append(t);
+}
+function voiceTick(app, key, txt){
+  const v = el("div","voice"); v.innerHTML = "<p>"+txt+"</p>"; app.append(v);
+  const l = el("label","chk"); const c = document.createElement("input"); c.type = "checkbox"; c.checked = S[key];
+  c.onchange = () => { S[key] = c.checked; HW.save(); };
+  l.append(c, document.createTextNode("Я отправила голосовое")); app.append(l);
+}
+function textBox(app, key, ph, idx){
+  const t = document.createElement("textarea"); t.placeholder = ph; t.rows = 4;
+  t.value = idx == null ? S[key] : S[key][idx];
+  t.oninput = () => { if (idx == null) S[key] = t.value; else S[key][idx] = t.value; HW.save(); };
+  app.append(t);
+}
+function timeline(app, edit){
+  const t = el("div","tl");
+  TL.forEach((_, k) => { const i = edit ? S.tl[k] : k;
+    const s = el("div","stop"+(i!=null?" fill":" empty")+(edit?" edit":""));
+    const b = el("span","tbox", i!=null ? esc(TL[i]) : String(k+1));
+    if (edit && i!=null && !S.tlOk) b.onclick = () => { S.tl.splice(k,1); render(); };
+    s.append(b); t.append(s); });
+  app.append(t);
+}
+
+/* ---------- step 1: sort ---------- */
+function addTo(z, i){ if (!S.zones[z].includes(i)){ S.zones[z].push(i); S.zlog.push(PHR[i]+" → "+WHO[z]); } }
+function stepSort(app){
+  app.append(hwHead(1, 1, "Me, my boyfriend or someone I know?", [
+    "Перетащи каждую фразу в группу: про тебя, про твоего парня или про кого-то, кого ты знаешь. Можно и так: нажми на фразу, потом на группу.",
+    "Если фраза подходит двум людям, положи её в обе группы. Нажми на фразу в группе, чтобы её убрать."]));
+  const zs = el("div","zones");
+  WHO.forEach((w, z) => {
+    const d = el("div","zone"+(armed!=null?" armed":"")); d.dataset.z = z;
+    d.append(el("b","",esc(w)));
+    S.zones[z].forEach(i => { const it = el("span","it",esc(PHR[i])); it.onclick = e => { e.stopPropagation(); S.zones[z] = S.zones[z].filter(x => x !== i); S.zlog.push(PHR[i]+" ✕ "+WHO[z]); render(); }; d.append(it); });
+    d.onclick = () => { if (armed == null) return; addTo(z, armed); armed = null; render(); };
+    zs.append(d);
+  });
+  app.append(zs);
+  const used = new Set(S.zones.flat());
+  const bank = el("div","bank"); bank.append(el("div","lab","Фразы"));
+  const chips = el("div","chips");
+  PHR.forEach((t, i) => { const c = el("button","chip drag"+(armed===i?" sel":"")+(used.has(i)?" used":""), esc(t)); dragable(c, i); chips.append(c); });
+  bank.append(chips); app.append(bank);
+  const left = PHR.length - used.size;
+  app.append(el("div","msg"+(left?"":" ok"), left ? "Осталось фраз: "+left : "✓ Все фразы разложены. Нажми «Дальше»."));
+  nav(app);
+}
+function dragable(c, i){
+  let sx = 0, sy = 0, ghost = null, over = null, down = false;
+  c.addEventListener("pointerdown", e => { e.preventDefault(); down = true; sx = e.clientX; sy = e.clientY; ghost = null; try{ c.setPointerCapture(e.pointerId); }catch(_){} });
+  c.addEventListener("pointermove", e => {
+    if (!down) return;
+    if (!ghost && Math.hypot(e.clientX-sx, e.clientY-sy) > 8){ ghost = c.cloneNode(true); ghost.classList.add("dragghost","sel"); document.body.append(ghost); }
+    if (!ghost) return;
+    ghost.style.left = e.clientX+"px"; ghost.style.top = e.clientY+"px";
+    const t = document.elementFromPoint(e.clientX, e.clientY); const z = t && t.closest ? t.closest(".zone") : null;
+    if (over && over !== z) over.classList.remove("over");
+    over = z; if (z) z.classList.add("over");
+  });
+  const end = e => {
+    if (!down) return; down = false;
+    if (ghost){ ghost.remove(); ghost = null; if (over){ over.classList.remove("over"); addTo(+over.dataset.z, i); over = null; armed = null; render(); } return; }
+    if (e.type === "pointerup"){ armed = (armed === i ? null : i); render(); }
+  };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end);
+}
+
+/* ---------- step 2: three facts and a fib ---------- */
+function stepFib(app){
+  const h = hwHead(2, 1, "Three facts and a fib", [
+    "Расскажи о каждом человеке: 3 правдивых факта и 1 неправду. Возьми фразы из своих групп и добавь деталь: когда, как часто или почему.",
+    "Не говори, какое предложение неправда: я попробую угадать!"]);
+  h.append(el("div","ex","<b>Пример:</b> My boyfriend works shifts: two days on, two days off."));
+  app.append(h);
+  const mine = S.zones.map((z, i) => ({w: WHO[i], z})).filter(x => x.z.length);
+  if (mine.length){ const pl = el("div","wb"); pl.innerHTML = "<b>Твои группы</b>" + mine.map(x => '<div class="row"><span>'+esc(x.w)+'</span>'+x.z.map(i=>esc(PHR[i])).join(" · ")+'</div>').join(""); app.append(pl); }
+  modePick(app, "mode1");
+  if (S.mode1){ const tip = el("div","stems"); tip.append(el("p","","I <b>work</b> … → He <b>works</b> …"), el("p","","I <b>don't</b> get paid … → He <b>gets</b> paid …")); app.append(tip); }
+  if (S.mode1 === "text") PEOPLE.forEach((p, k) => { app.append(el("label","stem", esc(p[0])+": 3 правды и 1 неправда")); textBox(app, "text1", p[1], k); });
+  if (S.mode1 === "voice") voiceTick(app, "voice1", "<b>Запиши голосовое в Telegram.</b> Не читай с экрана: посмотри на свои группы и говори. Можно три коротких голосовых, по одному на каждого человека.");
+  nav(app);
+}
+
+/* ---------- step 3: match the halves ---------- */
+function stepMatch(app){
+  app.append(el("div","part","Часть 2 · My yoga story — можно сделать в другой день"));
+  app.append(hwHead(3, 2, "My yoga story: the phrases", ["Соедини половинки фраз: нажми слева, потом справа."]));
+  const p = el("div","pair"), L = el("div","col"), R = el("div","col");
+  PAIRS.forEach((x, i) => { const st = S.match[i], d = st.ok || st.shown;
+    const b = el("button","chip"+(d?" ok":armL===i?" sel":""), esc(x[0])); b.onclick = () => { if (d) return; armL = armL===i ? null : i; render(); }; L.append(b); });
+  RIGHT.forEach(j => { const d = S.match[j].ok || S.match[j].shown;
+    const b = el("button","chip"+(d?" ok":""), esc(PAIRS[j][1]));
+    b.onclick = () => { if (d || armL == null) return; const i = armL, st = S.match[i]; st.tries.push(PAIRS[j][1]);
+      if (i === j){ st.ok = true; flash = ["ok","✓ "+TL[i]]; }
+      else if (st.tries.length >= 2){ st.shown = true; flash = ["bad","Правильно: "+TL[i]]; }
+      else flash = ["bad","Не совсем. Попробуй ещё раз."];
+      armL = null; render(); };
+    R.append(b); });
+  p.append(L, R); app.append(p); msg(app); nav(app);
+}
+
+/* ---------- step 4: timeline ---------- */
+function stepTimeline(app){
+  app.append(hwHead(4, 2, "My timeline", ["Что было сначала, что потом? Нажимай на фразы по порядку: они встанут на линию времени. Нажми на фразу на линии, чтобы её убрать."]));
+  timeline(app, true);
+  const ch = el("div","chips"); MIX.forEach(i => { if (S.tl.includes(i)) return; const b = el("button","chip", esc(TL[i])); b.onclick = () => { S.tl.push(i); render(); }; ch.append(b); }); app.append(ch);
+  if (S.tlOk || S.tlShown) app.append(el("div","msg ok", S.tlOk ? "✓ Это твоя история по порядку." : "Вот правильный порядок. Посмотри на него ещё раз."));
+  else if (S.tl.length === TL.length){
+    const b = el("button","btn ghost","Проверить"); b.style.marginTop = "8px";
+    b.onclick = () => { S.tlTries.push(S.tl.slice()); if (S.tl.every((x, k) => x === k)) S.tlOk = true; else if (S.tlTries.length >= 2){ S.tlShown = true; S.tl = TL.map((_, k) => k); } render(); };
+    app.append(b);
+    if (S.tlTries.length) app.append(el("div","msg bad","Почти. Что-то не на своём месте, попробуй ещё раз."));
+  }
+  nav(app);
+}
+
+/* ---------- step 5: tell it ---------- */
+function stepTell1(app){
+  app.append(hwHead(5, 2, "Tell it", ["Расскажи свою историю по таймлайну, около минуты. Голосовое или несколько предложений, как удобнее.","Не переживай из-за ошибок: дальше ты увидишь, как это можно сказать."]));
+  timeline(app, false);
+  modePick(app, "mode2");
+  if (S.mode2 === "text") textBox(app, "tell1", "I started doing yoga …");
+  if (S.mode2 === "voice") voiceTick(app, "voice2", "<b>Запиши голосовое в Telegram.</b> Не читай с экрана. Паузы и «эээ» — это нормально.");
+  nav(app);
+}
+
+/* ---------- step 6: read and sort linkers ---------- */
+function stepSortLinkers(app){
+  app.append(hwHead(6, 2, "Read and sort", ["Прочитай свою историю. Жёлтые слова — связки (linkers): они соединяют предложения.","Разложи связки по группам: нажми на связку, потом на группу."]));
+  const st = el("div","item"); st.append(el("div","story", esc(STORY).replace(/\[(.+?)\]/g, "<mark>$1</mark>"))); app.append(st);
+  const g = el("div","fgrid");
+  FN.forEach((f, fi) => {
+    const d = el("div","fn"+(armK!=null?" armed":"")); d.append(el("b","",f));
+    LK.forEach(([l, gi], k) => { if ((S.lk[k].ok || S.lk[k].shown) && gi === fi) d.append(el("span","",esc(l))); });
+    d.onclick = () => { if (armK == null) return; const k = armK, s = S.lk[k]; s.tries.push(f);
+      if (LK[k][1] === fi){ s.ok = true; flash = ["ok","✓ "+LK[k][0]+" → "+f]; }
+      else if (s.tries.length >= 2){ s.shown = true; flash = ["bad",LK[k][0]+" → "+FN[LK[k][1]]]; }
+      else flash = ["bad","Не совсем. Попробуй другую группу."];
+      armK = null; render(); };
+    g.append(d);
+  });
+  app.append(g);
+  const ch = el("div","chips"); LK.forEach(([l], k) => { if (S.lk[k].ok || S.lk[k].shown) return; const b = el("button","chip lk"+(armK===k?" sel":""), esc(l)); b.onclick = () => { armK = armK===k ? null : k; render(); }; ch.append(b); }); app.append(ch);
+  msg(app); nav(app);
+}
+
+/* ---------- step 7: linkers back into the story ---------- */
+function stepSlots(app){
+  app.append(hwHead(7, 2, "Linkers in the story", ["Верни связки в историю: нажми на связку внизу, потом на пропуск. «so» нужно два раза."]));
+  const c = el("div","item story"); let k = 0;
+  c.innerHTML = esc(STORY).replace(/\[(.+?)\]/g, () => { const j = k++, s = S.slots[j]; const last = s.tries[s.tries.length-1];
+    return '<span class="slot'+(s.ok||s.shown?" ok":s.tries.length?" bad":"")+'" data-j="'+j+'">'+(s.ok||s.shown ? esc(SLOTS[j]) : last ? esc(last) : "&nbsp;___&nbsp;")+'</span>'; });
+  app.append(c);
+  c.querySelectorAll(".slot").forEach(x => { const j = +x.dataset.j; x.onclick = () => { const s = S.slots[j]; if (s.ok || s.shown || armB == null) return;
+    const v = LK[armB][0]; s.tries.push(v);
+    if (low(v) === low(SLOTS[j])) s.ok = true; else if (s.tries.length >= 2) s.shown = true;
+    armB = null; render(); }; });
+  const ch = el("div","chips stickbank"); LK.forEach(([l], i) => { const b = el("button","chip lk"+(armB===i?" sel":""), esc(l)); b.onclick = () => { armB = armB===i ? null : i; render(); }; ch.append(b); }); app.append(ch);
+  const d = S.slots.filter(s => s.ok || s.shown).length;
+  app.append(el("div","msg"+(d===SLOTS.length?" ok":""), d===SLOTS.length ? "✓ Все связки на месте!" : "Готово: "+d+" из "+SLOTS.length));
+  nav(app);
+}
+
+/* ---------- step 8: tell it again ---------- */
+function stepTell2(app){
+  app.append(hwHead(8, 2, "Tell it again", ["Расскажи историю ещё раз. Выбери одну или две связки и попробуй их использовать. Все использовать не нужно!"]));
+  timeline(app, false);
+  app.append(el("div","lab","Мои связки: выбери 1–2"));
+  const ch = el("div","chips"); ch.style.marginBottom = "8px";
+  LK.forEach(([l], i) => { const on = S.picks.includes(i); const b = el("button","chip lk"+(on?" sel":""), esc(l));
+    b.onclick = () => { S.picks = on ? S.picks.filter(x => x !== i) : (S.picks.length < 2 ? S.picks.concat(i) : S.picks); render(); }; ch.append(b); });
+  app.append(ch);
+  modePick(app, "mode3");
+  if (S.mode3 === "text") textBox(app, "tell2", "I started doing yoga …");
+  if (S.mode3 === "voice") voiceTick(app, "voice3", "<b>Запиши голосовое в Telegram.</b> Не читай с экрана. Можно коротко.");
+  nav(app);
+}
+
+/* ---------- final ---------- */
+function stepEnd(app){
+  app.append(hwHead(0, 0, "Well done, Маша!", ["Нажми на кнопку, и я увижу твои ответы. Если сделала не всё — ничего страшного, отправляй как есть."]));
+  app.append(HW.sendBlock());
+  const n = el("div","nav"); const b = el("button","btn ghost","← Назад"); b.onclick = () => go(S.step-1); n.append(b); app.append(n);
+}
+
+function render(){
+  const pr = document.getElementById("progress"); pr.innerHTML = "";
+  for (let i = 0; i < STEPS; i++) pr.append(el("span", i <= S.step ? "on" : ""));
+  const app = document.getElementById("app"); app.innerHTML = "";
+  [stepSort, stepFib, stepMatch, stepTimeline, stepTell1, stepSortLinkers, stepSlots, stepTell2, stepEnd][S.step](app);
+  HW.save();
+}
+
+const tries = a => a.length + (a.length === 1 ? " try" : " tries");
+HW.start({
+  id: "hw2", title: "My week and my yoga story",
+  get: () => S,
+  set: z => {
+    if (typeof z.step === "number") S.step = Math.max(0, Math.min(STEPS, z.step));
+    if (Array.isArray(z.zones) && z.zones.length === WHO.length) S.zones = z.zones.map(a => (Array.isArray(a)?a:[]).filter(i => Number.isInteger(i) && i >= 0 && i < PHR.length));
+    if (Array.isArray(z.zlog)) S.zlog = z.zlog.map(String);
+    ["mode1","mode2","mode3"].forEach(k => { S[k] = (z[k] === "text" || z[k] === "voice") ? z[k] : ""; });
+    if (Array.isArray(z.text1) && z.text1.length === PEOPLE.length) S.text1 = z.text1.map(String);
+    ["voice1","voice2","voice3","tlOk","tlShown"].forEach(k => { S[k] = !!z[k]; });
+    if (Array.isArray(z.match) && z.match.length === PAIRS.length) S.match = z.match;
+    if (Array.isArray(z.tl)) S.tl = z.tl.filter(i => Number.isInteger(i) && i >= 0 && i < TL.length);
+    if (Array.isArray(z.tlTries)) S.tlTries = z.tlTries;
+    S.tell1 = String(z.tell1||""); S.tell2 = String(z.tell2||"");
+    if (Array.isArray(z.lk) && z.lk.length === LK.length) S.lk = z.lk;
+    if (Array.isArray(z.slots) && z.slots.length === SLOTS.length) S.slots = z.slots;
+    if (Array.isArray(z.picks)) S.picks = z.picks.filter(i => Number.isInteger(i) && i >= 0 && i < LK.length).slice(0,2);
+  },
+  summary: () => {
+    const L = [];
+    const used = new Set(S.zones.flat());
+    L.push("Task 1 · Me / my boyfriend / someone I know", `Sorted ${used.size} of ${PHR.length} phrases`);
+    WHO.forEach((w, z) => L.push(`${w}: ${S.zones[z].map(i => PHR[i]).join(", ") || "—"}`));
+    const moved = S.zlog.filter(x => x.includes(" ✕ "));
+    if (moved.length) L.push(`Moved out again: ${moved.map(x => x.replace(" ✕ ", " (from ")+")").join("; ")}`);
+    L.push("", "Task 2 · Three facts and a fib");
+    if (S.mode1 === "voice") L.push(S.voice1 ? "✓ Voice message (she ticked it)" : "✗ Chose voice, not ticked");
+    else if (S.mode1 === "text") PEOPLE.forEach((p, k) => L.push(`${p[0]}: ${S.text1[k].trim() || "—"}`));
+    else L.push("—");
+    L.push("", "Task 3 · Phrases (match the halves)");
+    const m1 = S.match.filter(s => s.ok && s.tries.length === 1).length;
+    L.push(`First try: ${m1} of ${PAIRS.length}`);
+    PAIRS.forEach((p, i) => { const s = S.match[i]; if (s.tries.length > 1 || s.shown) L.push(`✗ ${p[0]} → ${s.tries.join(" → ")}${s.shown ? " (answer shown)" : ""}`); });
+    L.push("", "Task 4 · Timeline", S.tlOk ? `✓ Right order (${tries(S.tlTries)})` : S.tlShown ? "✗ Order shown after 2 tries" : "—");
+    L.push("", "Task 5 · Tell it (first try)");
+    L.push(S.mode2 === "voice" ? (S.voice2 ? "✓ Voice message (she ticked it)" : "✗ Chose voice, not ticked") : S.mode2 === "text" ? (S.tell1.trim() || "—") : "—");
+    L.push("", "Task 6 · Sort the linkers");
+    const k1 = S.lk.filter(s => s.ok && s.tries.length === 1).length;
+    L.push(`First try: ${k1} of ${LK.length}`);
+    LK.forEach(([l], k) => { const s = S.lk[k]; if (s.tries.length > 1 || s.shown) L.push(`✗ ${l}: ${s.tries.join(" → ")}${s.shown ? " (answer shown)" : ""}`); });
+    L.push("", "Task 7 · Linkers in the story");
+    const s1 = S.slots.filter(s => s.ok && s.tries.length === 1).length;
+    L.push(`First try: ${s1} of ${SLOTS.length}`);
+    SLOTS.forEach((w, j) => { const s = S.slots[j]; if (s.tries.length > 1 || s.shown) L.push(`✗ ${w}: ${s.tries.join(" → ")}${s.shown ? " (answer shown)" : ""}`); });
+    L.push("", "Task 8 · Tell it again");
+    L.push(`Linkers she chose: ${S.picks.map(i => LK[i][0]).join(", ") || "—"}`);
+    L.push(S.mode3 === "voice" ? (S.voice3 ? "✓ Voice message (she ticked it)" : "✗ Chose voice, not ticked") : S.mode3 === "text" ? (S.tell2.trim() || "—") : "—");
+    return L.join("\n");
+  },
+  render
+});
+</script>
+</body>
+</html>
