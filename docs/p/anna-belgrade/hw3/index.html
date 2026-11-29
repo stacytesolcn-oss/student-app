@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your sports story</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#fff; --ink:#1f1d1a; --muted:#6b665e; --line:#e4ded4;
+    --accent:#d9572b; --ok:#1d8a4e; --ok-soft:#e2f4ea;
+    --bad:#c23b3b; --bad-soft:#fbe4e4; --blue:#2f5fa7; --blue-soft:#e6eefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 80px}
+  header h1{font-size:22px;margin:4px 0 2px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .progress{display:flex;gap:6px;margin:16px 0 18px}
+  .progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .progress span.on{background:var(--accent)}
+  .task-head{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+  .task-head .n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .task-head h2{font-size:19px;margin:2px 0 6px}
+  .task-head p{margin:0;color:var(--muted);font-size:15px}
+  .sub{font-weight:700;margin:18px 0 8px;font-size:16px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .q .prompt{font-weight:600;margin-bottom:10px}
+  .num{color:var(--muted);font-weight:500;margin-right:4px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts.row{flex-direction:row;flex-wrap:wrap}
+  .opt{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
+  .opts.row .opt{flex:1;text-align:center;min-width:64px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt:disabled{cursor:default}
+  .fb{font-size:14px;margin-top:8px}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+  .hint{font-family:ui-monospace,Menlo,monospace;color:var(--blue);font-size:15px;letter-spacing:.06em;background:var(--blue-soft);border-radius:6px;padding:2px 6px;display:inline-block;margin:4px 0 8px}
+  input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
+  textarea{min-height:110px;resize:vertical}
+  input.correct{border-color:var(--ok);background:var(--ok-soft)}
+  input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+  .btn.small{padding:8px 14px;min-height:40px;font-size:15px}
+  .btn.main{background:var(--accent);color:#fff;width:100%;margin-top:8px}
+  .btn.sec{background:var(--blue-soft);color:var(--blue)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .nav .btn{flex:1}
+  .photo{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:0 0 10px}
+  .photo.small{max-height:220px;object-fit:contain;background:#f7f5f1}
+  /* back zones */
+  .zonebox{position:relative;max-width:340px;margin:0 auto 10px;border-radius:12px;overflow:hidden}
+  .zonebox img{display:block;width:100%}
+  .zone{position:absolute;left:20%;width:62%;border:0;background:transparent;cursor:pointer;padding:0}
+  .zone.show{background:rgba(29,138,78,.35);outline:2px solid #8be0ae}
+  .zone.badz{background:rgba(194,59,59,.35)}
+  .zone span{color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px #000}
+  .ask{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:600}
+  /* syllables */
+  .syl{display:flex;gap:6px;flex-wrap:wrap}
+  .syl .opt{flex:0 0 auto;text-align:center;min-width:56px;font-family:ui-monospace,Menlo,monospace}
+  .say{appearance:none;border:0;background:var(--blue-soft);color:var(--blue);border-radius:50%;width:40px;height:40px;font-size:16px;cursor:pointer;flex:0 0 40px}
+  .line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .line:last-child{border-bottom:0}
+  /* unjumble */
+  .built{min-height:48px;border:1.5px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tiles{display:flex;flex-wrap:wrap;gap:6px}
+  .tile{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px}
+  .tile.in{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+  /* sort */
+  .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:44px}
+  .tile.sel{outline:3px solid var(--accent)}
+  .tile.okp{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .tile.badp{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .cols{display:flex;flex-direction:column;gap:10px}
+  .col{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+  .col h3{margin:0 0 6px;font-size:15px}
+  .col .items{display:flex;flex-wrap:wrap;gap:6px;min-height:40px}
+  .col.target{border-color:var(--accent);cursor:pointer}
+  /* exercises */
+  .bank{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .pairs{display:flex;gap:8px}.pairs>div{flex:1;display:flex;flex-direction:column;gap:6px}
+  .pairs .opt{text-align:center;padding:9px 8px}
+  .ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:14px;font-weight:600}
+  .ex img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f7f5f1;border-radius:8px;display:block;margin-bottom:4px}
+  .ex .noimg{width:100%;aspect-ratio:1;border-radius:8px;background:#f2eee7;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:4px}
+  .profile{background:#faf8f4;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:15px}
+  .stems{background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;margin-bottom:8px}
+  .stems div{margin:2px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+  .then{background:#faf8f4;border-left:4px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+  .then p{margin:4px 0}
+  .check{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-weight:600}
+  .check input{width:24px;height:24px}
+  .done-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .done-card h2{margin:4px 0 8px}
+  .back-link{display:inline-block;color:var(--muted);text-decoration:none;font-size:15px;padding:6px 0;min-height:44px}
+  .hw-sent{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:10px;padding:12px 14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../" data-hw-back class="back-link">← My English</a>
+  <header>
+    <h1>Your sports story</h1>
+    <p>Homework · 3 short tasks · about 15 minutes · your answers save as you go</p>
+  </header>
+  <div class="progress" id="progress"></div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+(function(){
+  /* ================= CONTENT ================= */
+  /* Task 1: her own sentences from 27 Nov. bad:true = needs a fix. */
+  const SENT = [
+    {t:"I have been doing pole dance since November.", bad:false},
+    {t:"I have been brewing drip coffee every morning two weeks.", bad:true,
+      fix:["i have been brewing drip coffee every morning for two weeks","i have been brewing drip coffee every morning for 2 weeks","i've been brewing drip coffee every morning for two weeks","i've been brewing drip coffee every morning for 2 weeks"],
+      show:"I have been brewing drip coffee every morning for two weeks.", why:"With a period of time, we need for: for two weeks."},
+    {t:"I started doing competitive swimming when I was at school.", bad:false},
+    {t:"I have been doing exotic for one hour and three months.", bad:true,
+      fix:["i have been doing exotic for one year and three months","i have been doing exotic for a year and three months","i've been doing exotic for one year and three months","i've been doing exotic for a year and three months","i have been doing exotic dance for one year and three months","i have been doing exotic dance for a year and three months"],
+      show:"I have been doing exotic for a year and three months.", why:"An hour = 60 minutes 🙂 A year = 12 months."},
+    {t:"I stopped because I had an injury.", bad:false},
+    {t:"I have been teaching two classes on Wednesdays three weeks.", bad:true,
+      fix:["i have been teaching two classes on wednesdays for three weeks","i have been teaching two classes on wednesdays for 3 weeks","i've been teaching two classes on wednesdays for three weeks","i've been teaching two classes on wednesdays for 3 weeks","i have been teaching 2 classes on wednesdays for 3 weeks"],
+      show:"I have been teaching two classes on Wednesdays for three weeks.", why:"With a period of time, we need for: for three weeks."},
+    {t:"I have been going to the gym on and off for one year.", bad:false},
+    {t:"I swam six years.", bad:true,
+      fix:["i swam for six years","i swam for 6 years","i did competitive swimming for six years","i did competitive swimming for 6 years"],
+      show:"I swam for six years. / I did competitive swimming for six years.", why:"Finished things need for too: I did it for six years."},
+    {t:"Michael has been going to the gym five days a week for six months.", bad:false}
+  ];
+
+  /* Task 2: situation + person + keywords → her sentence */
+  const WANT = [
+    {who:"The nail salon", sit:"Your nail broke after 8 days. The salon fixes it for free only in the first 7 days. What did they want?", kw:["the salon","pay for the fix"], ex:"The salon wanted me to pay for the fix."},
+    {who:"Christina", sit:"Christina is a coach. She asked you about your mobility lessons for her and her girls. What did she want?", kw:["Christina","teach","mobility lessons","her and her girls"], ex:"Christina wanted me to teach mobility lessons for her and her girls."},
+    {who:"A new client", sit:"A Serbian man asked you for training sessions, but in English. What did he want?", kw:["a man","give","training sessions in English"], ex:"A Serbian man wanted me to give him training sessions in English."},
+    {who:"Your client", sit:"Your client has pain in her lower back. She asks you for some exercises she can do at home. What does she want?", kw:["my client","give","exercises for her lower back"], ex:"My client wants me to give her exercises for her lower back."},
+    {who:"The girls", sit:"Who booked the studio in Hungary? You did! Why? What did the girls want?", kw:["the girls","book","the studio"], ex:"The girls wanted me to book the studio."},
+    {who:"Michael", sit:"Michael will be in Belgrade on Saturday. What do you want him to do?", kw:["I want Michael","text","call","root for me"], ex:"I want Michael to root for me. I want him to text me before my performance."}
+  ];
+  const OPEN = [
+    {q:"Your trip to Hungary: who booked the apartment? Who is driving? Who will take videos? What did the girls (or Tanya) want you to do?"},
+    {q:"Your clients and students: what do they usually want you to do? (For example in a mobility class.)"}
+  ];
+
+  /* Task 3: word bank */
+  const BANK = {
+    "Sports": ["play volleyball","do competitive swimming","do pole sport","do stretching","do yoga","do functional training","take heels classes","do exotic","go to the gym","lift weights","teach mobility and recovery classes"],
+    "When": ["when I was in primary school","when I was in middle school","when I was at school","when I was ___ years old","when I moved to Sweden","last summer","this summer"],
+    "How long": ["for six years","for a year and a few months","since November","since January","all my life","on and off"],
+    "Useful": ["My first sport was ___.","After that, I ___.","I stopped because ___.","Now I ___."]
+  };
+
+  const STEPS = ["Right or wrong?","Who wanted me to do what?","Your sports story"];
+
+  /* ================= STATE ================= */
+  const S = {
+    step:0,
+    s: SENT.map(()=>({tries:[],ok:false,done:false,val:"",ftries:[],fok:false,fdone:false})),
+    look:{tries:[],ok:false,done:false},
+    w: WANT.map(()=>({val:"",shown:false})),
+    o: OPEN.map(()=>""),
+    plan:"", voice:false, used:[], feel:""
+  };
+
+  /* ================= HELPERS ================= */
+  const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”".,!?—–]+/g," ").replace(/\s+/g," ").trim();
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
+  const tries = n => n + (n===1?" try":" tries");
+  const locked = () => HW.preview || HW.submitted;
+  const usesWant = t => /\bwant(s|ed)?\s+(me|him|her|us|them|michael)\s+to\s+\w+/i.test(t);
+  function go(n){ S.step=n; render(); window.scrollTo(0,0); }
+  function nav(app){
+    const n=el("div","nav");
+    if(S.step>0){ const b=el("button","btn ghost","← Back"); b.onclick=()=>go(S.step-1); n.append(b); }
+    const f=el("button","btn main", S.step<STEPS.length-1 ? "Next →" : "Finish →"); f.onclick=()=>go(S.step+1); n.append(f);
+    app.append(n);
+  }
+  function hwHead(app, n, title, text){
+    app.append(el("div","task-head",`<div class="n">Task ${n}</div><h2>${title}</h2><p>${text}</p>`));
+  }
+  function insertAt(ta, text){
+    const s=ta.selectionStart==null?ta.value.length:ta.selectionStart;
+    const pre=ta.value.slice(0,s); const sp = pre && !/\s$/.test(pre) ? " " : "";
+    ta.value = pre + sp + text + ta.value.slice(ta.selectionEnd==null?s:ta.selectionEnd);
+    ta.focus(); ta.dispatchEvent(new Event("input"));
+  }
+
+  /* ================= TASK 1 ================= */
+  function t1(app){
+    hwHead(app,1,"Right or wrong?","These are <b>your sentences</b> from Friday. Most of them are great! Is each sentence right, or does it need a fix? If it needs a fix, write the correct sentence.");
+    SENT.forEach((it,i)=>{
+      const st=S.s[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${i+1}.</span>${esc(it.t)}`));
+      const wrap=el("div","opts row"); const a = it.bad ? 1 : 0;
+      ["✓ Right","✎ Needs a fix"].forEach((t,j)=>{
+        const b=el("button","opt"); b.textContent=t;
+        const key = j===0 ? "right" : "fix";
+        if(st.done){ b.disabled=true; if(j===a)b.classList.add("correct"); else if(st.tries.indexOf(key)>-1)b.classList.add("wrong"); }
+        else if(st.tries.indexOf(key)>-1){ b.disabled=true; b.classList.add("wrong"); }
+        b.onclick=()=>{ if(st.done||locked())return; st.tries.push(key);
+          if(j===a){st.ok=true;st.done=true;} else if(st.tries.length>=2){st.done=true;} render(); };
+        wrap.append(b);
+      });
+      q.append(wrap);
+      const fb=el("div","fb");
+      if(st.done){
+        fb.className="fb "+(st.ok?"ok":"no");
+        fb.textContent = it.bad ? (st.ok?"✓ Yes, this one needs a fix. Write the correct sentence:":"✗ This one needs a fix. Write the correct sentence:")
+                                : (st.ok?"✓ Yes, this sentence is right. Well done!":"✗ This sentence is right, actually. Well done on Friday!");
+        q.append(fb);
+        if(it.bad){
+          const inp=el("input"); inp.type="text"; inp.value=st.val; inp.autocapitalize="sentences"; inp.autocomplete="off"; inp.spellcheck=false;
+          inp.disabled=st.fdone||locked(); if(st.fdone) inp.className = st.fok?"correct":"wrong";
+          inp.style.marginTop="8px"; inp.oninput=()=>{ st.val=inp.value; HW.save(); };
+          q.append(inp);
+          const f2=el("div","fb");
+          if(!st.fdone){
+            const b=el("button","btn sec small","Check"); b.style.marginTop="8px";
+            b.onclick=()=>{ if(locked())return; const v=st.val.trim(); if(!v)return; st.ftries.push(v);
+              if(it.fix.indexOf(norm(v))>-1){st.fok=true;st.fdone=true;} else if(st.ftries.length>=2){st.fdone=true;} render(); };
+            q.append(b);
+            if(st.ftries.length){ f2.className="fb no"; f2.textContent="Not quite. Look again at the time words and try once more."; }
+          } else {
+            f2.className="fb "+(st.fok?"ok":"no");
+            f2.textContent = (st.fok?"✓ Perfect! ":"✗ Here it is: "+it.show+" ") + it.why;
+          }
+          q.append(f2);
+        }
+      } else if(st.tries.length){ fb.className="fb no"; fb.textContent="Not quite. Read it once more."; q.append(fb); }
+      app.append(q);
+    });
+  }
+
+  /* ================= TASK 2 ================= */
+  function t2(app){
+    hwHead(app,2,"Who wanted me to do what?","On Friday you said: <b>“They wanted me to pay.”</b> Let's practise this with real people from your life.");
+    /* quick noticing */
+    const lk=el("div","q");
+    lk.append(el("div","then","<p><b>I want Michael to buy</b> some bread.</p><p><b>The salon wanted me to pay</b> for the fix.</p>"));
+    lk.append(el("div","prompt","Look at the second sentence. Who pays?"));
+    const st=S.look; const opts=["the salon","me (Anna)"]; const wrap=el("div","opts row");
+    opts.forEach((t,j)=>{ const b=el("button","opt"); b.textContent=t;
+      if(st.done){ b.disabled=true; if(j===1)b.classList.add("correct"); else if(st.tries.indexOf(t)>-1)b.classList.add("wrong"); }
+      else if(st.tries.indexOf(t)>-1){ b.disabled=true; b.classList.add("wrong"); }
+      b.onclick=()=>{ if(st.done||locked())return; st.tries.push(t); if(j===1){st.ok=true;st.done=true;} else if(st.tries.length>=2)st.done=true; render(); };
+      wrap.append(b); });
+    lk.append(wrap);
+    if(st.done) lk.append(el("div","fb "+(st.ok?"ok":"no"), (st.ok?"✓ Yes! ":"✗ It's me, Anna. ")+"The salon wants, but <b>I</b> pay. So: <b>want + person + to + verb</b>: wanted <u>me</u> to pay, wants <u>her</u> to teach."));
+    else if(st.tries.length) lk.append(el("div","fb no","Not quite. Who gives the money?"));
+    app.append(lk);
+
+    app.append(el("div","sub","Now you: make a sentence for each situation"));
+    app.append(el("div","stems","<div>___ wanted me to ___.</div><div>My client wants me to ___.</div><div>I want Michael to ___.</div>"));
+    WANT.forEach((it,i)=>{
+      const q=el("div","q"); const w=S.w[i];
+      q.append(el("div","profile",`<b>${esc(it.who)}.</b> ${esc(it.sit)}`));
+      const kw=el("div","chips"); it.kw.forEach(k=>kw.append(el("span","chip",esc(k)))); q.append(kw);
+      const ta=el("textarea"); ta.style.minHeight="64px"; ta.style.marginTop="8px"; ta.placeholder="Write your sentence"; ta.value=w.val; ta.disabled=locked();
+      ta.oninput=()=>{ w.val=ta.value; HW.save(); }; q.append(ta);
+      if(!w.shown){
+        const b=el("button","btn sec small","Done: show my example"); b.style.marginTop="8px";
+        b.onclick=()=>{ if(locked())return; if(w.val.trim().length<6){ alertBox(q,"Write your sentence first."); return; } w.shown=true; render(); };
+        q.append(b);
+      } else {
+        const good=usesWant(w.val);
+        q.append(el("div","fb "+(good?"ok":"no"), good ? "✓ Nice, you used want + person + to." : "Check: do you have <b>want + me / him / her + to</b>?"));
+        q.append(el("div","then",`<p>My example: <b>${esc(it.ex)}</b></p>`));
+      }
+      app.append(q);
+    });
+    app.append(el("div","sub","Your life: 2–3 sentences each"));
+    OPEN.forEach((it,i)=>{
+      const q=el("div","q"); q.append(el("div","prompt",esc(it.q)));
+      const ta=el("textarea"); ta.style.minHeight="80px"; ta.placeholder="Write here"; ta.value=S.o[i]; ta.disabled=locked();
+      ta.oninput=()=>{ S.o[i]=ta.value; HW.save(); }; q.append(ta); app.append(q);
+    });
+  }
+  function alertBox(q,t){ let f=q.querySelector(".fb.tmp"); if(!f){ f=el("div","fb no tmp"); q.append(f);} f.textContent=t; }
+
+  /* ================= TASK 3 ================= */
+  function t3(app){
+    hwHead(app,3,"Your sports story","Tell me your whole sports story, from your first sport to now. First make a short plan with the words below, then record it.");
+    const q=el("div","q");
+    q.append(el("div","prompt","Think about it:"));
+    q.append(el("p",null,"What was your first sport? What did you do after that, and for how long? Why did you stop? What are you still doing now? What do you do on and off?"));
+    q.append(el("div","stems","<div>I started ___ing when ___.</div><div>I did ___ for ___ years. I stopped because ___.</div><div>I have been ___ing for / since ___.</div>"));
+    q.append(el("p",null,"<b>Remember:</b> finished → <b>I did it for</b> five years · still now → <b>I have been doing it for / since</b> · not all the time → <b>on and off</b>."));
+    app.append(q);
+
+    const p=el("div","q");
+    p.append(el("div","prompt","Your plan: tap the words to add them, write short notes (not the whole story)"));
+    const ta=el("textarea"); ta.placeholder="e.g. volleyball – primary school – 1 year…"; ta.value=S.plan; ta.disabled=locked();
+    ta.oninput=()=>{ S.plan=ta.value; HW.save(); };
+    Object.keys(BANK).forEach(g=>{
+      p.append(el("div","sub",esc(g)));
+      const ch=el("div","chips");
+      BANK[g].forEach(t=>{ const b=el("button","chip",esc(t)); b.onclick=()=>{ if(!locked()) insertAt(ta,t); }; ch.append(b); });
+      p.append(ch);
+    });
+    p.append(el("div",null,"&nbsp;")); p.append(ta);
+    app.append(p);
+
+    const v=el("div","q");
+    v.append(el("p",null,"Now record a <b>voice message</b> in Telegram (1–2 minutes): your sports story. <b>Don't read aloud</b>: look at your plan and just talk."));
+    const c=el("label","check"); const cb=el("input"); cb.type="checkbox"; cb.checked=S.voice; cb.disabled=locked();
+    cb.onchange=()=>{ S.voice=cb.checked; HW.save(); }; c.append(cb, document.createTextNode("I sent my voice message")); v.append(c);
+    app.append(v);
+
+    const u=el("div","q"); u.append(el("div","prompt","Listen to your message. Which of these did you use? Tap them."));
+    const all=["I started ___ing","I did ___ for","I stopped because","I have been ___ing for","since ___","on and off","when I was ___"];
+    if(S.used.length!==all.length) S.used=all.map(()=>false);
+    const chips=el("div","chips");
+    all.forEach((t,i)=>{ const b=el("button","opt"+(S.used[i]?" picked":"")); b.style.minHeight="40px"; b.style.padding="6px 10px"; b.textContent=t;
+      b.onclick=()=>{ if(locked())return; S.used[i]=!S.used[i]; render(); }; chips.append(b); });
+    u.append(chips); app.append(u);
+
+    const f=el("div","q"); f.append(el("div","prompt","How did it feel to tell the whole story in English?"));
+    const t2a=el("textarea"); t2a.style.minHeight="64px"; t2a.value=S.feel; t2a.disabled=locked();
+    t2a.oninput=()=>{ S.feel=t2a.value; HW.save(); }; f.append(t2a); app.append(f);
+  }
+
+  function finish(app){
+    const d=el("div","done-card","<h2>Well done, Anna! 🎉</h2><p>Check that you sent your voice message in Telegram. Then tap the button and I'll see your answers.</p>");
+    d.append(HW.sendBlock({lang:"en"}));
+    app.append(d);
+    const n=el("div","nav"); const b=el("button","btn ghost","← Back"); b.onclick=()=>go(STEPS.length-1); n.append(b); app.append(n);
+  }
+
+  const TASKS=[t1,t2,t3];
+  function render(){
+    if(S.step<0||S.step>TASKS.length) S.step=0;
+    const pr=document.getElementById("progress"); pr.innerHTML="";
+    for(let i=0;i<=TASKS.length;i++){ const s=el("span"); if(i<=S.step)s.className="on"; pr.append(s); }
+    const app=document.getElementById("app"); app.innerHTML="";
+    if(S.step<TASKS.length){ TASKS[S.step](app); nav(app); } else finish(app);
+    HW.save();
+  }
+
+  /* ================= SUMMARY (for Stacy) ================= */
+  const USED=["I started ___ing","I did ___ for","I stopped because","I have been ___ing for","since ___","on and off","when I was ___"];
+  function summary(){
+    const L=[];
+    L.push("Task 1 · Right or wrong? (her own sentences)");
+    const judged=S.s.filter(x=>x.ok).length, fixes=SENT.filter(x=>x.bad).length, fixed=S.s.filter((x,i)=>SENT[i].bad&&x.fok).length;
+    L.push(`Judged ${judged}/${SENT.length} on the 1st or 2nd try · fixed ${fixed}/${fixes} herself`);
+    SENT.forEach((it,i)=>{ const st=S.s[i];
+      const j = st.tries.length ? st.tries.map(t=>t==="right"?"right":"needs a fix").join(" → ")+` (${tries(st.tries.length)})` : "not done";
+      L.push((st.done?(st.ok?"✓ ":"✗ "):"— ")+`${it.t} [${it.bad?"wrong":"right"}] → ${j}`);
+      if(it.bad && st.ftries.length) L.push((st.fdone?(st.fok?"✓ ":"✗ "):"— ")+`   fix: ${st.ftries.join(" → ")} (${tries(st.ftries.length)})`);
+    });
+    L.push("","Task 2 · Who wanted me to do what?");
+    const n=S.w.filter(w=>usesWant(w.val)).length;
+    L.push(`Noticing (who pays?): ${S.look.tries.join(" → ")||"not done"}${S.look.done?(S.look.ok?" ✓":" ✗"):""}`);
+    L.push(`want + person + to in ${n}/${WANT.length} sentences`);
+    WANT.forEach((it,i)=>{ const v=S.w[i].val.trim(); L.push((v?(usesWant(v)?"✓ ":"✗ "):"— ")+`${it.who}: ${v||"—"}`); });
+    OPEN.forEach((it,i)=>L.push(`${i===0?"Trip":"Clients"}: ${S.o[i].trim()||"—"}`));
+    L.push("","Task 3 · Your sports story");
+    L.push(`Plan: ${S.plan.trim()||"—"}`);
+    L.push(`Voice message: ${S.voice?"sent":"not ticked"}`);
+    L.push(`Says she used: ${USED.filter((_,i)=>S.used[i]).join(", ")||"—"}`);
+    L.push(`How it felt: ${S.feel.trim()||"—"}`);
+    return L.join("\n");
+  }
+
+  /* ================= START ================= */
+  function restore(z){
+    if(!z) return;
+    if(typeof z.step==="number") S.step=z.step;
+    const same=(k,n)=>Array.isArray(z[k])&&z[k].length===n;
+    if(same("s",SENT.length)) S.s=z.s;
+    if(z.look&&Array.isArray(z.look.tries)) S.look=z.look;
+    if(same("w",WANT.length)) S.w=z.w;
+    if(same("o",OPEN.length)) S.o=z.o;
+    if(typeof z.plan==="string") S.plan=z.plan;
+    S.voice=!!z.voice;
+    if(same("used",USED.length)) S.used=z.used;
+    if(typeof z.feel==="string") S.feel=z.feel;
+  }
+  HW.start({ id:"hw3", title:"Your sports story", get:()=>S, set:restore, summary, render });
+})();
+</script>
+</body>
+</html>
