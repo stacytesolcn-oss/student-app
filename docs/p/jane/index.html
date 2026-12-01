@@ -1022,7 +1022,15 @@ const CARDS = {
 "it takes":{"def": "how much time you need to do something", "ex": ["[It takes] {about half an hour} {to} get to the airport.", "[It took](past) me {two hours} {to} clean the flat.", "[It took](past) me {about three hours} {to} create one big blueprint."], "q": "How many hours do you need for one big blueprint?"},
 "recharge your batteries":{"def": "rest so you have energy again", "ex": ["I need a weekend {at home} to [recharge my batteries].", "She went to the sea for a week to [recharge her batteries].", "I [recharged my batteries](past) {on the weekend}: I stayed home and went to a banya (sauna)."], "q": "How do you rest and get energy after a busy week?"},
 "feel rested":{"def": "feel that you are not tired any more", "ex": ["We came back from holiday and [felt rested](past) and relaxed.", "I always [feel rested] {after} a long sleep.", "I [felt rested](past) {because} I slept well."], "q": "You slept ten hours. How are you in the morning?"},
-"go out":{"def": "leave home to have fun: a restaurant, a bar, friends", "ex": ["We [went out](past) {for dinner} on Friday.", "Do you want to [go out] {tonight}?", "I usually [go out] {on the weekend}."], "q": "What do you usually do on Saturday evening?"}
+"go out":{"def": "leave home to have fun: a restaurant, a bar, friends", "ex": ["We [went out](past) {for dinner} on Friday.", "Do you want to [go out] {tonight}?", "I usually [go out] {on the weekend}."], "q": "What do you usually do on Saturday evening?"},
+"get my car washed":{"def": "pay someone to wash your car (you don't do it yourself)", "ex": ["I want to [get my car washed].", "I [get my car washed] {once a month}.", "Last week I [got my car washed](past)."], "q": "Your car is dirty. What do you need to do?"},
+"skip":{"def": "not do something you usually do", "ex": ["I didn't [skip] {breakfast} today.", "When I [skip] {breakfast}, I feel very hungry.", "I don't want to [skip] {a lecture}. It can be helpful."], "q": "You're very tired. Do you go to your lecture tonight?"},
+"invite someone over":{"def": "ask someone to come to your home", "ex": ["My boyfriend likes [inviting] friends [over].", "I want to [invite] my friends [over] {on Saturday}.", "My friend [invited](past) me [over] {for lunch}."], "q": "Your friend asked you to come to her flat for lunch. What did she do?"},
+"stay home":{"def": "not go out; be at home all day", "ex": ["I decided to [stay home].", "I [stayed home](past) {the whole weekend}.", "On Sunday I [stayed home](past) {to work}."], "q": "What did you do on Sunday? Why?"},
+"work out":{"def": "do sport to be fit and strong", "ex": ["I also [work out] {at home}.", "I [worked out](past) {at home} on Monday.", "I was supposed to [work out] {with my trainer}, but I didn't have time."], "q": "Where do you do sport? With who?"},
+"take off my plate":{"def": "do some of your work for you, so you have less to do", "ex": ["My assistant will [take] the blueprints [off my plate].", "He can't [take] anything [off my plate] now.", "My boyfriend [took](past) the pet shop [off my plate]."], "q": "What can your new assistant do for you?"},
+"have an appointment":{"def": "have a planned time to see a doctor, dentist, groomer…", "ex": ["I [have an appointment] {tomorrow}.", "My dogs [have an appointment] {at the groomer} {at 4:30}.", "I [had an appointment](past) {with my dentist} yesterday."], "q": "What do you have at the groomer, the dentist or the vet?"},
+"be in a meeting":{"def": "be busy in a meeting, so you can't talk", "ex": ["Sorry, I can't talk now. I [am in a meeting].", "I was late to class because I [was in a meeting](past).", "Sorry, I didn't pick up the phone. I [was in a meeting](past)."], "q": "Your client called, but you didn't answer. Write her a text."}
 };
 
 /* part of speech, IPA (American), and what goes before / after: [before, phrase form, after] */
@@ -1060,31 +1068,39 @@ const META = {
 "commercial design":{"pos": "noun", "ipa": "/kəˌmɝː.ʃəl dɪˈzaɪn/", "pat": [["study / work in", "commercial design", ""]], "fam": [["commercial design", "n"], ["residential design", "n"]]},
 "have a lot on your plate":{"pos": "idiom · informal", "ipa": "/ˌhæv ə ˈlɑːt̬ ɑːn jʊr ˈpleɪt/", "pat": []},
 "exhausted":{"pos": "adjective", "ipa": "/ɪɡˈzɑː.stɪd/", "pat": [["feel / look / be", "exhausted", ""]]},
-"decide to":{"pos": "verb", "ipa": "/dɪˈsaɪd tə/", "pat": [["", "decide to", "do something"]]},
-"get":{"pos": "verb", "past": "got", "ipa": "/ɡet/", "pat": [["", "get", "an assistant / a personal trainer / a babysitter"]]},
-"take on":{"pos": "phrasal verb", "past": "took on", "ipa": "/ˌteɪk ˈɑːn/", "pat": [["", "take on", "extra work / a new project / new clients"]]},
-"say no to":{"pos": "verb phrase", "past": "said no to", "ipa": "/ˌseɪ ˈnoʊ tə/", "pat": [["can't / couldn't", "say no to", "an invitation / a project / dessert"]]},
-"career growth opportunity":{"pos": "noun phrase", "ipa": "/kəˈrɪr ˈɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i/", "pat": [["a good / great", "career growth opportunity", ""]]},
-"a crazy idea":{"pos": "noun phrase", "ipa": "/ə ˈkreɪ.zi aɪˈdiː.ə/", "pat": [["It was", "a crazy idea", ""]]},
-"do interior design":{"pos": "verb phrase", "past": "did interior design", "ipa": "/ˌduː ɪnˈtɪr.i.ɚ dɪˌzaɪn/", "pat": [["", "do interior design", "for + people / places"]]},
-"work on":{"pos": "phrasal verb", "ipa": "/ˈwɝːk ɑːn/", "pat": [["", "work on", "a project / blueprints / your designs"]]},
-"be supposed to":{"pos": "verb phrase", "past": "was / were supposed to", "ipa": "/bi səˈpoʊzd tə/", "pat": [["was / were", "supposed to", "do something, but …"]]},
-"have time for":{"pos": "verb phrase", "past": "had time for", "ipa": "/ˌhæv ˈtaɪm fɔːr/", "pat": [["don't / didn't", "have time for", "something"]]},
-"it takes":{"pos": "verb phrase", "past": "it took", "ipa": "/ɪt ˈteɪks/", "pat": [["", "it takes / it took me", "+ time + to do something"]]},
-"recharge your batteries":{"pos": "idiom · informal", "ipa": "/riːˈtʃɑːrdʒ jʊr ˈbæt̬.ɚ.iz/", "pat": [["", "recharge your batteries", "at home / on the weekend"]]},
-"feel rested":{"pos": "verb phrase", "past": "felt rested", "ipa": "/ˌfiːl ˈres.tɪd/", "pat": [["", "feel rested", "after + something / because …"]]},
-"go out":{"pos": "phrasal verb", "past": "went out", "ipa": "/ˌɡoʊ ˈaʊt/", "pat": [["", "go out", "for dinner / tonight / on the weekend"]]}
+"decide to":{"pos": "verb", "ipa": "/dɪˈsaɪd tə/", "pat": [["", "decide to", "do something"]], "added": "2026-11-24"},
+"get":{"pos": "verb", "past": "got", "ipa": "/ɡet/", "pat": [["", "get", "an assistant / a personal trainer / a babysitter"]], "added": "2026-11-24"},
+"take on":{"pos": "phrasal verb", "past": "took on", "ipa": "/ˌteɪk ˈɑːn/", "pat": [["", "take on", "extra work / a new project / new clients"]], "added": "2026-11-24"},
+"say no to":{"pos": "verb phrase", "past": "said no to", "ipa": "/ˌseɪ ˈnoʊ tə/", "pat": [["can't / couldn't", "say no to", "an invitation / a project / dessert"]], "added": "2026-11-24"},
+"career growth opportunity":{"pos": "noun phrase", "ipa": "/kəˈrɪr ˈɡroʊθ ˌɑː.pɚˈtuː.nə.t̬i/", "pat": [["a good / great", "career growth opportunity", ""]], "added": "2026-11-24"},
+"a crazy idea":{"pos": "noun phrase", "ipa": "/ə ˈkreɪ.zi aɪˈdiː.ə/", "pat": [["It was", "a crazy idea", ""]], "added": "2026-11-24"},
+"do interior design":{"pos": "verb phrase", "past": "did interior design", "ipa": "/ˌduː ɪnˈtɪr.i.ɚ dɪˌzaɪn/", "pat": [["", "do interior design", "for + people / places"]], "added": "2026-11-24"},
+"work on":{"pos": "phrasal verb", "ipa": "/ˈwɝːk ɑːn/", "pat": [["", "work on", "a project / blueprints / your designs"]], "added": "2026-11-24"},
+"be supposed to":{"pos": "verb phrase", "past": "was / were supposed to", "ipa": "/bi səˈpoʊzd tə/", "pat": [["was / were", "supposed to", "do something, but …"]], "added": "2026-11-24"},
+"have time for":{"pos": "verb phrase", "past": "had time for", "ipa": "/ˌhæv ˈtaɪm fɔːr/", "pat": [["don't / didn't", "have time for", "something"]], "added": "2026-11-24"},
+"it takes":{"pos": "verb phrase", "past": "it took", "ipa": "/ɪt ˈteɪks/", "pat": [["", "it takes / it took me", "+ time + to do something"]], "added": "2026-11-24"},
+"recharge your batteries":{"pos": "idiom · informal", "ipa": "/riːˈtʃɑːrdʒ jʊr ˈbæt̬.ɚ.iz/", "pat": [["", "recharge your batteries", "at home / on the weekend"]], "added": "2026-11-24"},
+"feel rested":{"pos": "verb phrase", "past": "felt rested", "ipa": "/ˌfiːl ˈres.tɪd/", "pat": [["", "feel rested", "after + something / because …"]], "added": "2026-11-24"},
+"go out":{"pos": "phrasal verb", "past": "went out", "ipa": "/ˌɡoʊ ˈaʊt/", "pat": [["", "go out", "for dinner / tonight / on the weekend"]], "added": "2026-11-24"},
+"get my car washed":{"pos": "verb phrase", "past": "got my car washed", "ipa": "/ˌɡet maɪ ˈkɑːr ˌwɑːʃt/", "pat": [["", "get my car washed", "once a month / last week"]], "added": "2026-12-01"},
+"skip":{"pos": "verb", "ipa": "/skɪp/", "pat": [["", "skip", "breakfast / lunch / a lecture"]], "added": "2026-12-01"},
+"invite someone over":{"pos": "phrasal verb", "ipa": "/ɪnˌvaɪt ˌsʌm.wʌn ˈoʊ.vɚ/", "pat": [["", "invite someone over", "for lunch / for dinner / on Saturday"]], "added": "2026-12-01"},
+"stay home":{"pos": "verb phrase", "ipa": "/ˌsteɪ ˈhoʊm/", "pat": [["", "stay home", "the whole weekend / to do something"]], "added": "2026-12-01"},
+"work out":{"pos": "phrasal verb", "ipa": "/ˌwɝːk ˈaʊt/", "pat": [["", "work out", "at home / at the gym / with my trainer"]], "added": "2026-12-01"},
+"take off my plate":{"pos": "idiom · informal", "past": "took … off my plate", "ipa": "/ˌteɪk ɑːf maɪ ˈpleɪt/", "pat": [["take", "something", "off my plate"]], "added": "2026-12-01"},
+"have an appointment":{"pos": "verb phrase", "past": "had an appointment", "ipa": "/ˌhæv ən əˈpɔɪnt.mənt/", "pat": [["", "have an appointment", "with + person / at + place / at + time"]], "added": "2026-12-01"},
+"be in a meeting":{"pos": "verb phrase", "past": "was in a meeting", "ipa": "/bi ɪn ə ˈmiː.t̬ɪŋ/", "pat": [], "added": "2026-12-01"}
 };
 
 const PHOTOS = {};
 
 /* Topic decks for extra practice. New cards are introduced in deck order, then any card not in a deck. */
 const TOPICS = [
- {"name": "My day", "sub": "Your routine, from our lessons", "color": "gold", "words": ["get up", "wake up", "go to bed", "stay up late", "fall asleep", "sleep well", "sleep in", "walk the dogs", "behind the wheel", "in front of", "every other", "have a meeting", "pick up the phone", "put my phone on silent", "be supposed to", "have time for", "it takes", "recharge your batteries", "feel rested", "go out"]},
+ {"name": "My day", "sub": "Your routine, from our lessons", "color": "gold", "words": ["get up", "wake up", "go to bed", "stay up late", "fall asleep", "sleep well", "sleep in", "walk the dogs", "behind the wheel", "in front of", "every other", "have a meeting", "pick up the phone", "put my phone on silent", "be supposed to", "have time for", "it takes", "recharge your batteries", "feel rested", "go out", "stay home", "skip", "get my car washed", "have an appointment", "be in a meeting"]},
  {"name": "Dogs", "sub": "Busha and Jecky", "color": "teal", "words": ["drop off", "pick up", "take someone to", "cuddle", "spend"]},
- {"name": "Health and the gym", "sub": "Goals, the gym, medicine", "color": "coral", "words": ["go to the gym", "run on the treadmill", "burn calories", "set a goal", "take"]},
- {"name": "Free time", "sub": "TV and weekends", "color": "plum", "words": ["series"]},
- {"name": "Study and my design course", "sub": "Your course and new career", "color": "gold", "words": ["take a course", "change careers", "quit your job", "do an internship", "have a lecture", "commercial design", "have a lot on your plate", "exhausted", "decide to", "get", "take on", "say no to", "career growth opportunity", "a crazy idea", "do interior design", "work on"]}
+ {"name": "Health and the gym", "sub": "Goals, the gym, medicine", "color": "coral", "words": ["go to the gym", "run on the treadmill", "burn calories", "set a goal", "take", "work out"]},
+ {"name": "Free time", "sub": "TV and weekends", "color": "plum", "words": ["series", "invite someone over"]},
+ {"name": "Study and my design course", "sub": "Your course and new career", "color": "gold", "words": ["take a course", "change careers", "quit your job", "do an internship", "have a lecture", "commercial design", "have a lot on your plate", "exhausted", "decide to", "get", "take on", "say no to", "career growth opportunity", "a crazy idea", "do interior design", "work on", "take off my plate"]}
 ];
 
 const ALL = Object.keys(CARDS);
@@ -1169,7 +1185,7 @@ const isDue = w => st(w) && st(w).due <= today();
 const grow = i => i < 1 ? 1 : i < 3 ? 3 : i < 7 ? 7 : Math.min(180, Math.round(i*2));
 const doneToday = () => store.log[today()] || 0;
 /* this week's new cards come first in "Cards to practice today" */
-const NEW_FIRST = ["decide to","get","take on","say no to","career growth opportunity","a crazy idea","do interior design","work on","be supposed to","have time for","it takes","recharge your batteries","feel rested","go out"];
+const NEW_FIRST = ["get my car washed", "skip", "invite someone over", "stay home", "work out", "take off my plate", "have an appointment", "be in a meeting", "decide to", "get", "take on", "say no to", "career growth opportunity", "a crazy idea", "do interior design", "work on", "be supposed to", "have time for", "it takes", "recharge your batteries", "feel rested", "go out"];
 const DAILY_MIN = 8;
 let early = new Set();
 /* ===== NEW CARDS FIRST (shared) ===== */
@@ -1379,7 +1395,7 @@ function renderWeek(){
   document.querySelector("#v-today .secrow").hidden = !ideas.length; $("ideas").hidden = !ideas.length;
   const q = todayQueue();
   $("pcCards").innerHTML = '<span class="pill">Карточки</span>'+
-    (q.length ? '<span class="num">'+q.length+'</span><span class="lbl2">карточек сегодня<br>около '+Math.max(2,Math.round(q.length*0.5))+' мин'+(q.some(w=>NEW_FIRST.includes(w)&&isNew(w))?'<br><b>'+(n=>n+(n%10===1&&n%100!==11?' новая карточка':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?' новые карточки':' новых карточек'))(NEW_FIRST.filter(w=>isNew(w)).length)+' с прошлого урока — про твой курс</b>':'')+'</span><span class="go">Начать <i aria-hidden="true">→</i></span>'
+    (q.length ? '<span class="num">'+q.length+'</span><span class="lbl2">карточек сегодня<br>около '+Math.max(2,Math.round(q.length*0.5))+' мин'+(q.some(w=>NEW_FIRST.includes(w)&&isNew(w))?'<br><b>'+(n=>n+(n%10===1&&n%100!==11?' новая карточка':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?' новые карточки':' новых карточек'))(NEW_FIRST.filter(w=>isNew(w)).length)+' из последних уроков</b>':'')+'</span><span class="go">Начать <i aria-hidden="true">→</i></span>'
               : '<span class="num">✓</span><span class="lbl2">На сегодня всё.<br>До завтра!</span><span class="go">Дополнительная практика <i aria-hidden="true">→</i></span>'); newNote();
   const t0 = today(), wd0 = (new Date(t0*DAY).getUTCDay()+6)%7, mon0 = t0 - wd0;
   $("strip").innerHTML = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map((L,i)=>{
