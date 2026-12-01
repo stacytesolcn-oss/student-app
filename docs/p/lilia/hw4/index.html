@@ -134,10 +134,10 @@ label.tick input{width:22px;height:22px;min-height:0;flex:none}
 <div class="wrap">
   <a class="back" href="../" data-hw-back>← My English</a>
   <div>
-    <p class="eyebrow">Homework · 26 Nov lesson · about 25 min</p>
+    <p class="eyebrow">Homework · 26 Nov lesson · about 35 min</p>
     <h1>Do it your way</h1>
   </div>
-  <div class="how">Grammar from the article “Avoiding the Perfect Mother Trap”: which verb form comes after <b>can, can't, let</b> and after <b>to</b>. Six short parts. Your answers save as you go, so you can stop and come back later.</div>
+  <div class="how">Grammar from the article “Avoiding the Perfect Mother Trap”: which verb form comes after <b>can, can't, let, want</b> and <b>try</b>, and where <b>not</b> goes. Eight short parts. Your answers save as you go, so you can stop and come back later.</div>
   <main id="app"></main>
 </div>
 <script src="../../../kit/hw.js"></script>
@@ -150,9 +150,9 @@ const ART = [
   "Picture the perfect mother. She always looks great. Her home is beautiful. She never feels guilty, and she never feels overwhelmed. It sounds funny, but many of us have this picture in our heads, and we compare ourselves to it.",
   "Whatever mothers decide, someone judges them. So many mothers [try to] *b:look* perfect for other people.",
   {h:"Do it your way"},
-  "Grose says the first step [is to] *b:understand* that the perfect mother is a myth. Every family [can] *a:decide* what matters most to them. Maybe you [let your child] *a:quit* a sport or *a:get* a phone earlier than other kids. That's OK. As Grose says, parenting [can't] *a:follow* a recipe.",
+  "Grose says that the perfect mother is a myth. Every family [can] *a:decide* what matters most to them. Maybe you [let your child] *a:quit* a sport or *a:get* a phone earlier than other kids. That's OK. As Grose says, parenting [can't] *a:follow* a recipe.",
   {h:"Trust yourself"},
-  "Trust your own judgement. When you [can't] *a:live* up to the picture of a perfect family, [try not to] *b:be* so hard on yourself. The perfect mother doesn't exist. There is more than one way [to] *b:raise* happy kids."
+  "Trust your own judgement. When you [can't] *a:live* up to the picture of a perfect family, [try not to] *b:be* so hard on yourself. The perfect mother doesn't exist."
 ];
 const ORIGINAL = "https://www.psychologytoday.com/us/blog/singletons/202301/avoiding-the-perfect-mother-trap";
 /* targets, in order of appearance */
@@ -163,11 +163,11 @@ const QS = [
   {q:"Look at the green verbs after can, can't and let: can live · can't do · can decide · let your child quit. What form are they?",
    o:["the base form: live, do, quit","the past form: lived, did, quitted","the -ing form: living, doing"], a:0,
    fb:"Yes: after can, can't and let, the verb is in the base form. No to, no -ed, no -ing."},
-  {q:"Now the green verbs after want to, try to and is to: want to admit · try to look · is to understand. What form are they?",
-   o:["the past form: admitted, looked","the base form: admit, look, understand","the -ing form: admitting, looking"], a:1,
-   fb:"Yes: after to, it's the base form too."},
+  {q:"Now the green verbs after want to and try to: want to admit · try to look. What form are they?",
+   o:["the past form: admitted, looked","the base form: admit, look","the -ing form: admitting, looking"], a:1,
+   fb:"Yes: after want to and try to, it's the base form too."},
   {q:"So what's the difference between the two groups?",
-   o:["Group 1 (can, can't, let) is about the past.","Group 1 (can, can't, let) has no to. Group 2 (want, try, is) has to before the verb.","There is no difference."], a:1,
+   o:["Group 1 (can, can't, let) is about the past.","Group 1 (can, can't, let) has no to. Group 2 (want, try) has to before the verb.","There is no difference."], a:1,
    fb:"Exactly: can decide (no to) · want to admit (to). But the verb itself is always the base form."},
   {q:"Which one is right?",
    o:["Every family can to decide what matters most.","Every family can decided what matters most.","Every family can decide what matters most."], a:2,
@@ -187,38 +187,71 @@ const C1 = [
   {q:"Many of us don't want ___ that the pressure is too much.", o:["to admit","admit","admitted"], a:0},
   {q:"Every family can ___ what matters most to them.", o:["decided","to decide","decide"], a:2},
   {q:"Some parents let their kids ___ a phone earlier than other kids.", o:["get","to get","got"], a:0},
-  {q:"The first step is ___ that the perfect mother is a myth.", o:["understand","to understand","understood"], a:1},
+  {q:"When you can't live up to the picture, try ___ so hard on yourself.", o:["not be","not to be","to not being"], a:1},
   {q:"As Grose says, parenting can't ___ a recipe.", o:["follow","follows","to follow"], a:0}
 ];
 
+const NQ = [
+  {q:"“We can't do it all.” · “Parenting can't follow a recipe.” Where is not?",
+   o:["after can: can't + base form","after the verb: can do not"], a:0,
+   fb:"Yes: can't + base form → can't do, can't follow."},
+  {q:"“Many of us don't want to admit this.” Where is not?",
+   o:["before want: don't want to + base form","after want: want not admit"], a:0,
+   fb:"Yes: don't want to + base form."},
+  {q:"“Try not to be so hard on yourself.” Where is not here?",
+   o:["before try: don't try to be","between try and to: try not to + base form"], a:1,
+   fb:"Yes: try not to + base form."},
+  {q:"“I try not to compare myself to other mums.” What does it mean?",
+   o:["I make an effort to stop comparing myself.","I don't make an effort to compare myself."], a:0,
+   fb:"Yes: try not to = you work hard NOT to do something."},
+  {q:"Which one is right?",
+   o:["I not try to compare myself to Instagram mums.","I try not compare myself to Instagram mums.","I try not to compare myself to Instagram mums."], a:2,
+   fb:"try + not to + compare."},
+  {q:"Your story: when you were a child, you had to say “Sorry for interrupting”. Which one is right?",
+   o:["My parents let me not interrupt adults.","My parents didn't let me interrupt adults.","My parents didn't let me to interrupt adults."], a:1,
+   fb:"didn't let + someone + base form."}
+];
+
+const NP = [
+  {q:"Many mums ___ that they're struggling.", v:"want / admit", a:["don't want to admit","do not want to admit"], h:"don't want to + base form"},
+  {q:"We ___ it all, and that's OK.", v:"can / do", a:["can't do","cannot do","can not do"], h:"can't + base form"},
+  {q:"___ yourself to other mothers.", v:"try / compare", a:["try not to compare"], h:"try not to + base form"},
+  {q:"My parents ___ me interrupt adults.", v:"let (past)", a:["didn't let","did not let"], h:"didn't let + someone + base form"},
+  {q:"Some parents ___ their kids get a phone early.", v:"let", a:["don't let","do not let"], h:"don't let + someone + base form"},
+  {q:"When I'm tired, I ___ about the perfect mother picture.", v:"try / think", a:["try not to think"], h:"try not to + base form"}
+];
+
+const BANK = ["look","admit","ask","compare","choose","quit","judge","carve"];
 const C2 = [
-  {q:"When I have a lot on my plate, I try ___ out some me time.", v:"carve", a:["to carve"], h:"try + to + base form"},
-  {q:"It's important ___ that every family is different.", v:"understand", a:["to understand"], h:"It's important + to + base form"},
-  {q:"My eldest can't always ___ up with the reading, so Sunday is our homework marathon.", v:"keep", a:["keep"], h:"can't + base form, no to"},
-  {q:"When I was a child, my parents didn't let me ___ adults.", v:"interrupt", a:["interrupt"], h:"let someone + base form, no to"},
-  {q:"We don't have a plan for the weekend. We want ___ it by ear.", v:"play", a:["to play"], h:"want + to + base form"},
-  {q:"Instagram mums try ___ a perfect life.", v:"show", a:["to show"], h:"try + to + base form"},
-  {q:"Sometimes I can't ___ the right word in English.", v:"find", a:["find"], h:"can't + base form, no to"},
-  {q:"I try ___ myself to other mums. (not)", v:"not / compare", a:["not to compare"], h:"try not to + base form: not comes before to"}
+  {q:"Many mums want ___ perfect on Instagram.", a:["to look"], h:"want + to + base form"},
+  {q:"They don't want ___ that they are struggling.", a:["to admit"], h:"don't want + to + base form"},
+  {q:"Some mums can't ___ other mums for help.", a:["ask"], h:"can't + base form, no to"},
+  {q:"I try not ___ myself to other mums at school.", a:["to compare"], h:"try not + to + base form"},
+  {q:"Now I let my girls ___ their own extracurricular activities.", a:["choose"], h:"let someone + base form, no to"},
+  {q:"If your child is really unhappy, you can let her ___ a sport.", a:["quit"], h:"let someone + base form, no to"},
+  {q:"We all try not ___ other mothers, but it isn't easy.", a:["to judge"], h:"try not + to + base form"},
+  {q:"When I have a lot on my plate, I try ___ out some me time.", a:["to carve"], h:"try + to + base form"}
 ];
 
 const FX = [
-  {s:"It's important to understood.", ok:false, re:/\bto understand\b/, bad:/understood/, fix:"It's important to understand."},
-  {s:"It helps you to understood.", ok:false, re:/\bhelps you (to )?understand\b/, bad:/understood/, fix:"It helps you (to) understand."},
-  {s:"We should met in the middle.", ok:false, re:/\bshould meet\b/, bad:/\bmet\b/, fix:"We should meet in the middle. (should works like can)"},
-  {s:"It's important to decide what matters most to your family.", ok:true}
+  {s:"…and try to raise happy kids.", from:"your summary of the article", ok:true, fb:"try to + raise: right!"},
+  {s:"We should met in the middle.", from:"our lesson", ok:false, re:/\bshould meet\b/, bad:/\bmet\b/, fix:"We should meet in the middle. (should works like can: + base form)"},
+  {s:"Not overthink.", from:"your advice for mums in the last homework", ok:false, re:/\btry not to overthink\b/, bad:/^not overthink/, fix:"Try not to overthink.", ask:"Write it as a full sentence with try not to."}
 ];
 
-const STEMS = ["In our family, the girls can…","I don't let them…","I try to… / I try not to…"];
+const STEMS_A = ["Many mothers want to…","They don't want to…","They try not to…"];
+const STEMS_B = ["I let my girls…","I don't let them…","As a mum, I try not to…"];
 
 /* ---------- state ---------- */
 const S = {
   n:{found:TG.map(()=>false), taps:[], shown:false},
   q:QS.map(()=>({picks:[], ok:false})),
   c1:C1.map(()=>({picks:[], ok:false})),
+  nq:NQ.map(()=>({picks:[], ok:false})),
+  np:NP.map(()=>({val:"", tries:[], ok:false})),
   c2:C2.map(()=>({val:"", tries:[], ok:false})),
   fx:FX.map(()=>({choice:[], fixTries:[], ok:false, val:""})),
-  w:{text:"", check:false, voice:false}
+  w:{a:"", b:"", check:false, voice:false}
 };
 let missKey = "";
 const MAX = 2;
@@ -314,8 +347,7 @@ function part2(app){
     const r=el("div","rule");
     r.append(el("b",null,"What you found"));
     r.append(el("p",null,"can / can't / let + base form → can decide · can't follow · let your child quit"));
-    r.append(el("p",null,"want / try / is … + to + base form → want to admit · try to look · is to understand"));
-    r.append(el("p",null,"Not: try not to → try not to be so hard on yourself"));
+    r.append(el("p",null,"want / try + to + base form → want to admit · try to look"));
     r.append(el("p",null,"After all of them: never the past form (not can decided, not to understood)."));
     part.append(r);
   }
@@ -323,48 +355,86 @@ function part2(app){
   return done;
 }
 
-/* ---------- Part 3: about the article ---------- */
+/* ---------- Part 3: where does not go? ---------- */
+function partNot(app){
+  const part=el("section","part");
+  partHead(part,3,"Where does not go?","Look at these sentences from the article and from your stories.");
+  NQ.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.nq[i],"opt",it.fb)));
+  const done=answered(S.nq);
+  if(done){
+    const r=el("div","rule");
+    r.append(el("b",null,"Where not goes"));
+    r.append(el("p",null,"can't + base form → we can't do it all"));
+    r.append(el("p",null,"don't / didn't let + someone + base form → my parents didn't let me interrupt"));
+    r.append(el("p",null,"don't want to + base form → they don't want to admit it"));
+    r.append(el("p",null,"try not to + base form → try not to be so hard on yourself"));
+    part.append(r);
+  }
+  app.append(part);
+  return done;
+}
+
+/* ---------- typed gap item ---------- */
+function typedCard(i, it, st, ph, hintAfter){
+  const done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+  const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q)); card.append(top);
+  const line=el("div","gapline");
+  const inp=el("input"); inp.value=st.val; inp.disabled=done; inp.placeholder=ph||""; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
+  inp.oninput=()=>{ st.val=inp.value; save(); };
+  line.append(inp);
+  if(!done){ const b=el("button",null,"Check"); b.type="button";
+    b.onclick=()=>{ const v=norm(st.val).replace(/’/g,"'"); if(!v) return; st.tries.push(st.val.trim()); if(it.a.includes(v)) st.ok=true; render(); };
+    line.append(b); }
+  card.append(line);
+  if(st.ok) card.append(el("div","fb good","✓ Yes!"));
+  else if(done) card.append(el("div","fb bad","The answer: "+it.a[0]+" ("+it.h+")"));
+  else if(st.tries.length) card.append(el("div","fb bad",hintAfter));
+  return card;
+}
+const typedDone = arr => arr.every(st=>st.ok||st.tries.length>=MAX);
+
+/* ---------- Part 4: about the article ---------- */
 function part3(app){
   const part=el("section","part");
-  partHead(part,3,"About the article","Choose the right form.");
+  partHead(part,4,"About the article","Choose the right form.");
   C1.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.c1[i],"three")));
   app.append(part);
   return answered(S.c1);
 }
 
-/* ---------- Part 4: about you ---------- */
-function part4(app){
+/* ---------- Part 5: say it with not ---------- */
+function partNP(app){
   const part=el("section","part");
-  partHead(part,4,"About you","Write the verb in the right form. Sometimes you need to, sometimes you don't.");
-  C2.forEach((it,i)=>{ const st=S.c2[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
-    const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q)); card.append(top);
-    const line=el("div","gapline");
-    const inp=el("input"); inp.value=st.val; inp.disabled=done; inp.placeholder=it.v; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
-    inp.oninput=()=>{ st.val=inp.value; save(); };
-    line.append(inp);
-    if(!done){ const b=el("button",null,"Check"); b.type="button";
-      b.onclick=()=>{ const v=norm(st.val); if(!v) return; st.tries.push(st.val.trim()); if(it.a.includes(v)) st.ok=true; render(); };
-      line.append(b); }
-    card.append(line);
-    if(st.ok) card.append(el("div","fb good","✓ Yes!"));
-    else if(done) card.append(el("div","fb bad","The answer: "+it.a[0]+" ("+it.h+")"));
-    else if(st.tries.length) card.append(el("div","fb bad","Not quite. Try again: to or no to? And which form?"));
-    part.append(card);
-  });
+  partHead(part,5,"Say it with not","Write the missing words. Use the words in brackets and add not (n't).");
+  NP.forEach((it,i)=>part.append(typedCard(i,{q:it.q+" ("+it.v+")",a:it.a,h:it.h},S.np[i],"","Not quite. Where does not go?")));
   app.append(part);
-  return S.c2.every(st=>st.ok||st.tries.length>=MAX);
+  return typedDone(S.np);
 }
 
-/* ---------- Part 5: your sentences ---------- */
+/* ---------- Part 6: word bank ---------- */
+function part4(app){
+  const part=el("section","part");
+  partHead(part,6,"Mums, the article and you","Choose a verb from the box for each sentence and write it in the right form. Do you need to? Each verb is used once.");
+  const box=el("div","box"); box.append(el("b",null,"Verbs"));
+  const ch=el("div","chips");
+  BANK.forEach(w=>{ const used=C2.some((it,i)=>S.c2[i].ok && it.a[0].split(" ").pop()===w); ch.append(el("span","chip"+(used?" used":""),w)); });
+  box.append(ch); part.append(box);
+  C2.forEach((it,i)=>part.append(typedCard(i,it,S.c2[i],"","Not quite. Which verb? And to or no to?")));
+  app.append(part);
+  return typedDone(S.c2);
+}
+
+/* ---------- Part 7: your sentences ---------- */
 function part5(app){
   const part=el("section","part");
-  partHead(part,5,"Your sentences","These are your sentences from our lessons and homework. Is the verb right? If not, write the sentence again.");
+  partHead(part,7,"Your sentences","These are your own sentences. Is the verb right?");
   FX.forEach((it,i)=>{ const st=S.fx[i], card=el("div","card"+(st.ok?" ok":""));
     const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent","“"+it.s+"”")); card.append(top);
-    const choseRight = st.choice.length && st.choice[st.choice.length-1]===(it.ok?"keep":"fix");
+    card.append(el("p","muted","From "+it.from));
+    const last=st.choice[st.choice.length-1];
+    const choseRight = st.choice.length && last===(it.ok?"keep":"fix");
     const g=el("div","seg");
     [["keep","It's right"],["fix","I need to fix it"]].forEach(([k,t])=>{ const b=el("button",null,t); b.type="button";
-      const last=st.choice[st.choice.length-1];
       if(last===k) b.className = choseRight ? "right" : "wrong";
       b.disabled = choseRight || st.choice.length>=MAX;
       b.onclick=()=>{ st.choice.push(k); if(it.ok && k==="keep") st.ok=true; render(); };
@@ -372,11 +442,12 @@ function part5(app){
     card.append(g);
     const choiceDone = choseRight || st.choice.length>=MAX;
     if(it.ok){
-      if(st.ok) card.append(el("div","fb good","✓ Yes, it's right: important to decide."));
-      else if(choiceDone) card.append(el("div","fb bad","It's right: important to + base form → to decide."));
-      else if(st.choice.length) card.append(el("div","fb bad","Look again: to + base form?"));
+      if(st.ok) card.append(el("div","fb good","✓ Yes, "+it.fb));
+      else if(choiceDone) card.append(el("div","fb bad","It's right: "+it.fb));
+      else if(st.choice.length) card.append(el("div","fb bad","Look again: try to + base form?"));
     } else if(choiceDone){
       if(!choseRight) card.append(el("div","fb bad","There's a mistake in this one. Can you fix it?"));
+      if(it.ask) card.append(el("p",null,it.ask));
       const fixDone = st.ok || st.fixTries.length>=MAX;
       const line=el("div","gapline");
       const inp=el("input"); inp.value=st.val; inp.disabled=fixDone; inp.placeholder="Write the sentence again"; inp.autocapitalize="sentences"; inp.autocomplete="off";
@@ -388,26 +459,32 @@ function part5(app){
       card.append(line);
       if(st.ok) card.append(el("div","fb good","✓ Yes! "+it.fix));
       else if(fixDone) card.append(el("div","fb bad","The answer: "+it.fix));
-      else if(st.fixTries.length) card.append(el("div","fb bad","Not quite. Look at the verb: base form?"));
+      else if(st.fixTries.length) card.append(el("div","fb bad","Not quite. Look at the verb: base form? Where is not?"));
     } else if(st.choice.length) card.append(el("div","fb bad","Look again at the verb."));
     part.append(card);
   });
   app.append(part);
 }
 
-/* ---------- Part 6: your way ---------- */
+/* ---------- Part 8: your turn ---------- */
+function writeCard(n, title, stems, key, rows){
+  const c=el("div","card");
+  c.append(el("p",null,n+". "+title));
+  const u=el("ul","starters"); stems.forEach(x=>u.append(el("li",null,x))); c.append(u);
+  const ta=el("textarea"); ta.rows=rows||4; ta.placeholder="Write here…"; ta.value=S.w[key]; ta.oninput=()=>{ S.w[key]=ta.value; save(); }; c.append(ta);
+  return c;
+}
 function part6(app){
   const part=el("section","part");
-  partHead(part,6,"Your family, your way","The article says every family can decide what matters most to them. What about your family?");
-  const c=el("div","card");
-  c.append(el("p",null,"1. Write 3–4 sentences about your family's rules. You can start like this:"));
-  const u=el("ul","starters"); STEMS.forEach(s=>u.append(el("li",null,s))); c.append(u);
-  const ta=el("textarea"); ta.rows=5; ta.placeholder="Write here…"; ta.value=S.w.text; ta.oninput=()=>{ S.w.text=ta.value; save(); }; c.append(ta);
+  partHead(part,8,"Your turn","Now use the patterns in your own sentences. Finish the sentences and add your own ideas.");
+  part.append(writeCard(1,"Mums today. What do they want, and what don't they want?",STEMS_A,"a"));
+  part.append(writeCard(2,"Your family, your way. Every family can decide what matters most. What about yours?",STEMS_B,"b"));
+  const k=el("div","card");
   const l1=el("label","tick"), cb1=el("input"); cb1.type="checkbox"; cb1.checked=S.w.check; cb1.onchange=()=>{ S.w.check=cb1.checked; save(); };
-  l1.append(cb1, el("span",null,"I checked my verbs after can, can't, let and to: base form, no past form.")); c.append(l1);
-  part.append(c);
+  l1.append(cb1, el("span",null,"I checked my verbs: base form after can, can't, let, want to, try to. And not in the right place."));
+  k.append(l1); part.append(k);
   const v=el("div","card");
-  v.append(el("p",null,"2. Voice message 🎤 A new mum at the girls' school feels a lot of pressure. She wants to be the perfect mother. What would you tell her? Try to use can, can't, let and try to."));
+  v.append(el("p",null,"3. Voice message 🎤 A new mum at the girls' school wants to be the perfect mother, and she feels a lot of pressure. What would you tell her? Try to use can, let, want to and try not to."));
   v.append(el("p","muted","Record a voice message (1–2 minutes) and send it to me in Telegram. Don't read it aloud, just talk."));
   const l2=el("label","tick"), cb2=el("input"); cb2.type="checkbox"; cb2.checked=S.w.voice; cb2.onchange=()=>{ S.w.voice=cb2.checked; save(); };
   l2.append(cb2, el("span",null,"I sent my voice message")); v.append(l2);
@@ -419,7 +496,7 @@ function part6(app){
 function render(){
   const app=document.getElementById("app"); app.innerHTML="";
   reminder(app);
-  const gates=[part1,part2,part3,part4];
+  const gates=[part1,part2,partNot,part3,partNP,part4];
   let open=true;
   for(const f of gates){ if(!open) break; open=f(app); }
   if(open){ part5(app); part6(app); app.append(HW.sendBlock({lang:"en"})); }
@@ -428,33 +505,37 @@ function render(){
 }
 
 /* ---------- summary for Stacy ---------- */
+function choiceLines(L, title, items, states, qText){
+  const f=states.filter(s=>s.ok&&s.picks.length===1).length;
+  L.push(title, "Right first try: "+f+" of "+items.length);
+  items.forEach((it,i)=>{ const st=states[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+qText(it)+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
+  L.push("");
+}
+function typedLines(L, title, items, states){
+  const f=states.filter(s=>s.ok&&s.tries.length===1).length;
+  L.push(title, "Right first try: "+f+" of "+items.length);
+  items.forEach((it,i)=>{ const st=states[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.a[0]+"]")+" → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
+  L.push("");
+}
+const short = q => q.length>70 ? q.slice(0,70)+"…" : q;
 function summary(){
   const L=[];
   const nf=S.n.found.filter(Boolean).length, miss=S.n.taps.filter(t=>t[0]==="✗");
-  L.push("Task 1 · Find the verb after can / can't / let / to (article)", (nf===TG.length&&!S.n.shown?"✓ ":"")+"Found "+nf+" of "+TG.length+(S.n.shown?" (then tapped “show me the rest”)":"")+" · wrong taps: "+miss.length);
+  L.push("Task 1 · Find the verb after can / can't / let / want to / try to (article)", (nf===TG.length&&!S.n.shown?"✓ ":"")+"Found "+nf+" of "+TG.length+(S.n.shown?" (then tapped “show me the rest”)":"")+" · wrong taps: "+miss.length);
   if(miss.length) L.push("✗ Wrong taps: "+miss.map(t=>t.slice(2)).join(", "));
   L.push("");
-  const q1=S.q.filter(s=>s.ok&&s.picks.length===1).length;
-  L.push("Task 2 · Work it out", "Right first try: "+q1+" of "+QS.length);
-  QS.forEach((it,i)=>{ const st=S.q[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+it.q.slice(0,60)+(it.q.length>60?"…":"")+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
-  L.push("");
-  const c1=S.c1.filter(s=>s.ok&&s.picks.length===1).length;
-  L.push("Task 3 · About the article (choose the form)", "Right first try: "+c1+" of "+C1.length);
-  C1.forEach((it,i)=>{ const st=S.c1[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.o[it.a]+"]")+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
-  L.push("");
-  const c2=S.c2.filter(s=>s.ok&&s.tries.length===1).length;
-  L.push("Task 4 · About you (type the form)", "Right first try: "+c2+" of "+C2.length);
-  C2.forEach((it,i)=>{ const st=S.c2[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.a[0]+"]")+" → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
-  L.push("");
-  const fx=S.fx.filter((s,i)=>s.ok).length;
-  L.push("Task 5 · Her own sentences (keep or fix)", "Got "+fx+" of "+FX.length);
+  choiceLines(L,"Task 2 · Work it out: the base form",QS,S.q,it=>short(it.q));
+  choiceLines(L,"Task 3 · Work it out: where does not go?",NQ,S.nq,it=>short(it.q));
+  choiceLines(L,"Task 4 · About the article (choose the form)",C1,S.c1,it=>it.q.replace("___","["+it.o[it.a]+"]"));
+  typedLines(L,"Task 5 · Say it with not",NP.map(it=>({q:it.q+" ("+it.v+")",a:it.a})),S.np);
+  typedLines(L,"Task 6 · Word bank: mums, the article and you",C2,S.c2);
+  L.push("Task 7 · Her own sentences (keep or fix)", "Got "+S.fx.filter(s=>s.ok).length+" of "+FX.length);
   FX.forEach((it,i)=>{ const st=S.fx[i];
-    const ch=st.choice.map(c=>c==="keep"?"right":"fix").join(" → ")||"—";
-    let line=(st.ok?"✓ ":st.choice.length?"✗ ":"")+(i+1)+". “"+it.s+"” · said: "+ch;
+    let line=(st.ok?"✓ ":st.choice.length?"✗ ":"")+(i+1)+". “"+it.s+"” · said: "+(st.choice.map(c=>c==="keep"?"right":"fix").join(" → ")||"—");
     if(!it.ok) line+=" · her fix: "+(st.fixTries.length?"“"+st.fixTries.join("” → “")+"” ("+tries(st.fixTries.length)+")":"—");
     L.push(line); });
   L.push("");
-  L.push("Task 6 · Her family's rules (free writing)", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
+  L.push("Task 8 · Freer writing", "Mums today:", S.w.a.trim()||"—", "Her family:", S.w.b.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
   L.push("Voice message (advice for a new mum): "+(S.w.voice?"she says she sent it":"not marked"));
   return L.join("\n");
 }
@@ -465,14 +546,15 @@ HW.start({
   set:(z)=>{
     if(z.n&&Array.isArray(z.n.found)&&z.n.found.length===TG.length) S.n={found:z.n.found, taps:Array.isArray(z.n.taps)?z.n.taps:[], shown:!!z.n.shown};
     if(Array.isArray(z.q)&&z.q.length===QS.length) S.q=z.q;
+    if(Array.isArray(z.nq)&&z.nq.length===NQ.length) S.nq=z.nq;
     if(Array.isArray(z.c1)&&z.c1.length===C1.length) S.c1=z.c1;
+    if(Array.isArray(z.np)&&z.np.length===NP.length) S.np=z.np;
     if(Array.isArray(z.c2)&&z.c2.length===C2.length) S.c2=z.c2;
     if(Array.isArray(z.fx)&&z.fx.length===FX.length) S.fx=z.fx;
-    if(z.w) S.w={text:String(z.w.text||""), check:!!z.w.check, voice:!!z.w.voice};
+    if(z.w) S.w={a:String(z.w.a||""), b:String(z.w.b||""), check:!!z.w.check, voice:!!z.w.voice};
   },
   summary, render
 });
-
 </script>
 </body>
 </html>
