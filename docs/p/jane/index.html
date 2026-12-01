@@ -1182,8 +1182,9 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 /* ---------- storage (this browser only, for the prototype) ---------- */
 const KEY = "jane-english-v1";
 let store = {s:{}, log:{}, off:0};
-try{ const raw = (window.__STATE && window.__STATE.cards) || JSON.parse(localStorage.getItem(KEY)||"null"); if(raw && raw.s) store = Object.assign(store, raw); }catch(e){}
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} try{ window.__sync && __sync("cards", store); }catch(e){} };
+const PREVIEW = /[?&]preview=1/.test(location.search); /* teacher preview: never read or write this device's saved progress */
+try{ const raw = (window.__STATE && window.__STATE.cards) || (PREVIEW ? null : JSON.parse(localStorage.getItem(KEY)||"null")); if(raw && raw.s) store = Object.assign(store, raw); }catch(e){}
+const save = () => { if(PREVIEW) return; try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} try{ window.__sync && __sync("cards", store); }catch(e){} };
 
 /* ---------- days ---------- */
 const DAY = 864e5;
@@ -1743,8 +1744,8 @@ testUI(); render();
 /* ---------- My diary: daily entries, saved on this phone. Verb bank = words from the 08.10 board only. ---------- */
 (function(){
   var DK = "jane-diary-v1", D = {e:{}, sent:{}};
-  try{ var r = (window.__STATE && window.__STATE.diary) || JSON.parse(localStorage.getItem(DK)||"null"); if(r && r.e) D = {e:r.e||{}, sent:r.sent||{}}; }catch(e){}
-  function dsave(){ try{ localStorage.setItem(DK, JSON.stringify(D)); }catch(e){} try{ window.__sync && __sync("diary", D); }catch(e){} }
+  try{ var r = (window.__STATE && window.__STATE.diary) || (/[?&]preview=1/.test(location.search) ? null : JSON.parse(localStorage.getItem(DK)||"null")); if(r && r.e) D = {e:r.e||{}, sent:r.sent||{}}; }catch(e){}
+  function dsave(){ if(/[?&]preview=1/.test(location.search)) return; try{ localStorage.setItem(DK, JSON.stringify(D)); }catch(e){} try{ window.__sync && __sync("diary", D); }catch(e){} }
 
   /* base / past / options. Options read after the verb: "went" + "to the gym". */
   var VERBS = [
