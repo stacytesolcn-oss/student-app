@@ -1,0 +1,478 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Do it your way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Raleway:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FCFAF5; --ink:#231815; --muted:#6E5C52; --line:#E3D9C8;
+  --brown:#643A24; --on-brown:#F6F1E7;
+  --butter:#F4DC96; --butter-soft:#FAF0CF;
+  --blue-soft:#E3EEF4; --blue-ink:#2F4C5E;
+  --good:#2E6B45; --good-soft:#E2F0E5; --warn:#8A4B12; --warn-soft:#F6E6D3;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --caps:"Raleway","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#231815; --card:#2E211C; --ink:#F3ECDF; --muted:#BCA995; --line:#46352C;
+  --brown:#F4DC96; --on-brown:#231815;
+  --butter:#F4DC96; --butter-soft:#3F3422;
+  --blue-soft:#253743; --blue-ink:#C1DBE8;
+  --good:#9FD3AE; --good-soft:#1F3426; --warn:#F0C08E; --warn-soft:#3E2B1B;
+  color-scheme:dark }}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.back{color:var(--muted);font-size:.9rem;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:2.4rem} h2{font-size:1.8rem} h3{font-size:1.35rem}
+p{margin:0}
+.eyebrow{font-family:var(--caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.part{display:grid;gap:12px;padding-top:10px}
+.how{background:var(--butter-soft);border-radius:20px;padding:14px 16px;display:grid;gap:6px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px;min-width:0}
+.card.ok{border-color:var(--good)}
+.top{display:flex;align-items:flex-start;gap:10px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--on-brown);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none;margin-top:2px}
+.card.ok .num{background:var(--good);color:var(--card)}
+.sent{font-size:1.05rem;line-height:1.5}
+.hint{font-family:var(--caps);letter-spacing:.06em;font-weight:700;color:var(--muted);font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:10px 16px;font-weight:600;font-size:.92rem;border:1.5px solid var(--brown);background:var(--brown);color:var(--on-brown);min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+button[disabled]{opacity:.45;cursor:default}
+input,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px}
+textarea{min-height:72px;resize:vertical}
+input:disabled{opacity:.8}
+.fb{font-size:.93rem;border-radius:12px;padding:8px 12px}
+.fb.good{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--warn-soft);color:var(--warn)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:8px 6px;font-size:.88rem;border-radius:12px;background:var(--card);color:var(--ink);border-color:var(--line)}
+.seg button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+.seg button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.seg button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.box{background:var(--blue-soft);color:var(--blue-ink);border-radius:14px;padding:10px 12px;font-size:.93rem}
+.box b{display:block;font-family:var(--caps);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.88rem;color:var(--ink)}
+.chip.used{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+ul.starters{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.95rem}
+.article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;font-size:1.02rem;line-height:1.65}
+.article h3{font-size:1.5rem}
+.photo{width:100%;height:auto;border-radius:14px;display:block;margin:4px 0}
+.gl{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 3px;cursor:pointer}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--brown);color:var(--on-brown);padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:flex-start;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.sheet[hidden]{display:none}
+.sheet div{flex:1;max-width:560px;margin:0 auto}
+.sheet b{display:block;font-size:1.05rem}
+.sheet button{background:transparent;border-color:var(--on-brown);color:var(--on-brown);min-height:36px;padding:4px 12px}
+.guess{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.guess:last-child{border-bottom:0}
+.tag{font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 10px;flex:none}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.bad{background:var(--warn-soft);color:var(--warn)}
+a{color:var(--brown)}
+.hw-sent{background:#dff0e4;color:#2f7d4a;font-weight:700;border-radius:12px;padding:10px 14px}
+.tok{border-radius:6px;padding:1px 1px;cursor:pointer}
+.tok.hit{background:var(--good-soft);color:var(--good);font-weight:700}
+.tok.sel{background:var(--butter);color:#231815;font-weight:600}
+.tok.miss{background:var(--warn-soft)}
+.mark{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 2px;font-weight:600}
+.txt{font-size:1.05rem;line-height:1.85}
+.counter{font-family:var(--caps);font-weight:700;letter-spacing:.06em;font-size:.85rem;color:var(--brown)}
+.chg{display:grid;gap:2px;border-left:4px solid var(--good);padding:4px 10px;font-size:.95rem}
+.chg s{color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;border-radius:14px;text-align:left;padding:8px 12px}
+.pick button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pgrid button{padding:6px 0;border-radius:10px;background:var(--card);color:var(--ink);border-color:var(--line);min-height:40px}
+.pgrid button.right{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+.pgrid button.wrong{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--butter);color:#231815;font-size:.75rem;font-weight:700;margin-right:6px;vertical-align:2px}
+.article h4{font-family:var(--caps);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 -4px}
+.mcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;color:var(--ink);font-weight:500;width:100%;min-height:48px}
+.mcard.her{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-soft)}
+.mcard.on{border-color:var(--brown);box-shadow:0 0 0 2px var(--brown) inset}
+.mcard.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.cols>div{display:grid;gap:8px}
+.pair{display:grid;gap:8px;background:var(--good-soft);border:1px solid var(--good);border-radius:16px;padding:10px}
+.pair .her{font-size:.92rem;color:var(--good)}
+.plan{display:grid;gap:4px;font-size:.95rem}
+</style>
+<style>
+.tok{display:inline;border-radius:6px;padding:1px 2px;cursor:pointer}
+.tok.hit{background:var(--good-soft);color:var(--good);font-weight:700}
+.tok.miss{background:var(--warn-soft);animation:sh .35s}
+.trg{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 3px;font-weight:600}
+.rule{background:var(--good-soft);color:var(--ink);border:1px solid var(--good);border-radius:16px;padding:12px 14px;display:grid;gap:6px;font-size:.96rem}
+.rule b{color:var(--good)}
+.remind{background:var(--blue-soft);color:var(--blue-ink);border-radius:20px;padding:14px 16px;display:grid;gap:8px;font-size:.95rem}
+.remind a{color:var(--blue-ink);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.three button{padding:8px 4px;font-size:.92rem;border-radius:12px;background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
+.three button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.three button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.opt{display:grid;gap:6px}
+.opt button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;border-radius:14px;text-align:left;padding:10px 12px}
+.opt button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.opt button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.gapline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gapline input{flex:1;min-width:140px}
+label.tick{display:flex;gap:10px;align-items:center;font-size:.95rem}
+label.tick input{width:22px;height:22px;min-height:0;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../" data-hw-back>← My English</a>
+  <div>
+    <p class="eyebrow">Homework · 26 Nov lesson · about 25 min</p>
+    <h1>Do it your way</h1>
+  </div>
+  <div class="how">Grammar from the article “Avoiding the Perfect Mother Trap”: which verb form comes after <b>can, can't, let</b> and after <b>to</b>. Six short parts. Your answers save as you go, so you can stop and come back later.</div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+/* ---------- content ---------- */
+const ART = [
+  {h:"Too much pressure"},
+  "Today there is too much pressure on mothers. The expectations are so high that almost nobody [can] *a:live* up to them. Many of us don't [want to] *b:admit* this, even to ourselves. We feel guilty when we [can't] *a:do* it all.",
+  {h:"The perfect mother"},
+  "Picture the perfect mother. She always looks great. Her home is beautiful. She never feels guilty, and she never feels overwhelmed. It sounds funny, but many of us have this picture in our heads, and we compare ourselves to it.",
+  "Whatever mothers decide, someone judges them. So many mothers [try to] *b:look* perfect for other people.",
+  {h:"Do it your way"},
+  "Grose says the first step [is to] *b:understand* that the perfect mother is a myth. Every family [can] *a:decide* what matters most to them. Maybe you [let your child] *a:quit* a sport or *a:get* a phone earlier than other kids. That's OK. As Grose says, parenting [can't] *a:follow* a recipe.",
+  {h:"Trust yourself"},
+  "Trust your own judgement. When you [can't] *a:live* up to the picture of a perfect family, [try not to] *b:be* so hard on yourself. The perfect mother doesn't exist. There is more than one way [to] *b:raise* happy kids."
+];
+const ORIGINAL = "https://www.psychologytoday.com/us/blog/singletons/202301/avoiding-the-perfect-mother-trap";
+/* targets, in order of appearance */
+const TG = [];
+ART.forEach(x=>{ if(typeof x==="string") x.replace(/\*([ab]):([^*]+)\*/g,(m,g,w)=>{TG.push({g,w});return m;}); });
+
+const QS = [
+  {q:"Look at the green verbs after can, can't and let: can live · can't do · can decide · let your child quit. What form are they?",
+   o:["the base form: live, do, quit","the past form: lived, did, quitted","the -ing form: living, doing"], a:0,
+   fb:"Yes: after can, can't and let, the verb is in the base form. No to, no -ed, no -ing."},
+  {q:"Now the green verbs after want to, try to and is to: want to admit · try to look · is to understand. What form are they?",
+   o:["the past form: admitted, looked","the base form: admit, look, understand","the -ing form: admitting, looking"], a:1,
+   fb:"Yes: after to, it's the base form too."},
+  {q:"So what's the difference between the two groups?",
+   o:["Group 1 (can, can't, let) is about the past.","Group 1 (can, can't, let) has no to. Group 2 (want, try, is) has to before the verb.","There is no difference."], a:1,
+   fb:"Exactly: can decide (no to) · want to admit (to). But the verb itself is always the base form."},
+  {q:"Which one is right?",
+   o:["Every family can to decide what matters most.","Every family can decided what matters most.","Every family can decide what matters most."], a:2,
+   fb:"can + decide. No to after can and can't."},
+  {q:"Is this sentence right? “Many of us don't want to admitted this.”",
+   o:["Yes, it's right.","No: want to admit."], a:1,
+   fb:"Right: after to, the base form. Never to + past form."},
+  {q:"Is this sentence right? “I let my daughter to choose her activities.”",
+   o:["Yes, it's right.","No: let my daughter choose."], a:1,
+   fb:"Right: let works like can. let someone + base form, no to."}
+];
+
+const C1 = [
+  {q:"Almost nobody can ___ up to these expectations.", o:["lived","live","to live"], a:1},
+  {q:"Many mothers try ___ perfect for other people.", o:["look","looked","to look"], a:2},
+  {q:"Mothers feel guilty when they can't ___ it all.", o:["to do","do","did"], a:1},
+  {q:"Many of us don't want ___ that the pressure is too much.", o:["to admit","admit","admitted"], a:0},
+  {q:"Every family can ___ what matters most to them.", o:["decided","to decide","decide"], a:2},
+  {q:"Some parents let their kids ___ a phone earlier than other kids.", o:["get","to get","got"], a:0},
+  {q:"The first step is ___ that the perfect mother is a myth.", o:["understand","to understand","understood"], a:1},
+  {q:"As Grose says, parenting can't ___ a recipe.", o:["follow","follows","to follow"], a:0}
+];
+
+const C2 = [
+  {q:"When I have a lot on my plate, I try ___ out some me time.", v:"carve", a:["to carve"], h:"try + to + base form"},
+  {q:"It's important ___ that every family is different.", v:"understand", a:["to understand"], h:"It's important + to + base form"},
+  {q:"My eldest can't always ___ up with the reading, so Sunday is our homework marathon.", v:"keep", a:["keep"], h:"can't + base form, no to"},
+  {q:"When I was a child, my parents didn't let me ___ adults.", v:"interrupt", a:["interrupt"], h:"let someone + base form, no to"},
+  {q:"We don't have a plan for the weekend. We want ___ it by ear.", v:"play", a:["to play"], h:"want + to + base form"},
+  {q:"Instagram mums try ___ a perfect life.", v:"show", a:["to show"], h:"try + to + base form"},
+  {q:"Sometimes I can't ___ the right word in English.", v:"find", a:["find"], h:"can't + base form, no to"},
+  {q:"I try ___ myself to other mums. (not)", v:"not / compare", a:["not to compare"], h:"try not to + base form: not comes before to"}
+];
+
+const FX = [
+  {s:"It's important to understood.", ok:false, re:/\bto understand\b/, bad:/understood/, fix:"It's important to understand."},
+  {s:"It helps you to understood.", ok:false, re:/\bhelps you (to )?understand\b/, bad:/understood/, fix:"It helps you (to) understand."},
+  {s:"We should met in the middle.", ok:false, re:/\bshould meet\b/, bad:/\bmet\b/, fix:"We should meet in the middle. (should works like can)"},
+  {s:"It's important to decide what matters most to your family.", ok:true}
+];
+
+const STEMS = ["In our family, the girls can…","I don't let them…","I try to… / I try not to…"];
+
+/* ---------- state ---------- */
+const S = {
+  n:{found:TG.map(()=>false), taps:[], shown:false},
+  q:QS.map(()=>({picks:[], ok:false})),
+  c1:C1.map(()=>({picks:[], ok:false})),
+  c2:C2.map(()=>({val:"", tries:[], ok:false})),
+  fx:FX.map(()=>({choice:[], fixTries:[], ok:false, val:""})),
+  w:{text:"", check:false, voice:false}
+};
+let missKey = "";
+const MAX = 2;
+const norm = s => String(s||"").toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim();
+const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+const save = () => { try{ HW.save(); }catch(e){} };
+const tries = n => n+" "+(n===1?"try":"tries");
+function hwLink(path){
+  let a=""; try{ const t=sessionStorage.getItem("tgInit"); if(t) a="tgWebAppData="+encodeURIComponent(t); else { const k=localStorage.getItem("myKey"); if(k) a="k="+encodeURIComponent(k); } }catch(e){}
+  if(!a && location.hash.length>1) a=location.hash.slice(1);
+  return path+(a?"#"+a:"");
+}
+function partHead(part, n, title, sub){
+  part.append(el("p","eyebrow","Part "+n), el("h2",null,title));
+  if(sub) part.append(el("p","muted",sub));
+}
+
+/* ---------- reminder ---------- */
+function reminder(app){
+  const r=el("div","remind");
+  r.append(el("p",null,"Before you start: last week's second homework, “Feeling seen”, is still there for you. Two short parts from a mum's blog and a voice message. Do it if you have time this week."));
+  const a=el("a",null,"Open “Feeling seen” →"); a.href=hwLink("../hw3/"); r.append(a);
+  app.append(r);
+}
+
+/* ---------- Part 1: read + notice ---------- */
+function part1(app){
+  const part=el("section","part");
+  partHead(part,1,"Back to the article","Here is the article from your last homework, a little shorter. Read it again first.");
+  part.append(el("div","how","Then look at the yellow words: can, can't, let, want to, try to… Tap the verb that comes right after each one. It turns green."));
+  const found=S.n.found.filter(Boolean).length, done=found===TG.length||S.n.shown;
+  const cnt=el("p","counter","Found "+found+" of "+TG.length);
+  const art=el("article","article"); let ti=0, wi=0;
+  ART.forEach(x=>{
+    if(typeof x!=="string"){ art.append(el("h4",null,x.h)); return; }
+    const p=el("p");
+    x.split(/(\[[^\]]+\]|\*[ab]:[^*]+\*)/).forEach(bit=>{
+      if(!bit) return;
+      let m=bit.match(/^\[(.+)\]$/);
+      if(m){ p.append(el("span","trg",m[1])); return; }
+      m=bit.match(/^\*([ab]):(.+)\*$/);
+      if(m){ const idx=ti++, s=el("span","tok"+(S.n.found[idx]||S.n.shown?" hit":""),m[2]);
+        if(!done && !S.n.found[idx]) s.onclick=()=>{ S.n.found[idx]=true; S.n.taps.push("✓ "+m[2]); missKey=""; render(); };
+        p.append(s); return; }
+      bit.split(/(\s+)/).forEach(w=>{
+        if(!w.trim()){ p.append(document.createTextNode(w)); return; }
+        const key="w"+(wi++), clean=w.replace(/[.,!?“”"]/g,"");
+        const s=el("span","tok"+(missKey===key?" miss":""),w);
+        if(!done && clean) s.onclick=()=>{ S.n.taps.push("✗ "+clean); missKey=key; render(); };
+        p.append(s);
+      });
+    });
+    art.append(p);
+  });
+  const src=el("p","muted"); src.style.fontSize=".9rem";
+  src.append(document.createTextNode("Adapted from Susan Newman, Psychology Today, 4 Jan 2023. "));
+  const a=el("a",null,"Read the original →"); a.href=ORIGINAL; a.target="_blank"; a.rel="noopener"; src.append(a); art.append(src);
+  part.append(cnt, art);
+  if(missKey && !done) part.append(el("div","fb bad","Not this one. Look for the verb right after a yellow word."));
+  if(found===TG.length) part.append(el("div","fb good","✓ You found all "+TG.length+" verbs!"));
+  else if(S.n.shown) part.append(el("div","fb good","Here they are: all the green verbs."));
+  else if(S.n.taps.length>=6){ const b=el("button","ghost","Show me the rest"); b.type="button"; b.onclick=()=>{S.n.shown=true; render();}; part.append(b); }
+  app.append(part);
+  return done;
+}
+
+/* ---------- generic choice item ---------- */
+function choiceCard(i, text, opts, ans, st, cls, fb){
+  const done=st.ok||st.picks.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+  const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",text)); card.append(top);
+  const g=el("div",cls);
+  opts.forEach((o,k)=>{ const b=el("button",null,o); b.type="button";
+    if(st.picks.includes(k)) b.className = k===ans ? "right" : "wrong";
+    else if(done && !st.ok && k===ans) b.className="right";
+    b.disabled=done;
+    b.onclick=()=>{ st.picks.push(k); if(k===ans) st.ok=true; render(); };
+    g.append(b); });
+  card.append(g);
+  if(st.ok) card.append(el("div","fb good","✓ "+(fb||"Yes!")));
+  else if(done) card.append(el("div","fb bad","The answer is in green. "+(fb||"")));
+  else if(st.picks.length) card.append(el("div","fb bad","Not quite. Try again."));
+  return card;
+}
+const answered = arr => arr.every(st=>st.ok||st.picks.length>=MAX);
+
+/* ---------- Part 2: work it out ---------- */
+function part2(app){
+  const part=el("section","part");
+  partHead(part,2,"Work it out","Look at the green verbs in the article and answer the questions.");
+  QS.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.q[i],"opt",it.fb)));
+  const done=answered(S.q);
+  if(done){
+    const r=el("div","rule");
+    r.append(el("b",null,"What you found"));
+    r.append(el("p",null,"can / can't / let + base form → can decide · can't follow · let your child quit"));
+    r.append(el("p",null,"want / try / is … + to + base form → want to admit · try to look · is to understand"));
+    r.append(el("p",null,"Not: try not to → try not to be so hard on yourself"));
+    r.append(el("p",null,"After all of them: never the past form (not can decided, not to understood)."));
+    part.append(r);
+  }
+  app.append(part);
+  return done;
+}
+
+/* ---------- Part 3: about the article ---------- */
+function part3(app){
+  const part=el("section","part");
+  partHead(part,3,"About the article","Choose the right form.");
+  C1.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.c1[i],"three")));
+  app.append(part);
+  return answered(S.c1);
+}
+
+/* ---------- Part 4: about you ---------- */
+function part4(app){
+  const part=el("section","part");
+  partHead(part,4,"About you","Write the verb in the right form. Sometimes you need to, sometimes you don't.");
+  C2.forEach((it,i)=>{ const st=S.c2[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+    const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q)); card.append(top);
+    const line=el("div","gapline");
+    const inp=el("input"); inp.value=st.val; inp.disabled=done; inp.placeholder=it.v; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
+    inp.oninput=()=>{ st.val=inp.value; save(); };
+    line.append(inp);
+    if(!done){ const b=el("button",null,"Check"); b.type="button";
+      b.onclick=()=>{ const v=norm(st.val); if(!v) return; st.tries.push(st.val.trim()); if(it.a.includes(v)) st.ok=true; render(); };
+      line.append(b); }
+    card.append(line);
+    if(st.ok) card.append(el("div","fb good","✓ Yes!"));
+    else if(done) card.append(el("div","fb bad","The answer: "+it.a[0]+" ("+it.h+")"));
+    else if(st.tries.length) card.append(el("div","fb bad","Not quite. Try again: to or no to? And which form?"));
+    part.append(card);
+  });
+  app.append(part);
+  return S.c2.every(st=>st.ok||st.tries.length>=MAX);
+}
+
+/* ---------- Part 5: your sentences ---------- */
+function part5(app){
+  const part=el("section","part");
+  partHead(part,5,"Your sentences","These are your sentences from our lessons and homework. Is the verb right? If not, write the sentence again.");
+  FX.forEach((it,i)=>{ const st=S.fx[i], card=el("div","card"+(st.ok?" ok":""));
+    const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent","“"+it.s+"”")); card.append(top);
+    const choseRight = st.choice.length && st.choice[st.choice.length-1]===(it.ok?"keep":"fix");
+    const g=el("div","seg");
+    [["keep","It's right"],["fix","I need to fix it"]].forEach(([k,t])=>{ const b=el("button",null,t); b.type="button";
+      const last=st.choice[st.choice.length-1];
+      if(last===k) b.className = choseRight ? "right" : "wrong";
+      b.disabled = choseRight || st.choice.length>=MAX;
+      b.onclick=()=>{ st.choice.push(k); if(it.ok && k==="keep") st.ok=true; render(); };
+      g.append(b); });
+    card.append(g);
+    const choiceDone = choseRight || st.choice.length>=MAX;
+    if(it.ok){
+      if(st.ok) card.append(el("div","fb good","✓ Yes, it's right: important to decide."));
+      else if(choiceDone) card.append(el("div","fb bad","It's right: important to + base form → to decide."));
+      else if(st.choice.length) card.append(el("div","fb bad","Look again: to + base form?"));
+    } else if(choiceDone){
+      if(!choseRight) card.append(el("div","fb bad","There's a mistake in this one. Can you fix it?"));
+      const fixDone = st.ok || st.fixTries.length>=MAX;
+      const line=el("div","gapline");
+      const inp=el("input"); inp.value=st.val; inp.disabled=fixDone; inp.placeholder="Write the sentence again"; inp.autocapitalize="sentences"; inp.autocomplete="off";
+      inp.oninput=()=>{ st.val=inp.value; save(); };
+      line.append(inp);
+      if(!fixDone){ const b=el("button",null,"Check"); b.type="button";
+        b.onclick=()=>{ const v=norm(st.val); if(!v) return; st.fixTries.push(st.val.trim()); if(it.re.test(v) && !it.bad.test(v)) st.ok=true; render(); };
+        line.append(b); }
+      card.append(line);
+      if(st.ok) card.append(el("div","fb good","✓ Yes! "+it.fix));
+      else if(fixDone) card.append(el("div","fb bad","The answer: "+it.fix));
+      else if(st.fixTries.length) card.append(el("div","fb bad","Not quite. Look at the verb: base form?"));
+    } else if(st.choice.length) card.append(el("div","fb bad","Look again at the verb."));
+    part.append(card);
+  });
+  app.append(part);
+}
+
+/* ---------- Part 6: your way ---------- */
+function part6(app){
+  const part=el("section","part");
+  partHead(part,6,"Your family, your way","The article says every family can decide what matters most to them. What about your family?");
+  const c=el("div","card");
+  c.append(el("p",null,"1. Write 3–4 sentences about your family's rules. You can start like this:"));
+  const u=el("ul","starters"); STEMS.forEach(s=>u.append(el("li",null,s))); c.append(u);
+  const ta=el("textarea"); ta.rows=5; ta.placeholder="Write here…"; ta.value=S.w.text; ta.oninput=()=>{ S.w.text=ta.value; save(); }; c.append(ta);
+  const l1=el("label","tick"), cb1=el("input"); cb1.type="checkbox"; cb1.checked=S.w.check; cb1.onchange=()=>{ S.w.check=cb1.checked; save(); };
+  l1.append(cb1, el("span",null,"I checked my verbs after can, can't, let and to: base form, no past form.")); c.append(l1);
+  part.append(c);
+  const v=el("div","card");
+  v.append(el("p",null,"2. Voice message 🎤 A new mum at the girls' school feels a lot of pressure. She wants to be the perfect mother. What would you tell her? Try to use can, can't, let and try to."));
+  v.append(el("p","muted","Record a voice message (1–2 minutes) and send it to me in Telegram. Don't read it aloud, just talk."));
+  const l2=el("label","tick"), cb2=el("input"); cb2.type="checkbox"; cb2.checked=S.w.voice; cb2.onchange=()=>{ S.w.voice=cb2.checked; save(); };
+  l2.append(cb2, el("span",null,"I sent my voice message")); v.append(l2);
+  part.append(v);
+  app.append(part);
+}
+
+/* ---------- render ---------- */
+function render(){
+  const app=document.getElementById("app"); app.innerHTML="";
+  reminder(app);
+  const gates=[part1,part2,part3,part4];
+  let open=true;
+  for(const f of gates){ if(!open) break; open=f(app); }
+  if(open){ part5(app); part6(app); app.append(HW.sendBlock({lang:"en"})); }
+  else app.append(el("p","muted","Finish this part to see the next one."));
+  save();
+}
+
+/* ---------- summary for Stacy ---------- */
+function summary(){
+  const L=[];
+  const nf=S.n.found.filter(Boolean).length, miss=S.n.taps.filter(t=>t[0]==="✗");
+  L.push("Task 1 · Find the verb after can / can't / let / to (article)", (nf===TG.length&&!S.n.shown?"✓ ":"")+"Found "+nf+" of "+TG.length+(S.n.shown?" (then tapped “show me the rest”)":"")+" · wrong taps: "+miss.length);
+  if(miss.length) L.push("✗ Wrong taps: "+miss.map(t=>t.slice(2)).join(", "));
+  L.push("");
+  const q1=S.q.filter(s=>s.ok&&s.picks.length===1).length;
+  L.push("Task 2 · Work it out", "Right first try: "+q1+" of "+QS.length);
+  QS.forEach((it,i)=>{ const st=S.q[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+it.q.slice(0,60)+(it.q.length>60?"…":"")+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
+  L.push("");
+  const c1=S.c1.filter(s=>s.ok&&s.picks.length===1).length;
+  L.push("Task 3 · About the article (choose the form)", "Right first try: "+c1+" of "+C1.length);
+  C1.forEach((it,i)=>{ const st=S.c1[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.o[it.a]+"]")+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
+  L.push("");
+  const c2=S.c2.filter(s=>s.ok&&s.tries.length===1).length;
+  L.push("Task 4 · About you (type the form)", "Right first try: "+c2+" of "+C2.length);
+  C2.forEach((it,i)=>{ const st=S.c2[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.a[0]+"]")+" → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
+  L.push("");
+  const fx=S.fx.filter((s,i)=>s.ok).length;
+  L.push("Task 5 · Her own sentences (keep or fix)", "Got "+fx+" of "+FX.length);
+  FX.forEach((it,i)=>{ const st=S.fx[i];
+    const ch=st.choice.map(c=>c==="keep"?"right":"fix").join(" → ")||"—";
+    let line=(st.ok?"✓ ":st.choice.length?"✗ ":"")+(i+1)+". “"+it.s+"” · said: "+ch;
+    if(!it.ok) line+=" · her fix: "+(st.fixTries.length?"“"+st.fixTries.join("” → “")+"” ("+tries(st.fixTries.length)+")":"—");
+    L.push(line); });
+  L.push("");
+  L.push("Task 6 · Her family's rules (free writing)", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
+  L.push("Voice message (advice for a new mum): "+(S.w.voice?"she says she sent it":"not marked"));
+  return L.join("\n");
+}
+
+HW.start({
+  id:"hw4", title:"Do it your way (26 Nov)",
+  get:()=>S,
+  set:(z)=>{
+    if(z.n&&Array.isArray(z.n.found)&&z.n.found.length===TG.length) S.n={found:z.n.found, taps:Array.isArray(z.n.taps)?z.n.taps:[], shown:!!z.n.shown};
+    if(Array.isArray(z.q)&&z.q.length===QS.length) S.q=z.q;
+    if(Array.isArray(z.c1)&&z.c1.length===C1.length) S.c1=z.c1;
+    if(Array.isArray(z.c2)&&z.c2.length===C2.length) S.c2=z.c2;
+    if(Array.isArray(z.fx)&&z.fx.length===FX.length) S.fx=z.fx;
+    if(z.w) S.w={text:String(z.w.text||""), check:!!z.w.check, voice:!!z.w.voice};
+  },
+  summary, render
+});
+
+</script>
+</body>
+</html>
