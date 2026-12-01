@@ -21,7 +21,7 @@ Deno.serve(async (req) => {
     if (!h.startsWith("key ") || !safeEq(h.slice(4), c.TEACHER_KEY || "")) return send(401, { error: "teacher only" });
     const { page, text, button } = await req.json();
     if (typeof text !== "string" || !text.trim() || text.length > 2000) return send(400, { error: "text" });
-    const { data: s } = await db.from("students").select("page,tg_chat_id").eq("active", true).eq("page", page).maybeSingle();
+    const { data: s } = await db.from("students").select("id,page,tg_chat_id").eq("active", true).eq("page", page).maybeSingle();
     if (!s || !s.tg_chat_id) return send(404, { error: "student not linked" });
     const url = String(c.APP_URL || "").replace(/\/$/, "") + "/" + (s.page || "");
     const r = await fetch(`https://api.telegram.org/bot${Deno.env.get("BOT_TOKEN")}/sendMessage`, {
@@ -29,6 +29,8 @@ Deno.serve(async (req) => {
       body: JSON.stringify({ chat_id: s.tg_chat_id, text, reply_markup: { inline_keyboard: [[{ text: button || "Open my English", web_app: { url } }]] } }),
     });
     const j = await r.json().catch(() => ({}));
+    // keep a copy for the teacher view ("Messages this week")
+    if (j.ok) await db.from("reminder_log").insert({ student_id: s.id, kind: "manual", key: new Date().toISOString(), text });
     return send(j.ok ? 200 : 502, { ok: !!j.ok });
   } catch (e) {
     console.error(e);

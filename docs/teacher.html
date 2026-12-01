@@ -201,11 +201,30 @@ function studentView(d, s){
   if (!P.noDiary) h += '<div class="card"><div class="head"><b>Diary</b><span class="pill">' + (dy.entries || 0) + ' entries</span></div>' +
        (dy.last ? '<div class="muted">' + esc(shortDate(dy.last.date)) + (dy.wroteToday ? ' · wrote today ✓' : '') + '</div><div class="resp" style="margin-top:6px">' + esc(dy.last.text) + '</div>' : '<div class="muted">No entries yet.</div>') + '</div>';
 
+  // ---- Messages the bot sent (last 7 days) and what's queued next
+  h += msgView(sm);
+
   // ---- Reminders
   h += '<h2>Reminders</h2><div class="card"><div class="head"><span class="muted">Cards, homework, lessons, payment</span><span class="pill' + (P.remindersOff ? ' late">Off' : ' done">On') + '</span></div>' +
        '<div class="links"><button data-remind="' + s.id + '" data-off="' + (P.remindersOff ? '0' : '1') + '">' + (P.remindersOff ? 'Turn reminders on' : 'Pause reminders') + '</button>' +
        '<button data-test="' + s.id + '">Show me ' + W.his + ' reminders</button></div>' +
        '<div class="hint">Pause for holidays. “Show me” sends you a copy of each message, so you can check the wording.</div></div>';
+  return h;
+}
+var KIND = {practice:"Practice", "lesson-eve":"Evening before lesson", lesson:"1 hour before lesson", hw:"Homework due", notice:"Scheduled message", manual:"Sent by you", pay:"Payment"};
+function when(iso){ var d = new Date(iso); return d.toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
+function msgRow(m, next){
+  return '<div style="border-top:1px solid var(--sandl);padding:8px 0"><div class="head"><b style="font-size:14px">' + esc(when(m.at)) + '</b><span class="pill' + (next ? ' draft">Next · ' : '">') + esc(KIND[m.kind] || m.kind) + '</span></div>' +
+    (m.text ? '<div class="resp" style="font-size:15px;margin-top:4px">' + esc(m.text) + '</div>' : '<div class="muted">Text not saved (sent before 1 Dec)</div>') + '</div>';
+}
+function msgView(sm){
+  var sent = sm.sent || [], next = sm.next || [];
+  var h = '<h2>Messages</h2>';
+  h += '<div class="card"><div class="head"><b>Coming up</b><span class="pill">' + next.length + '</span></div>' +
+    (next.length ? next.map(function(m){ return msgRow(m, true); }).join("") : '<div class="muted">Nothing scheduled in the next 24 hours.</div>') +
+    '<div class="hint">Daily practice reminders aren’t listed here: their text is picked when they go out.</div></div>';
+  h += '<details class="card"' + (sent.length ? ' open' : '') + '><summary><div class="head"><b>Sent this week</b><span class="pill">' + sent.length + '</span></div></summary>' +
+    (sent.length ? sent.map(function(m){ return msgRow(m, false); }).join("") : '<div class="muted">No messages in the last 7 days.</div>') + '</details>';
   return h;
 }
 // answers text → readable lines (✓ green, ✗ red, task titles bold)

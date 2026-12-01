@@ -215,6 +215,27 @@ async function submit(req: Request) {
   return send(200, { ok: true });
 }
 
+// Teacher view: messages the cron will send this student in the next ~24 h (not yet sent), with the text it would send now.
+// Daily practice reminders are left out (their text is picked at send time).
+async function queued(s: any, st: Record<string, any>) {
+  if (!s.tg_user_id || (s.profile || {}).remindersOff) return []; // teacher() loads tg_user_id, not tg_chat_id
+  const t = tzParts(tzOf(s)), out: any[] = [];
+  const at = (days: number, target: number) => new Date(Math.floor(Date.now() / 6e4) * 6e4 + ((days * 1440) + target - t.minutes) * 6e4).toISOString();
+  const { data: done } = await db.from("reminder_log").select("kind,key").eq("student_id", s.id).gte("sent_at", new Date(Date.now() - 3 * DAY).toISOString());
+  const was = (m: any) => (done || []).some((r: any) => r.kind === m.kind && r.key === m.key);
+  const add = (m: Msg, when: string) => { if (m && !was(m)) out.push({ kind: m.kind, text: m.text, at: when }); };
+  if (t.minutes < 18 * 60) add(await lessonEve(s, st), at(0, 18 * 60));
+  if (t.minutes < 17 * 60) for (const m of await homeworkDue(s)) add(m, at(0, 17 * 60));
+  const n = nextLessonToday(s);
+  if (n && n.until > 45) add(await lessonSoon(s), new Date(Date.now() + (n.until - 60) * 6e4).toISOString());
+  for (const x of ((s.profile || {}).notices || []) as any[]) {
+    if (!x || typeof x.text !== "string" || !x.date) continue;
+    const [hh, mm] = String(x.time || "10:00").split(":").map(Number), d = daysBetween(t.date, x.date), target = hh * 60 + (mm || 0);
+    if (d < 0 || d > 7 || (d === 0 && t.minutes >= target + 15)) continue;
+    add({ kind: "notice", key: `${x.date}:${x.time || "10:00"}`, text: x.text }, at(d, target));
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}
 async function teacher(req: Request) {
   if (!(await isTeacher(req))) return send(401, { error: "teacher only" });
   const [{ data: students }, { data: hw }] = await Promise.all([
@@ -231,13 +252,18 @@ async function teacher(req: Request) {
   }
   const c = await cfg(), base = await appUrl();
   const { data: states } = await db.from("student_state").select("student_id,key,data,updated_at");
+  const { data: logRows } = await db.from("reminder_log").select("student_id,kind,key,text,sent_at")
+    .gte("sent_at", new Date(Date.now() - 7 * DAY).toISOString()).order("sent_at", { ascending: false });
   const summary: Record<string, unknown> = {};
   for (const s of (students || []) as any[]) {
     const st: Record<string, any> = {}, upd: Record<string, string> = {};
     for (const r of (states || []) as any[]) if (r.student_id === s.id) { st[r.key] = r.data; upd[r.key] = r.updated_at; }
     const hwPages = Object.keys(st).filter((k) => k.startsWith("hw:")).map((k) => ({ id: k.slice(3), title: String(st[k].title || k.slice(3)),
       submitted: !!st[k].submitted, summary: String(st[k].summary || "").slice(0, 6000), updated: upd[k] })).sort((a, b) => String(b.updated).localeCompare(String(a.updated)));
-    summary[s.id] = { cards: cardSummary(s, st), diary: diarySummary(s, st), hw: hwPages, updated: upd };
+    const sent = ((logRows || []) as any[]).filter((r) => r.student_id === s.id).map((r) => ({ kind: r.kind, text: r.text || "", at: r.sent_at }));
+    let next: any[] = [];
+    try { next = await queued(s, st); } catch (e) { console.error("queued", e); }
+    summary[s.id] = { cards: cardSummary(s, st), diary: diarySummary(s, st), hw: hwPages, updated: upd, sent, next };
   }
   return send(200, {
     summary,
@@ -594,7 +620,7 @@ async function homeworkPending(s: any, st: Record<string, any>) {
 }
 async function sendOnce(s: any, m: Msg) {
   if (!m) return false;
-  const { error } = await db.from("reminder_log").insert({ student_id: s.id, kind: m.kind, key: m.key });
+  const { error } = await db.from("reminder_log").insert({ student_id: s.id, kind: m.kind, key: m.key, text: m.text });
   if (error) return false; // already sent
   const r = await tg("sendMessage", { chat_id: s.tg_chat_id, text: m.text, reply_markup: m.reply_markup });
   if (!r.ok) await db.from("reminder_log").delete().eq("student_id", s.id).eq("kind", m.kind).eq("key", m.key);
