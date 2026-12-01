@@ -137,7 +137,7 @@ label.tick input{width:22px;height:22px;min-height:0;flex:none}
     <p class="eyebrow">Homework · 26 Nov lesson · about 35 min</p>
     <h1>Do it your way</h1>
   </div>
-  <div class="how">Grammar from the article “Avoiding the Perfect Mother Trap”: which verb form comes after <b>can, can't, let, want</b> and <b>try</b>, and where <b>not</b> goes. Eight short parts. Your answers save as you go, so you can stop and come back later.</div>
+  <div class="how">Grammar from the article “Avoiding the Perfect Mother Trap”: verb patterns. Your answers save as you go, so you can stop and come back later.</div>
   <main id="app"></main>
 </div>
 <script src="../../../kit/hw.js"></script>
@@ -272,7 +272,7 @@ function partHead(part, n, title, sub){
 /* ---------- reminder ---------- */
 function reminder(app){
   const r=el("div","remind");
-  r.append(el("p",null,"Before you start: last week's second homework, “Feeling seen”, is still there for you. Two short parts from a mum's blog and a voice message. Do it if you have time this week."));
+  r.append(el("p",null,"Part two of last week's homework, “Feeling seen”, is still there for you. Do it if you have time this week."));
   const a=el("a",null,"Open “Feeling seen” →"); a.href=hwLink("../hw3/"); r.append(a);
   app.append(r);
 }
