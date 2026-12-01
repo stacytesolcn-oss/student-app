@@ -166,4 +166,4 @@ Dated so far: Lilia's 13 and Maria's 11 cards (29 Nov).
 **Messages log (teacher view).** `reminder_log.text` keeps the text of every bot message (reminders, notices, and
 manual ones sent through the `notify` function, logged as kind `manual`). Teacher view → student → **Messages**
 shows "Coming up" (next ~24 h: evening-before, homework-due, 1-hour-before, scheduled notices; not practice) and
-"Sent this week" (last 7 days). Messages sent before 1 Dec 2026 have no saved text.
+"Sent this week" (last 7 days). Only 7 days are kept: pg_cron job `reminder-log-cleanup` (00:20 UTC daily) deletes older rows. Safe for duplicate checks — every reminder key is tied to its own date.
