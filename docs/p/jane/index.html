@@ -1194,7 +1194,8 @@ let early = new Set();
 const NEW_WINDOW = 14;
 function newBatch(){
   const now = Date.now();
-  const dated = ALL.filter(w => { const a = META[w] && META[w].added; return a && (now - Date.parse(a)) < NEW_WINDOW*DAY; });
+  const dated = ALL.filter(w => { const a = META[w] && META[w].added; return a && (now - Date.parse(a)) < NEW_WINDOW*DAY; })
+    .sort((a,b) => String(META[b].added).localeCompare(String(META[a].added))); /* newest lesson first */
   if(ALL.some(w => META[w] && META[w].added)) return dated;
   return [...new Set([].concat(typeof FIRST!=="undefined"?FIRST:[], typeof NEW_FIRST!=="undefined"?NEW_FIRST:[], (PROFILE.newFirst||[])))].filter(w=>CARDS[w]);
 }
