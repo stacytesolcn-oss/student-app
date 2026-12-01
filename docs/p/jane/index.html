@@ -551,6 +551,7 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 .uj textarea{min-height:46px!important;font-size:1rem!important}
 .uj .stem{font-size:1rem!important}
 .focus blockquote,.focus blockquote#noteText{font-family:var(--body)!important;font-style:normal!important;font-weight:400!important;font-size:.95rem!important;line-height:1.5!important}
+.focus blockquote p{margin:0 0 .55em}.focus blockquote ul{margin:0 0 .7em;padding-left:1.15em}.focus blockquote li{margin:.15em 0}.focus blockquote b{font-weight:700;color:var(--ink)}
 .focus .pill{display:inline-flex;align-items:center;gap:6px}
 .focus .pill svg{width:14px;height:14px;flex:none}
 .soon{background:var(--card);border-radius:24px;padding:18px 20px;display:grid;gap:6px;box-shadow:var(--soft)}
@@ -1165,6 +1166,17 @@ function peek(i){
 }
 
 const $ = id => document.getElementById(id);
+function noteHTML(t){ /* plain text -> paragraphs, "• " lines -> list, **bold** */
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  let out="", list=false;
+  String(t).split("\n").forEach(l=>{ l=l.trim();
+    if(/^[•\-]\s/.test(l)){ if(!list){ out+="<ul>"; list=true; } out+="<li>"+inl(l.replace(/^[•\-]\s+/,""))+"</li>"; return; }
+    if(list){ out+="</ul>"; list=false; }
+    if(l) out+="<p>"+inl(l)+"</p>";
+  });
+  return out + (list ? "</ul>" : "");
+}
+
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 /* ---------- storage (this browser only, for the prototype) ---------- */
@@ -1345,7 +1357,7 @@ function renderProfile(){
   $("payBar").classList.remove("pkgbar");
   if(K && $("payBar").hidden){ $("payBar").hidden = false; $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = pkgHtml; }
   document.querySelector(".focus").hidden = !P.note;
-  $("noteText").textContent = P.note; $("notePh").hidden = true; if(P.noteLabel) $("noteLabel").innerHTML = (P.noteIcon==="bell" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' : '') + esc(P.noteLabel);
+  $("noteText").innerHTML = noteHTML(P.note); $("notePh").hidden = true; if(P.noteLabel) $("noteLabel").innerHTML = (P.noteIcon==="bell" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' : '') + esc(P.noteLabel);
   renderWeek();
   renderHomework();
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
