@@ -215,20 +215,33 @@ async function submit(req: Request) {
   return send(200, { ok: true });
 }
 
-// Teacher view: messages the cron will send this student in the next ~24 h (not yet sent), with the text it would send now.
-// Daily practice reminders are left out (their text is picked at send time).
+// Teacher view: messages the cron will send this student in the next 7 days (not yet sent), with the text it would send now
+// (Stacy, Dec 1: she wants to see the whole week). Daily practice reminders are listed with a placeholder: their text is
+// picked at send time, and they only go out when something is open (cards, homework, pronunciation).
 async function queued(s: any, st: Record<string, any>) {
   if (!s.tg_user_id || (s.profile || {}).remindersOff) return []; // teacher() loads tg_user_id, not tg_chat_id
-  const t = tzParts(tzOf(s)), out: any[] = [];
+  const t = tzParts(tzOf(s)), out: any[] = [], P = s.profile || {};
   const at = (days: number, target: number) => new Date(Math.floor(Date.now() / 6e4) * 6e4 + ((days * 1440) + target - t.minutes) * 6e4).toISOString();
   const { data: done } = await db.from("reminder_log").select("kind,key").eq("student_id", s.id).gte("sent_at", new Date(Date.now() - 3 * DAY).toISOString());
   const was = (m: any) => (done || []).some((r: any) => r.kind === m.kind && r.key === m.key);
   const add = (m: Msg, when: string) => { if (m && !was(m)) out.push({ kind: m.kind, text: m.text, at: when }); };
-  if (t.minutes < 18 * 60) add(await lessonEve(s, st), at(0, 18 * 60));
-  if (t.minutes < 17 * 60) for (const m of await homeworkDue(s)) add(m, at(0, 17 * 60));
-  const n = nextLessonToday(s);
-  if (n && n.until > 45) add(await lessonSoon(s), new Date(Date.now() + (n.until - 60) * 6e4).toISOString());
-  for (const x of ((s.profile || {}).notices || []) as any[]) {
+  const pt = practiceTime(st).at;
+  for (let d = 0; d < 7; d++) {
+    const base = Date.now() + d * DAY;
+    if (d > 0 || t.minutes < pt) out.push({ kind: "practice", text: "Daily practice reminder (cards / homework / pronunciation). The text is picked when it goes out, and it's skipped if nothing is open.", at: at(d, pt) });
+    if (d > 0 || t.minutes < 18 * 60) add(await lessonEve(s, st, false, base), at(d, 18 * 60));
+    if (d === 0) {
+      if (t.minutes < 17 * 60) for (const m of await homeworkDue(s)) add(m, at(0, 17 * 60));
+      const n = nextLessonToday(s);
+      if (n && n.until > 45) add(await lessonSoon(s), new Date(Date.now() + (n.until - 60) * 6e4).toISOString());
+    } else {
+      for (const l of lessonsOn(s, new Date(base)) as any[]) {
+        const [hh, mm] = String(l.time).split(":").map(Number);
+        add({ kind: "lesson", key: `${l.date}:${l.time}`, text: `Hi ${s.name}! 👋 Your English lesson starts in 1 hour, at ${l.time} (${tzLabel(s)}). See you soon!` }, at(d, hh * 60 + (mm || 0) - 60));
+      }
+    }
+  }
+  for (const x of (P.notices || []) as any[]) {
     if (!x || typeof x.text !== "string" || !x.date) continue;
     const [hh, mm] = String(x.time || "10:00").split(":").map(Number), d = daysBetween(t.date, x.date), target = hh * 60 + (mm || 0);
     if (d < 0 || d > 7 || (d === 0 && t.minutes >= target + 15)) continue;
@@ -542,8 +555,8 @@ function lessonsOn(s: any, when: Date) {
   return (P.lessons || []).filter((l: any) => l.day === t.weekday && !(l.from && t.date < l.from) && !(l.until && t.date > l.until))
     .map((l: any) => ({ ...l, date: t.date, weekday: t.weekday }));
 }
-async function lessonTomorrow(s: any, force = false, st?: Record<string, any>): Promise<Msg> {
-  let ls = lessonsOn(s, new Date(Date.now() + DAY));
+async function lessonTomorrow(s: any, force = false, st?: Record<string, any>, base = Date.now()): Promise<Msg> {
+  let ls = lessonsOn(s, new Date(base + DAY));
   if (!ls.length && force) ls = (s.profile?.lessons || []).slice(0, 1).map((l: any) => ({ ...l, date: "test", weekday: l.day }));
   if (!ls.length) return null;
   const l = ls.sort((a: any, b: any) => String(a.time).localeCompare(String(b.time)))[0];
@@ -553,14 +566,14 @@ async function lessonTomorrow(s: any, force = false, st?: Record<string, any>): 
     text: `Hi ${s.name}! 📅 Just a reminder: your English lesson is tomorrow (${l.weekday}) at ${l.time}, ${tzLabel(s)}. See you there!` + hw,
     reply_markup: hw ? await pageButton(s, "Open my English") : undefined };
 }
-async function paymentDue(s: any, force = false): Promise<Msg> {
+async function paymentDue(s: any, force = false, base = Date.now()): Promise<Msg> {
   const P = s.profile || {}, due = P.nextPayment;
   if (!due) return null;
-  const today = tzParts(tzOf(s)).date, d = daysBetween(today, due);
+  const today = tzParts(tzOf(s), new Date(base)).date, d = daysBetween(today, due);
   if (P.paidClaimed && daysBetween(P.paidClaimed, due) <= 0) return null; // already paid on/after this due date
   // Only the evening before a lesson, right after the "lesson tomorrow" message (18:00), when the payment is due
   // by that lesson or overdue (Stacy, Nov 12). No other payment messages.
-  const lessonTmr = lessonsOn(s, new Date(Date.now() + DAY)).length > 0;
+  const lessonTmr = lessonsOn(s, new Date(base + DAY)).length > 0;
   // payLead: also remind on lesson evenings up to N days before the due date (default 1)
   if (!force && !(lessonTmr && d <= (Number(P.payLead) || 1))) return null;
   // payMsg: Stacy's own text for this student ({date} = due date)
@@ -579,10 +592,10 @@ async function paymentDue(s: any, force = false): Promise<Msg> {
 }
 // ONE evening message before a lesson: lesson tomorrow (+ homework line) and, if a payment is due/overdue, the payment
 // line with its Pay / I've paid buttons (Stacy, Nov 12).
-async function lessonEve(s: any, st: Record<string, any>, force = false): Promise<Msg> {
-  const lt = await lessonTomorrow(s, force, st);
+async function lessonEve(s: any, st: Record<string, any>, force = false, base = Date.now()): Promise<Msg> {
+  const lt = await lessonTomorrow(s, force, st, base);
   if (!lt) return null;
-  const pay = await paymentDue(s, force);
+  const pay = await paymentDue(s, force, base);
   if (!pay) return lt;
   const rows = [...(((lt.reply_markup as any) || {}).inline_keyboard || []), ...(((pay.reply_markup as any) || {}).inline_keyboard || [])];
   const line = pay.text.replace(/^Hi [^!]*! /, "").replace("Friendly reminder: your", "One more thing: your");

@@ -167,3 +167,6 @@ Dated so far: Lilia's 13 and Maria's 11 cards (29 Nov).
 manual ones sent through the `notify` function, logged as kind `manual`). Teacher view → student → **Messages**
 shows "Coming up" (next ~24 h: evening-before, homework-due, 1-hour-before, scheduled notices; not practice) and
 "Sent this week" (last 7 days). Only 7 days are kept: pg_cron job `reminder-log-cleanup` (00:20 UTC daily) deletes older rows. Safe for duplicate checks — every reminder key is tied to its own date.
+
+## Teacher view: Coming up = next 7 days (Dec 1, 2026)
+Teacher view → student → Messages → "Coming up · next 7 days" lists every reminder the cron will send in the next 7 days: evening-before (with the payment line when due), 1 hour before each lesson, homework-due (today only), scheduled notices, and a placeholder row for each daily practice reminder (its text is picked at send time). Server: Edge Function `app` v34 (`queued()`), repo file in sync. Jane's page also: teacher preview never reads/saves progress in the browser; newest dated cards first; focus note renders paragraphs, `• ` lists and `**bold**`.
