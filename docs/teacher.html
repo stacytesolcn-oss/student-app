@@ -215,7 +215,7 @@ var KIND = {practice:"Practice", "lesson-eve":"Evening before lesson", lesson:"1
 function when(iso){ var d = new Date(iso); return d.toLocaleString("en-GB", {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}); }
 function msgRow(m, next){
   return '<div style="border-top:1px solid var(--sandl);padding:8px 0"><div class="head"><b style="font-size:14px">' + esc(when(m.at)) + '</b><span class="pill' + (next ? ' draft">Next · ' : '">') + esc(KIND[m.kind] || m.kind) + '</span></div>' +
-    (m.text ? '<div class="resp" style="font-size:15px;margin-top:4px">' + esc(m.text) + '</div>' : '<div class="muted">Text not saved (sent before 1 Dec)</div>') + '</div>';
+    (m.text ? '<div class="resp" style="font-size:15px;margin-top:4px">' + esc(m.text) + '</div>' : '<div class="muted">Text not saved (sent before this log started)</div>') + '</div>';
 }
 function msgView(sm){
   var sent = sm.sent || [], next = sm.next || [];
