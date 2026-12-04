@@ -1,5 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
 /* New words box + deck (Jane) */
+.focus blockquote#noteText.rich{font-family:var(--body);font-style:normal!important;font-size:.98rem!important;line-height:1.5}
+#noteText.rich p{margin:0 0 .6rem} #noteText.rich ul{margin:0 0 .6rem;padding-left:1.1rem;display:grid;gap:5px} #noteText.rich > :last-child{margin-bottom:0}
+.fwq{background:var(--card);border-radius:20px;padding:14px 16px;font-size:.95rem;line-height:1.45}
+.fwq .fwh{font-weight:700;margin:0 0 .3rem} .fwq p{margin:0 0 .4rem} .fwq ul{margin:.2rem 0 .6rem;padding-left:1.1rem;font-style:italic}
+.fwq details summary{cursor:pointer;font-weight:700;color:var(--brown)} .fwq details p{margin:.5rem 0 0}
+.nbhow{margin-top:-6px}
+.nbhow ul{margin:.4rem 0 0;padding-left:1.1rem;display:grid;gap:6px;font-size:.92rem;line-height:1.4}
 .newbox{border:0;width:100%;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--ink);background:var(--blue-soft);border:1.5px solid var(--blue);border-radius:24px;padding:14px 16px;cursor:pointer}
 .newbox .nb-n{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#1E3442;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.5rem}
 .newbox .nb-n i{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#D9534F;border:2px solid var(--blue-soft)}
@@ -505,6 +512,16 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     </div>
 
     <button class="newbox" id="newBox" hidden></button>
+    <details class="how nbhow" id="newHow" hidden>
+      <summary>How the new words work</summary>
+      <ul>
+        <li>You have new words from our recent lessons. Each day you get <b>up to 8 new ones</b>, plus the ones it's time to repeat.</li>
+        <li>Do as many as you can in one go. Even 5 minutes counts, and the rest waits for tomorrow.</li>
+        <li>Say each phrase out loud first, then tap to check.</li>
+        <li>A word is <b>learned</b> when you get it right on <b>3 different days</b>. Then it moves into its topic in Word cards.</li>
+        <li>Your goal: all of them learned. The box shows how far you've got.</li>
+      </ul>
+    </details>
 
     <button class="strip" id="strip" data-go="progress" aria-label="Open Progress"></button>
 
@@ -1006,11 +1023,10 @@ const PHOTOS = {};
 /* Topic decks for extra practice. New cards are introduced in deck order, then any card not in a deck. */
 const TOPICS = [
  {"name": "Life with Ginger", "sub": "His moods, his walks, his triggers", "color": "gold", "words": ["gross someone out", "make someone gag", "howl", "keep your cool", "be on edge", "agitated", "tense up", "clingy", "in your element", "give someone attitude", "naughty", "trigger", "what's got into someone", "what came over me", "startle", "be caught off guard", "a split second", "drag someone away from", "squint", "consistent", "tend to", "walk past", "affectionate", "palpable", "let off steam", "high-maintenance", "under your breath", "contain"]},
- {"name": "Garden and plants", "sub": "Your yard, the park and what grows", "color": "plum", "words": ["weed", "gardening", "low-maintenance", "thrive", "mow the lawn", "lawn mower", "freshly mowed grass", "grow back"]},
- {"name": "Trips and plans", "sub": "Travel, time and decisions", "color": "teal", "words": ["wiggle room", "a buffer", "site", "not do something justice", "it doesn't make sense", "sleep on it", "process"]},
- {"name": "The lost trousers", "sub": "Trust, tags and consequences", "color": "coral", "words": ["complaint", "tag", "grow out of", "lie to someone's face", "get away with", "get through to someone", "on the same page", "come to terms with"]},
- {"name": "Clothes and shopping", "sub": "What we wear, buy and try on", "color": "gold", "words": ["flattering", "low-cut", "revealing", "appropriate", "try something on", "throw something on", "adjust", "tug at", "keep something covered", "feel exposed", "self-conscious", "attract unwanted attention", "spoiled for choice", "a walk-in closet"]},
- {"name": "Family and people", "sub": "Getting on with the people around you", "color": "teal", "words": ["get to know", "get on well", "push someone's buttons", "on the condition that", "take up space", "joint", "split the cost"]}
+ {"name": "Clothes and shopping", "sub": "What we wear, buy and try on", "color": "gold", "words": ["flattering", "low-cut", "revealing", "appropriate", "try something on", "throw something on", "adjust", "tug at", "keep something covered", "feel exposed", "self-conscious", "attract unwanted attention", "spoiled for choice", "a walk-in closet", "complaint", "tag", "grow out of"]},
+ {"name": "Family and people", "sub": "Getting on with the people around you", "color": "teal", "words": ["get to know", "get on well", "push someone's buttons", "on the condition that", "take up space", "joint", "split the cost", "lie to someone's face", "get away with", "get through to someone", "on the same page", "come to terms with"]},
+ {"name": "Plans and opinions", "sub": "Time, plans and what you think", "color": "teal", "words": ["wiggle room", "a buffer", "site", "not do something justice", "it doesn't make sense", "sleep on it", "process"]},
+ {"name": "Garden and plants", "sub": "Your yard, the park and what grows", "color": "plum", "words": ["weed", "gardening", "low-maintenance", "thrive", "mow the lawn", "lawn mower", "freshly mowed grass", "grow back"]}
 ];
 
 const ALL = Object.keys(CARDS);
@@ -1035,7 +1051,7 @@ const PROFILE = {
   minutes: 60,
   miro: "https://miro.com/app/board/uXjVKeCMJ9E=/?share_link_id=934379663257",
   goals: "",
-  note: "New cards about Ginger",
+  note: "**Great lesson on Thursday!** You told me how much Ginger has changed: he can now walk past other dogs without barking, he stays put even when you hide behind the trees, and he's really in his element when you train together.\n\nWhat I loved:\n• \"I found myself walking to Pilates class.\" A very natural way to say you did something without really planning it.\n• \"He does this thing, you know…\" This is exactly how people tell stories in real life.\n• You remembered **caught off guard**, **squint** and **couldn't contain his excitement** all on your own.\n\nYour new words are in the blue box at the top. Start there this week.",
   ideas: [{"kind": "read", "mins": "6 min", "topic": "Sober curiosity", "title": "What is sober curiosity?", "url": "https://happiful.com/what-is-sober-curiosity", "note": "Happiful · Notice two phrases from our lessons: social circle and take up."}, {"kind": "read", "mins": "3 min", "topic": "Gen Z", "title": "Are Gen Z really a generation of prudes?", "url": "https://medium.com/@hannah.rainer15/are-gen-z-really-a-generation-of-prudes-07b77cd383b1", "note": "Medium · A short opinion piece. Notice any words or phrases from our lessons."}, {"kind": "read", "label": "Read or listen", "topic": "Gen Z and relationships", "title": "Gen Z-ers are ditching sex. They might be onto something.", "url": "https://www.nytimes.com/2026/07/22/opinion/gen-z-sex-celibacy-relationships.html", "note": "The New York Times · A conversation from the podcast The Opinions. You can read it or listen to it. Notice any words or phrases from our lessons."}],
   /* past: true = shown only under "Previous homework" in the Homework tab */
   homework: [{"id": "hw-1020", "past": true, "title": "Got into or came over?", "note": "Work out the difference between what's got into him and what came over me, practise both, then tell me a story in a voice message.", "url": "https://claude.ai/artifact/3j3ZgQsViikdmHjT8pxsmq", "due": "2026-10-22", "mins": "20–25 min"}, {"id": "hw-1008", "past": true, "title": "Ginger's side eye", "note": "Fill the gaps, say your sentences better, then tell the Ginger story again. The last step is a bonus.", "url": "https://claude.ai/artifact/VYaKJXriw3pkCFcw64PMtG", "due": "2026-10-13", "mins": "15–20 min"}]
@@ -1100,26 +1116,35 @@ const NEW_FIRST = ["gross someone out", "make someone gag", "howl", "keep your c
 const DAILY_MIN = 8;          // top up with early reviews so a day never has fewer than this (if there are enough cards)
 let early = new Set();
 /* ===== NEW WORDS DECK (Jane) =====
-   Cards with META[w].added stay in "New words" until 7 days after their first practice, then show in their topic deck.
-   Unpractised new cards stay there (up to 60 days after they were added). */
-const NEW_DECK_DAYS = 7, NEW_DECK_MAX = 60;
-function inNewDeck(w){
-  const a = META[w] && META[w].added; if(!a) return false;
-  if((Date.now() - Date.parse(a)) >= NEW_DECK_MAX*DAY) return false;
-  const s = st(w);
-  if(!s || s.f == null) return true;
-  return today() - s.f < NEW_DECK_DAYS;
-}
+   Cards with META[w].added stay in "New words" until she has said them right (first try) on 3 different days.
+   Daily cards: New words due for a repeat → up to 8 first-time New words a day → older due reviews.
+   Older cards she has never seen wait until the New words deck is empty. */
+const GRAD_DAYS = 3, NEW_PER_DAY = 8;
+function markGood(w){ const s = store.s[w]; if(!s) return; if(s.gl !== today()){ s.gd = (s.gd||0) + 1; s.gl = today(); } }
+const learned = w => { const s = st(w); return !!(s && (s.gd||0) >= GRAD_DAYS); };
+const inNewDeck = w => !!(META[w] && META[w].added) && !learned(w);
 const newDeckWords = () => ALL.filter(inNewDeck);
 const topicDecks = () => { const nd = new Set(newDeckWords()); return TOPICS.map(t => Object.assign({}, t, {words: t.words.filter(w => !nd.has(w))})).filter(t => t.words.length); };
+function todayQueue(){
+  const nd = newDeckWords();
+  if(!nd.length) return _todayQueueShared();
+  const room = Math.max(0, DAILY_CAP - doneToday());
+  early = new Set();
+  const byDue = (x,y) => st(x).due - st(y).due;
+  const ndDue = nd.filter(w => isDue(w)).sort(byDue);
+  const startedToday = nd.filter(w => st(w) && st(w).f === today()).length;
+  const ndFresh = nd.filter(isNew).slice(0, Math.max(0, NEW_PER_DAY - startedToday));
+  const oldDue = ALL.filter(w => !inNewDeck(w) && isDue(w)).sort(byDue);
+  return [...new Set(ndDue.concat(ndFresh, oldDue))].slice(0, room);
+}
 function renderNewBox(){
-  const b = $("newBox"); if(!b) return;
-  const nd = newDeckWords(), left = nd.filter(isNew).length;
-  b.hidden = !nd.length; if(!nd.length) return;
-  b.innerHTML = '<span class="nb-n">'+nd.length+(left?'<i aria-hidden="true"></i>':'')+'</span>'+
-    '<span class="t"><b>✨ '+nd.length+' new words from our lessons</b><span>'+
-    (left ? (left===nd.length ? 'Start with these. They come first in your daily cards.' : left+' not practised yet. They come first in your daily cards.')
-          : 'Keep practising them this week. Then they move into their topics.')+'</span></span><span class="arr" aria-hidden="true">→</span>';
+  const b = $("newBox"), how = $("newHow"); if(!b) return;
+  const all = ALL.filter(w => META[w] && META[w].added), nd = newDeckWords();
+  const on = nd.length > 0; b.hidden = !on; if(how) how.hidden = !on; if(!on) return;
+  const started = all.filter(w => st(w)).length, done = all.filter(learned).length, fresh = nd.filter(isNew).length;
+  b.innerHTML = '<span class="nb-n">'+nd.length+(fresh?'<i aria-hidden="true"></i>':'')+'</span>'+
+    '<span class="t"><b>✨ '+all.length+' new words from our lessons</b><span>'+
+    (started ? started+' started · '+done+' learned' : 'Start with these. They come first in your daily cards.')+'</span></span><span class="arr" aria-hidden="true">→</span>';
 }
 /* ===== NEW CARDS FIRST (shared) ===== */
 /* Cards with META[w].added (YYYY-MM-DD) in the last 14 days come first while unseen, and the cards box says so.
@@ -1132,7 +1157,7 @@ function newBatch(){
   return [...new Set([].concat(typeof FIRST!=="undefined"?FIRST:[], typeof NEW_FIRST!=="undefined"?NEW_FIRST:[], (PROFILE.newFirst||[])))].filter(w=>CARDS[w]);
 }
 const newLeft = () => newBatch().filter(isNew);
-function todayQueue(){
+function _todayQueueShared(){
   const base = _todayQueueBase();
   const nf = newLeft();
   if(!nf.length) return base;
@@ -1201,7 +1226,11 @@ function sentence(s){
 function renderFW(){
   const el = $("fw"); if(!el) return;
   $("ujPill").hidden = true;
-  el.innerHTML = '';
+  el.innerHTML = '<div class="fwq"><p class="fwh">Do you notice anything?</p>'+
+    '<p>Three sentences from our lesson about Ginger:</p>'+
+    '<ul><li>I just call him, he come to me and sit.</li><li>He understand what I ask him to do.</li><li>Sometimes I see that he struggle in his mind.</li></ul>'+
+    '<details><summary>Show the answer</summary><p>With <b>he, she</b> and <b>it</b>, the verb needs <b style="white-space:nowrap">-s</b>: he <b>comes</b>, he <b>sits</b>, he <b>understands</b>, he <b>struggles</b>.</p>'+
+    '<p>Try to catch it next time you talk about Ginger. He does a lot of things!</p></details></div>';
 }
 document.addEventListener("click", e => {
   const box = $("fw"); if(!box) return;
@@ -1283,6 +1312,13 @@ document.addEventListener("click", e => {
   const ok = () => { b.textContent = "Copied ✓"; setTimeout(()=>b.textContent = "Copy", 1500); };
   try{ navigator.clipboard.writeText(b.dataset.copy).then(ok, ()=>fallbackCopy(b.dataset.copy, ok)); }catch(err){ fallbackCopy(b.dataset.copy, ok); }
 });
+function richNote(t){
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  return String(t||"").split(/\n\s*\n/).map(p => {
+    const lines = p.split("\n"), head = lines.filter(l => !/^\s*•\s/.test(l)), items = lines.filter(l => /^\s*•\s/.test(l));
+    return (head.length ? "<p>"+head.map(inl).join("<br>")+"</p>" : "") + (items.length ? "<ul>"+items.map(l => "<li>"+inl(l.replace(/^\s*•\s*/, ""))+"</li>").join("")+"</ul>" : "");
+  }).join("");
+}
 function renderProfile(){
   const P = PROFILE, les = P.lessons, tz = P.timezone;
   const nl = les.length ? nextLesson(les, tzOff(P.tzName)) : null;
@@ -1304,7 +1340,7 @@ function renderProfile(){
     (P.stripe ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay</a>' : '') : '';
   if(K && $("payBar").hidden){ $("payBar").hidden = false; $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = pkgHtml; }
   document.querySelector(".focus").hidden = !P.note;
-  $("noteText").textContent = P.note; $("notePh").hidden = true;
+  $("noteText").innerHTML = richNote(P.note); $("noteText").classList.add("rich"); $("notePh").hidden = true;
   renderFW();
   renderWeek();
   renderHomework();
@@ -1436,7 +1472,7 @@ function render(){
     '<span class="t"><strong>'+esc(name)+'</strong><span>'+esc(sub)+'</span></span><span class="arr" aria-hidden="true">'+arr+'</span></button>';
   const TD = topicDecks(), ND = newDeckWords();
   $("topics").innerHTML =
-    (ND.length ? tile('data-k="new"','',ND.length,'plum',"New words","From our latest lessons. After a week of practice they move into their topics.","›") : '')+
+    (ND.length ? tile('data-k="new"','',ND.length,'plum',"New words","From our latest lessons. Learned on 3 different days, they move into their topics.","›") : '')+
     tile('data-k="all"','all',ALL.length,'teal',"All cards, mixed","Every word and phrase, in random order","›")+
     tile('data-k="topics" aria-expanded="'+topicsOpen+'"','','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>','plum',"Practise by topic",TD.length+" topics",'<span class="rot" style="display:inline-block;transform:rotate('+(topicsOpen?90:0)+'deg)">›</span>')+
     '<div class="sub-topics"'+(topicsOpen?'':' hidden')+'>'+TD.map((t,i)=>tile('data-i="'+i+'"','',t.words.length,t.color,t.name,t.sub,"›")).join("")+'</div>';
@@ -1517,7 +1553,7 @@ function rate(r){
     if(r==="good"){ setSched(w, 1, 1); doneCount++; }       // got it after a miss: see it tomorrow
     else queue.push(w);                                   // almost after a miss: one more try
   } else {
-    if(r==="good"){ res.good++; if(counted){ const ni = (scheduled && early.has(w)) ? Math.max(1, s.i) : grow(s ? s.i : 0); setSched(w, ni, ni); } }
+    if(r==="good"){ res.good++; if(counted){ const ni = (scheduled && early.has(w)) ? Math.max(1, s.i) : grow(s ? s.i : 0); setSched(w, ni, ni); } markGood(w); }
     else { res.almost++; if(counted) setSched(w, 2, 2); }
     doneCount++;
   }
