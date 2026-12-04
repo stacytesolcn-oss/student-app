@@ -167,7 +167,11 @@ const EX = [
         { who: "Victoria", facts: "likes going shopping · likes horses · is interested in culture and history" },
         { who: "Ivan", facts: "likes visiting museums · likes taking guided tours · likes going on desert safaris" },
         { who: "Roman's wife and daughter", facts: "like going shopping · are interested in culture and maybe fashion" }
-      ] }] }
+      ] }] },
+  { num: 2, tab: "2 · Photos", name: "Photos from Sri Lanka",
+    how: "Последнее задание: пришлите мне в Telegram несколько фото из вашей прошлой поездки в Шри-Ланку. Мы поработаем с ними на уроке во вторник.",
+    sections: [],
+    voice: { label: "Photos", text: "Когда отправите фото, отметьте здесь.", btn: "Я отправила фото", done: "✓ Фото отправлены", sum: "photos" } }
 ];
 
 const POPS = [
@@ -330,10 +334,10 @@ function secHTML(e, s) {
 
 function voiceHTML(e) {
   const v = EX[e].voice; if (!v || !EX[e].sections.every((x, k) => secDone(e, k))) return "";
-  return '<div class="card" style="gap:10px"><p class="eyebrow">Voice message</p><p class="small">' + esc(v.text) + '</p>' +
+  return '<div class="card" style="gap:10px"><p class="eyebrow">' + esc(v.label || "Voice message") + '</p><p class="small">' + esc(v.text) + '</p>' +
     (v.play ? v.play.map(t => '<button type="button" class="play sm"' + A("say", e, 0, null, t) + ' lang="en">▶ ' + esc(t) + '</button>').join("") : "") +
     (v.stems ? '<div class="stems" lang="en"><b>Model</b>' + v.stems.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>' : "") +
-    '<button type="button" class="tick' + (S.voice[e] ? " on" : "") + '"' + A("vt", e, 0) + '>' + (S.voice[e] ? "✓ Голосовое отправлено" : "Я отправила голосовое") + '</button></div>';
+    '<button type="button" class="tick' + (S.voice[e] ? " on" : "") + '"' + A("vt", e, 0) + '>' + (S.voice[e] ? (v.done || "✓ Голосовое отправлено") : (v.btn || "Я отправила голосовое")) + '</button></div>';
 }
 
 function renderTabs() {
@@ -420,7 +424,7 @@ function secSummary(e, s) {
 }
 function summary() {
   return EX.map((x, e) => ["Task " + x.num + " · " + x.name].concat(...x.sections.map((y, s) => secSummary(e, s)),
-    x.voice || x.sections.some(y => y.type === "final") ? [(S.voice[e] ? "✓ She ticked: voice message sent" : "✗ Voice message not ticked yet") + " — check your Telegram"] : []).join("\n")).join("\n\n");
+    x.voice || x.sections.some(y => y.type === "final") ? [(S.voice[e] ? "✓ She ticked: " + (x.voice && x.voice.sum || "voice message") + " sent" : "✗ " + (x.voice && x.voice.sum || "voice message") + " not ticked yet") + " — check your Telegram"] : []).join("\n")).join("\n\n");
 }
 HW.start({
   id: HW_ID, title: HW_TITLE,

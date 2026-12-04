@@ -162,27 +162,34 @@ const EX = [
     how: "Нажмите на фразу, потом на глагол в таблице. Иногда подходят два глагола.",
     sections: [{ type: "sort", verbs: ["see", "visit", "take", "go on", "try", "swim with", "hike"], items: [
       { c: "the ocean", a: ["see"] }, { c: "turtles", a: ["see", "swim with"] }, { c: "tea plantations", a: ["see", "visit"] },
-      { c: "Sigiriya", a: ["visit", "see"] }, { c: "museums", a: ["visit"] }, { c: "the Grand Mosque", a: ["visit", "see"] },
+      { c: "Sigiriya", a: ["visit"] }, { c: "museums", a: ["visit"] }, { c: "the Grand Mosque", a: ["visit", "see"] },
       { c: "a train", a: ["take"] }, { c: "a tuk-tuk", a: ["take"] }, { c: "a guided tour", a: ["take"] },
       { c: "an elephant safari", a: ["go on"] }, { c: "a desert safari", a: ["go on"] }, { c: "a day trip", a: ["go on"] },
       { c: "Sri Lankan food", a: ["try"] }, { c: "skydiving", a: ["try"] },
       { c: "Adam's Peak", a: ["hike"] }
     ] }] },
   { num: 2, tab: "2 · Facts or wishes?", name: "Facts or wishes?",
-    how: "Это предложения с наших уроков. Где факт (что нравится всегда), а где желание (что хотелось бы сделать)? Нажмите на предложение, потом на Facts или Wishes. Потом ответьте на вопрос.",
+    how: "Это предложения о вас. Где факт о вас (что вам нравится), а где желание (что вы хотели бы сделать)? Нажмите на предложение, потом на Facts about me или My wishes. Потом ответьте на вопрос.",
     sections: [
-      { type: "sort", verbs: ["Facts", "Wishes"], items: [
-        { c: "Victoria likes going shopping.", a: ["Facts"] },
-        { c: "Victoria is interested in culture and history.", a: ["Facts"] },
-        { c: "Ivan likes visiting museums.", a: ["Facts"] },
-        { c: "Ivan likes taking guided tours.", a: ["Facts"] },
-        { c: "Victoria would like to visit a museum.", a: ["Wishes"] },
-        { c: "I would like to take a tuk-tuk.", a: ["Wishes"] },
-        { c: "I would like to hike Adam's Peak.", a: ["Wishes"] },
-        { c: "I would like to take a train from Ella.", a: ["Wishes"] }
+      { type: "sort", verbs: ["Facts about me", "My wishes"], items: [
+        { c: "I love the ocean.", a: ["Facts about me"] },
+        { c: "I like buying clothes from local designers.", a: ["Facts about me"] },
+        { c: "I like guided tours.", a: ["Facts about me"] },
+        { c: "I like trying local food.", a: ["Facts about me"] },
+        { c: "I'm interested in animals.", a: ["Facts about me"] },
+        { c: "I like shrimp.", a: ["Facts about me"] },
+        { c: "I don't like spicy food.", a: ["Facts about me"] },
+        { c: "I'd like to see the ocean.", a: ["My wishes"] },
+        { c: "I'd like to buy clothes in Sri Lanka.", a: ["My wishes"] },
+        { c: "I'd like to take a guided tour of Sigiriya.", a: ["My wishes"] },
+        { c: "I'd like to try Sri Lankan food.", a: ["My wishes"] },
+        { c: "I'd like to go on an elephant safari.", a: ["My wishes"] },
+        { c: "I'd like to hike Adam's Peak.", a: ["My wishes"] },
+        { c: "I'd like to take a train from Ella.", a: ["My wishes"] },
+        { c: "I'd like to take a tuk-tuk.", a: ["My wishes"] }
       ] },
       { type: "mcq", gate: true, title: "Look at your table", items: [
-        { qr: "Что идёт после like, interested in и would like?", a: "like going · interested in culture · would like to visit", d: ["like to going · interested in to visit · would like visiting", "like go · interested in going · would like visit"] }
+        { qr: "Что идёт после like, interested in и would like?", a: "like buying · interested in animals · would like to see", d: ["like to buying · interested in to see · would like seeing", "like buy · interested in seeing · would like see"] }
       ] }
     ] },
   { num: 3, tab: "3 · Match", name: "Fact → wish",
@@ -200,8 +207,11 @@ const EX = [
       qs: ["What would you like to do in Sri Lanka?", "Why? What do you like? What are you interested in?"],
       stems: ["In Sri Lanka, I'd like to …", "I like …, so I'd like to …", "I'm interested in …"],
       bank: ["see the ocean", "swim with turtles", "visit Sigiriya", "see tea plantations", "take a train from Ella", "take a tuk-tuk", "take a guided tour", "go on an elephant safari", "try Sri Lankan food", "hike Adam's Peak", "buy clothes"] }],
-    voice: { text: "Когда запишете голосовое, отметьте здесь." },
-    after: { title: "И ещё одно", text: "Пришлите мне в Telegram несколько фото из вашей прошлой поездки в Шри-Ланку. Мы поработаем с ними на уроке во вторник." } }
+    voice: { text: "Когда запишете голосовое, отметьте здесь." } },
+  { num: 5, tab: "5 · Photos", name: "Photos from Sri Lanka",
+    how: "Последнее задание: пришлите мне в Telegram несколько фото из вашей прошлой поездки в Шри-Ланку. Мы поработаем с ними на уроке во вторник.",
+    sections: [],
+    voice: { label: "Photos", text: "Когда отправите фото, отметьте здесь.", btn: "Я отправила фото", done: "✓ Фото отправлены", sum: "photos" } }
 ];
 
 const POPS = [
@@ -364,10 +374,10 @@ function secHTML(e, s) {
 
 function voiceHTML(e) {
   const v = EX[e].voice; if (!v || !EX[e].sections.every((x, k) => secDone(e, k))) return "";
-  return '<div class="card" style="gap:10px"><p class="eyebrow">Voice message</p><p class="small">' + esc(v.text) + '</p>' +
+  return '<div class="card" style="gap:10px"><p class="eyebrow">' + esc(v.label || "Voice message") + '</p><p class="small">' + esc(v.text) + '</p>' +
     (v.play ? v.play.map(t => '<button type="button" class="play sm"' + A("say", e, 0, null, t) + ' lang="en">▶ ' + esc(t) + '</button>').join("") : "") +
     (v.stems ? '<div class="stems" lang="en"><b>Model</b>' + v.stems.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>' : "") +
-    '<button type="button" class="tick' + (S.voice[e] ? " on" : "") + '"' + A("vt", e, 0) + '>' + (S.voice[e] ? "✓ Голосовое отправлено" : "Я отправила голосовое") + '</button></div>';
+    '<button type="button" class="tick' + (S.voice[e] ? " on" : "") + '"' + A("vt", e, 0) + '>' + (S.voice[e] ? (v.done || "✓ Голосовое отправлено") : (v.btn || "Я отправила голосовое")) + '</button></div>';
 }
 
 function renderTabs() {
@@ -454,7 +464,7 @@ function secSummary(e, s) {
 }
 function summary() {
   return EX.map((x, e) => ["Task " + x.num + " · " + x.name].concat(...x.sections.map((y, s) => secSummary(e, s)),
-    x.voice || x.sections.some(y => y.type === "final") ? [(S.voice[e] ? "✓ She ticked: voice message sent" : "✗ Voice message not ticked yet") + " — check your Telegram"] : []).join("\n")).join("\n\n");
+    x.voice || x.sections.some(y => y.type === "final") ? [(S.voice[e] ? "✓ She ticked: " + (x.voice && x.voice.sum || "voice message") + " sent" : "✗ " + (x.voice && x.voice.sum || "voice message") + " not ticked yet") + " — check your Telegram"] : []).join("\n")).join("\n\n");
 }
 HW.start({
   id: HW_ID, title: HW_TITLE,
