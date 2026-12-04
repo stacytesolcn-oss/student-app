@@ -175,7 +175,7 @@ Teacher view → student → Messages → "Coming up · next 7 days" lists every
 Jane's page has a blue "✨ N new words from our lessons" box under the greeting (with "How the new words work" below it)
 and a "New words" deck first in Extra practice. Cards with `META.added` stay in New words until she rates them
 "I said it right" (first try) on 3 different days (`store.s[w].gd` / `.gl`, set by `markGood`). Topic decks hide them until then.
-Daily cards while New words has cards: New words due for a repeat → up to 8 first-time New words a day → older due reviews;
+Daily cards while New words has cards: New words due for a repeat → up to 12 first-time New words a day → older due reviews;
 older never-seen cards wait until New words is empty. Code: `NEW WORDS DECK (Jane)` block above `NEW CARDS FIRST`.
 Cards can have 4 sentences: "From our lesson" is always the last one. Focus note renders paragraphs, `• ` lists, `**bold**`;
 `renderFW()` holds the week's notice task (Dec 4: he/she/it -s, answer in a toggle).

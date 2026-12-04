@@ -515,7 +515,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <details class="how nbhow" id="newHow" hidden>
       <summary>How the new words work</summary>
       <ul>
-        <li>You have new words from our recent lessons. Each day you get <b>up to 8 new ones</b>, plus the ones it's time to repeat.</li>
+        <li>You have new words from our recent lessons. Each day you get <b>up to 12 cards</b>: new ones and the ones it's time to repeat.</li>
         <li>Do as many as you can in one go. Even 5 minutes counts, and the rest waits for tomorrow.</li>
         <li>Say each phrase out loud first, then tap to check.</li>
         <li>A word is <b>learned</b> when you get it right on <b>3 different days</b>. Then it moves into its topic in Word cards.</li>
@@ -1052,7 +1052,7 @@ const PROFILE = {
   miro: "https://miro.com/app/board/uXjVKeCMJ9E=/?share_link_id=934379663257",
   goals: "",
   note: "**Great lesson on Thursday!** You told me how much Ginger has changed: he can now walk past other dogs without barking, he stays put even when you hide behind the trees, and he's really in his element when you train together.\n\nWhat I loved:\n• \"I found myself walking to Pilates class.\" A very natural way to say you did something without really planning it.\n• \"He does this thing, you know…\" This is exactly how people tell stories in real life.\n• You remembered **caught off guard**, **squint** and **couldn't contain his excitement** all on your own.\n\nYour new words are in the blue box at the top. Start there this week.",
-  ideas: [{"kind": "read", "mins": "6 min", "topic": "Sober curiosity", "title": "What is sober curiosity?", "url": "https://happiful.com/what-is-sober-curiosity", "note": "Happiful · Notice two phrases from our lessons: social circle and take up."}, {"kind": "read", "mins": "3 min", "topic": "Gen Z", "title": "Are Gen Z really a generation of prudes?", "url": "https://medium.com/@hannah.rainer15/are-gen-z-really-a-generation-of-prudes-07b77cd383b1", "note": "Medium · A short opinion piece. Notice any words or phrases from our lessons."}, {"kind": "read", "label": "Read or listen", "topic": "Gen Z and relationships", "title": "Gen Z-ers are ditching sex. They might be onto something.", "url": "https://www.nytimes.com/2026/07/22/opinion/gen-z-sex-celibacy-relationships.html", "note": "The New York Times · A conversation from the podcast The Opinions. You can read it or listen to it. Notice any words or phrases from our lessons."}],
+  ideas: [],
   /* past: true = shown only under "Previous homework" in the Homework tab */
   homework: [{"id": "hw-1020", "past": true, "title": "Got into or came over?", "note": "Work out the difference between what's got into him and what came over me, practise both, then tell me a story in a voice message.", "url": "https://claude.ai/artifact/3j3ZgQsViikdmHjT8pxsmq", "due": "2026-10-22", "mins": "20–25 min"}, {"id": "hw-1008", "past": true, "title": "Ginger's side eye", "note": "Fill the gaps, say your sentences better, then tell the Ginger story again. The last step is a bonus.", "url": "https://claude.ai/artifact/VYaKJXriw3pkCFcw64PMtG", "due": "2026-10-13", "mins": "15–20 min"}]
 };
@@ -1117,9 +1117,9 @@ const DAILY_MIN = 8;          // top up with early reviews so a day never has fe
 let early = new Set();
 /* ===== NEW WORDS DECK (Jane) =====
    Cards with META[w].added stay in "New words" until she has said them right (first try) on 3 different days.
-   Daily cards: New words due for a repeat → up to 8 first-time New words a day → older due reviews.
+   Daily cards: New words due for a repeat → up to 12 first-time New words a day → older due reviews.
    Older cards she has never seen wait until the New words deck is empty. */
-const GRAD_DAYS = 3, NEW_PER_DAY = 8;
+const GRAD_DAYS = 3, NEW_PER_DAY = 12;
 function markGood(w){ const s = store.s[w]; if(!s) return; if(s.gl !== today()){ s.gd = (s.gd||0) + 1; s.gl = today(); } }
 const learned = w => { const s = st(w); return !!(s && (s.gd||0) >= GRAD_DAYS); };
 const inNewDeck = w => !!(META[w] && META[w].added) && !learned(w);
@@ -1230,7 +1230,7 @@ function renderFW(){
     '<p>Three sentences from our lesson about Ginger:</p>'+
     '<ul><li>I just call him, he come to me and sit.</li><li>He understand what I ask him to do.</li><li>Sometimes I see that he struggle in his mind.</li></ul>'+
     '<details><summary>Show the answer</summary><p>With <b>he, she</b> and <b>it</b>, the verb needs <b style="white-space:nowrap">-s</b>: he <b>comes</b>, he <b>sits</b>, he <b>understands</b>, he <b>struggles</b>.</p>'+
-    '<p>Try to catch it next time you talk about Ginger. He does a lot of things!</p></details></div>';
+    '<p>Listen for it next time you talk about Ginger.</p></details></div>';
 }
 document.addEventListener("click", e => {
   const box = $("fw"); if(!box) return;
