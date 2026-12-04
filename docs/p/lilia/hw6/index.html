@@ -177,18 +177,19 @@ const NQ = [
 
 const RC = [
   {q:"Tomorrow my youngest ___ her up from school early.", v:"need / pick", a:["needs me to pick"]},
-  {q:"My eldest ___ her with her science project.", v:"want / help", a:["wants me to help"]},
   {q:"Last month, I ___ his parents to stay with the kids.", v:"want / ask", a:["wanted him to ask"]},
-  {q:"I ___ it on his own.", v:"want / remember", a:["wanted him to remember"]},
-  {q:"I don't ___ all of it.", v:"need / do", a:["need him to do"]},
-  {q:"I ___ it.", v:"need / see", a:["need him to see"]},
   {q:"Now I ___ things his way.", v:"let / do", a:["let him do"]}
 ];
-
+const RC2 = [
+  {q:"What does her eldest want her to do?", re:/\bwants (her|me) to help\b/, model:"Her eldest wants her to help with her science project."},
+  {q:"Last month, what did she want her husband to do on his own?", re:/\bwanted (him|her husband) to (remember|ask|send|text)\b/, model:"She wanted him to remember it (to ask his parents) on his own."},
+  {q:"Every evening, she says her list out loud. What does she need her husband to do?", re:/\bneeds (him|her husband) to see\b/, model:"She needs him to see the list. She doesn't need him to do all of it."},
+  {q:"What does she let him do now?", re:/\blets (him|her husband) do\b/, model:"She lets him do things his way."}
+];
 const YQ = [
-  {k:"a", q:"Is this story like your family in any way? How is it the same, and how is it different?", stem:"Like this mum, I…"},
-  {k:"b", q:"Would you like to change anything about how you and your husband share things at home? What?", stem:"I'd like to change…"},
-  {k:"c", q:"What do you want or need your husband to do?", stem:"I want / need my husband to…"}
+  {k:"a", q:"Is your family like this one? What do your daughters need or want you to do?", stem:"My daughters need me to…"},
+  {k:"b", q:"What do you want or need your husband to do? What do you ask him to do?", stem:"I want my husband to…"},
+  {k:"c", q:"And what do you let your husband or your girls do their own way?", stem:"I let…"}
 ];
 
 /* ---------- state ---------- */
@@ -197,6 +198,7 @@ const S = {
   n:{found:TG.map(()=>false), taps:[], shownA:false, shownB:false},
   q:NQ.map(()=>({picks:[], ok:false})),
   r:RC.map(()=>({val:"", tries:[], ok:false})),
+  r2:RC2.map(()=>({val:"", tries:[], ok:false})),
   peeks:0,
   y:{a:"", b:"", c:"", voice:false}
 };
@@ -323,11 +325,12 @@ function part3(app){
 /* ---------- Part 4: from memory ---------- */
 function part4(app){
   const part=el("section","part");
-  partHead(part,4,"From memory","Don’t look at the story! Write the missing words from memory. Use the words in brackets.");
+  partHead(part,4,"From memory","Don’t look at the story! First with some help, then on your own.");
   const pk=el("div","card");
   if(peek){ pk.append(story("")); const b=el("button","ghost","Hide the story"); b.type="button"; b.onclick=()=>{peek=false; render();}; pk.append(b); }
   else { pk.append(el("p","muted","Try first without scrolling up. Stuck?")); const b=el("button","ghost","Peek at the story"); b.type="button"; b.onclick=()=>{peek=true; S.peeks++; render();}; pk.append(b); }
   part.append(pk);
+  part.append(el("p","eyebrow","Step A · with help: write the missing words. Use the words in brackets."));
   RC.forEach((it,i)=>{ const st=S.r[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
     const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q+" ("+it.v+")")); card.append(top);
     const line=el("div","gapline");
@@ -343,6 +346,20 @@ function part4(app){
     else if(st.tries.length) card.append(el("div","fb bad","Not quite. Who does it? Is there to? Which form of the verb?"));
     part.append(card);
   });
+  part.append(el("p","eyebrow","Step B · on your own: answer in a full sentence about the mum in the story. Use need / want / let + a person. Remember the -s: she needs, she lets."));
+  RC2.forEach((it,i)=>{ const st=S.r2[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+    const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q)); card.append(top);
+    const ta=el("textarea"); ta.rows=2; ta.value=st.val; ta.disabled=done; ta.placeholder="Write a full sentence"; ta.autocapitalize="sentences";
+    ta.oninput=()=>{ st.val=ta.value; save(); };
+    card.append(ta);
+    if(!done){ const b=el("button",null,"Check"); b.type="button";
+      b.onclick=()=>{ const v=norm(st.val); if(!v) return; st.tries.push(st.val.trim()); if(it.re.test(v)) st.ok=true; render(); };
+      card.append(b); }
+    if(st.ok) card.append(el("div","fb good","✓ Yes! For example: "+it.model));
+    else if(done) card.append(el("div","fb bad","For example: "+it.model));
+    else if(st.tries.length) card.append(el("div","fb bad","Not quite. Who does what? need / want / let + person (+ to?) + verb. And the -s?"));
+    part.append(card);
+  });
   app.append(part);
   return S.r.every(st=>st.ok||st.tries.length>=MAX);
 }
@@ -350,7 +367,7 @@ function part4(app){
 /* ---------- Part 5: you and the story ---------- */
 function part5(app){
   const part=el("section","part");
-  partHead(part,5,"You and the story","Answer the questions. Write as much as you like, and share only what you feel comfortable sharing.");
+  partHead(part,5,"You and the story","Now about you. Use need / want / ask / let + a person. Write as much as you like, and share only what you feel comfortable sharing.");
   YQ.forEach((it,i)=>{ const c=el("div","card");
     c.append(el("p",null,(i+1)+". "+it.q));
     c.append(el("p","muted","Start: "+it.stem));
@@ -389,8 +406,12 @@ function summary(){
   NQ.forEach((it,i)=>{ const st=S.q[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+short(it.q)+" → "+(st.picks.length?st.picks.map(k=>it.o[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
   L.push("");
   const rf=S.r.filter(s=>s.ok&&s.tries.length===1).length;
-  L.push("Task 4 · From memory (story hidden)","Right first try: "+rf+" of "+RC.length+" · peeked at the story: "+S.peeks+" "+(S.peeks===1?"time":"times"));
+  L.push("Task 4A · From memory, with cue words","Right first try: "+rf+" of "+RC.length+" · peeked at the story: "+S.peeks+" "+(S.peeks===1?"time":"times"));
   RC.forEach((it,i)=>{ const st=S.r[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". "+it.q.replace("___","["+it.a[0]+"]")+" → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
+  L.push("");
+  const rf2=S.r2.filter(s=>s.ok&&s.tries.length===1).length;
+  L.push("Task 4B · From memory, full sentences","Right first try: "+rf2+" of "+RC2.length);
+  RC2.forEach((it,i)=>{ const st=S.r2[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". "+it.q+" → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
   L.push("");
   L.push("Task 5 · You and the story");
   YQ.forEach((it,i)=>L.push((i+1)+". "+it.q, S.y[it.k].trim()||"—"));
@@ -406,6 +427,7 @@ HW.start({
     if(z.n&&Array.isArray(z.n.found)&&z.n.found.length===TG.length) S.n={found:z.n.found, taps:Array.isArray(z.n.taps)?z.n.taps:[], shownA:!!z.n.shownA, shownB:!!z.n.shownB};
     if(Array.isArray(z.q)&&z.q.length===NQ.length) S.q=z.q;
     if(Array.isArray(z.r)&&z.r.length===RC.length) S.r=z.r;
+    if(Array.isArray(z.r2)&&z.r2.length===RC2.length) S.r2=z.r2;
     S.peeks=Number(z.peeks)||0;
     if(z.y) S.y={a:String(z.y.a||""), b:String(z.y.b||""), c:String(z.y.c||""), voice:!!z.y.voice};
   },
