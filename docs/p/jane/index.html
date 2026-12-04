@@ -726,6 +726,7 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
       <p class="note">Отметь всё, что сделала. Карточки отмечаются сами.</p>
       <div class="logs" id="logs"></div>
     </div>
+    <div class="panel" id="progNote" hidden></div>
     <div class="panel" id="cardStats"></div>
   </section>
 
@@ -1359,6 +1360,8 @@ function renderProfile(){
   if(K && $("payBar").hidden){ $("payBar").hidden = false; $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = pkgHtml; }
   document.querySelector(".focus").hidden = !P.note;
   $("noteText").innerHTML = noteHTML(P.note); $("notePh").hidden = true; if(P.noteLabel) $("noteLabel").innerHTML = (P.noteIcon==="bell" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' : '') + esc(P.noteLabel);
+  /* Progress tab: saved progress summary (profile.progressNote, same format as the focus note) */
+  try{ const pn=$("progNote"); pn.hidden=!P.progressNote; pn.innerHTML = P.progressNote ? '<h3>'+esc(P.progressTitle||"Что ты уже умеешь")+'</h3><div class="note-body">'+noteHTML(P.progressNote)+'</div>' : ''; }catch(e){}
   renderWeek();
   renderHomework();
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
