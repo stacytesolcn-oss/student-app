@@ -1,4 +1,21 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
+/* Jane: "Что ты уже умеешь" block in Progress */
+.can h3{margin:0;font-size:1.15rem}
+.can .can-intro{margin:0;color:var(--muted);font-size:.95rem}
+.can .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.can .stat{background:var(--butter-soft);border-radius:16px;padding:10px 6px;text-align:center}
+.can .stat b{display:block;font-size:1.9rem;line-height:1.1;color:var(--brown)}
+.can .stat span{font-size:.8rem;color:var(--muted);line-height:1.25;display:block}
+.can .skills{display:grid;gap:8px}
+.can .skill{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--blue-soft);border-radius:16px;padding:10px 12px}
+.can .skill .ck{width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--on-brown);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.can .skill .s{font-weight:700}
+.can .skill .ru{color:var(--muted);font-size:.85rem}
+.can .skill .ex{font-size:.92rem;margin-top:3px;font-style:normal}
+.can details{background:var(--sand-soft);border-radius:16px;padding:10px 12px}
+.can summary{cursor:pointer;font-weight:600}
+.can details ul{margin:8px 0 0;padding-left:18px}
+.can details li{margin:4px 0}
 </style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
@@ -717,6 +734,7 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
       <h1>Прогресс</h1>
       <div class="rule"></div>
     </div>
+    <div class="panel can" id="progNote" hidden></div>
     <div class="panel tracker">
       <div class="top"><span class="eyebrow">Мой английский на этой неделе</span><span class="tcount" id="tcount"></span></div>
       <div class="days" id="days"></div>
@@ -726,7 +744,6 @@ body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
       <p class="note">Отметь всё, что сделала. Карточки отмечаются сами.</p>
       <div class="logs" id="logs"></div>
     </div>
-    <div class="panel" id="progNote" hidden></div>
     <div class="panel" id="cardStats"></div>
   </section>
 
@@ -1361,7 +1378,15 @@ function renderProfile(){
   document.querySelector(".focus").hidden = !P.note;
   $("noteText").innerHTML = noteHTML(P.note); $("notePh").hidden = true; if(P.noteLabel) $("noteLabel").innerHTML = (P.noteIcon==="bell" ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' : '') + esc(P.noteLabel);
   /* Progress tab: saved progress summary (profile.progressNote, same format as the focus note) */
-  try{ const pn=$("progNote"); pn.hidden=!P.progressNote; pn.innerHTML = P.progressNote ? '<h3>'+esc(P.progressTitle||"Что ты уже умеешь")+'</h3><div class="note-body">'+noteHTML(P.progressNote)+'</div>' : ''; }catch(e){}
+  try{ const pn=$("progNote"), G=P.progress, b=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+    if(G && G.skills){
+      pn.hidden=false;
+      pn.innerHTML='<h3>'+esc(G.title||"Что ты уже умеешь")+'</h3>'+(G.intro?'<p class="can-intro">'+b(G.intro)+'</p>':'')+
+        (G.stats&&G.stats.length?'<div class="stats">'+G.stats.map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("")+'</div>':'')+
+        '<div class="skills">'+G.skills.map(x=>'<div class="skill"><span class="ck">✓</span><div><div class="s">'+b(x.s)+'</div>'+(x.ru?'<div class="ru">'+esc(x.ru)+'</div>':'')+(x.ex?'<div class="ex">'+b(x.ex)+'</div>':'')+'</div></div>').join("")+'</div>'+
+        (G.sentences&&G.sentences.length?'<details><summary>'+esc(G.sentencesTitle||"Все твои предложения")+'</summary><ul>'+G.sentences.map(x=>'<li>'+b(x)+'</li>').join("")+'</ul></details>':'');
+    } else { pn.hidden=!P.progressNote; pn.innerHTML = P.progressNote ? '<h3>'+esc(P.progressTitle||"Что ты уже умеешь")+'</h3><div class="note-body">'+noteHTML(P.progressNote)+'</div>' : ''; }
+  }catch(e){}
   renderWeek();
   renderHomework();
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
