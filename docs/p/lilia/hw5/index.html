@@ -143,19 +143,20 @@ label.tick input{width:22px;height:22px;min-height:0;flex:none}
 <script src="../../../kit/hw.js"></script>
 <script>
 /* ---------- content ---------- */
-const GOOD = [
-  "My youngest daughter <u>goes</u> to art classes twice a week.",
-  "She <u>doesn't</u> want to stay outside for long.",
-  "She <u>likes</u> to look at their artwork."
+const S1 = [
+  {s:"My youngest daughter goes to art classes twice a week.", ok:true},
+  {s:"She see that it's not raining anymore.", ok:false},
+  {s:"She doesn't want to stay outside for long.", ok:true},
+  {s:"It's look really nice.", ok:false},
+  {s:"The teacher do something, and it looks different.", ok:false},
+  {s:"She likes to look at their artwork.", ok:true},
+  {s:"He do it a few times a week.", ok:false},
+  {s:"I don't know how it's really work.", ok:false},
+  {s:"With watercolour, it's doesn't work like this.", ok:false}
 ];
-const GQ = [
-  {q:"Look at the underlined verbs. They're all about one person: she / my daughter. What do they have in common?",
-   o:["They end in -s: goes, doesn't, likes","They are in the past","They have to before them"], a:0,
-   fb:"Yes! he / she / it + verb-s: she goes, she likes, she doesn't."},
-  {q:"In our lesson you also said: “It's look really nice.” and “It's doesn't work.” Where does the s go?",
-   o:["It's looks really nice. · It's doesn't work.","It looks really nice. · It doesn't work.","Its look really nice. · Its don't work."], a:1,
-   fb:"Yes! The s goes on the verb: it looks, it doesn't. It's = it is, so we don't need it here."}
-];
+const CQ = {q:"Look at the correct ones. What do they have in common?",
+  o:["After he / she / it, the verb has -s: goes, doesn't, likes","They are all in the past","They all have to before the verb"], a:0,
+  fb:"Yes! he / she / it + verb-s."};
 const FIX = [
   {s:"She see that it's not raining anymore.", about:"your dog", re:/\bshe sees\b/, bad:/\bsee\b/, fix:"She sees that it's not raining anymore."},
   {s:"The teacher do something, and it looks different.", about:"your painting workshop", re:/\bteacher does\b/, bad:/\bteacher do\b/, fix:"The teacher does something, and it looks different."},
@@ -205,7 +206,8 @@ const WSTEMS = ["My daughters need me to…","My husband wants me to…","I want
 
 /* ---------- state ---------- */
 const S = {
-  gq:GQ.map(()=>({picks:[], ok:false})),
+  s1:S1.map(()=>({picks:[], ok:false})),
+  cq:{picks:[], ok:false},
   fx:FIX.map(()=>({val:"", tries:[], ok:false})),
   v:{used:[], sent:false},
   m:{done:PAIRS.map(()=>false), wrong:PAIRS.map(()=>0), log:[]},
@@ -246,38 +248,26 @@ function choiceCard(i, text, opts, ans, st, cls, fb){
 }
 const answered = arr => arr.every(st=>st.ok||st.picks.length>=MAX);
 
-/* ---------- reminder ---------- */
-function reminder(app){
-  const r=el("div","remind");
-  r.append(el("p",null,"Have you sent “Do it your way” yet? Please finish it and tap the send button first. This homework starts where that one ends."));
-  const a=el("a",null,"Open “Do it your way” →"); a.href=hwLink("../hw4/"); r.append(a);
-  app.append(r);
-}
-
-/* ---------- Part 1: where does the s go? ---------- */
+/* ---------- Part 1: right or not? ---------- */
 function part1(app){
   const part=el("section","part");
-  partHead(part,1,"Where does the s go?","These are your sentences from our lesson. They're all correct!");
-  const c=el("div","card");
-  GOOD.forEach(t=>{ const p=el("p","sent"); p.innerHTML="✓ "+t; c.append(p); });
-  part.append(c);
-  GQ.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.gq[i],"opt",it.fb)));
-  const done=answered(S.gq);
-  if(done){
+  partHead(part,1,"Right or not?","These are your sentences from our lesson. Some are correct, and some need fixing. Tap one answer for each.");
+  S1.forEach((it,i)=>part.append(choiceCard(i,"“"+it.s+"”",["✓ Correct","✗ Needs fixing"],it.ok?0:1,S.s1[i],"seg")));
+  part.append(choiceCard(S1.length,CQ.q,CQ.o,CQ.a,S.cq,"opt",CQ.fb));
+  if(S.cq.ok||S.cq.picks.length>=MAX){
     const r=el("div","rule");
-    r.append(el("b",null,"What you found"));
+    r.append(el("b",null,"Remember"));
     r.append(el("p",null,"he / she / it + verb-s → she goes · it looks · he does · it works"));
-    r.append(el("p",null,"Not it's + verb: it's = it is. It's nice. ✓ · It's look nice. ✗"));
+    r.append(el("p",null,"It's = it is. It's nice. ✓ · It's look nice. ✗ → It looks nice."));
     part.append(r);
   }
   app.append(part);
-  return done;
 }
 
 /* ---------- Part 2: fix your sentences ---------- */
 function part2(app){
   const part=el("section","part");
-  partHead(part,2,"Fix your sentences","These are your sentences too, but the -s is missing or in the wrong place. Change the sentence in the box and tap Check.");
+  partHead(part,2,"Fix them","Now fix the sentences that need fixing. Change the sentence in the box and tap Check.");
   FIX.forEach((it,i)=>{ const st=S.fx[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
     const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent","“"+it.s+"”")); card.append(top);
     card.append(el("p","muted","About "+it.about));
@@ -392,14 +382,8 @@ function part7(app){
 /* ---------- render ---------- */
 function render(){
   const app=document.getElementById("app"); app.innerHTML="";
-  reminder(app);
-  let open=part1(app);
-  if(open) open=part2(app);
-  if(open){ part3(app); open=part4(app); }
-  if(open) open=part5(app);
-  if(open) open=part6(app);
-  if(open){ part7(app); app.append(HW.sendBlock({lang:"en"})); }
-  else app.append(el("p","muted","Finish this part to see the next one."));
+  part1(app); part2(app); part3(app); part4(app); part5(app); part6(app); part7(app);
+  app.append(HW.sendBlock({lang:"en"}));
   save();
 }
 
@@ -413,7 +397,8 @@ function choiceLines(L, title, items, states, qText, oText){
 const short = q => q.length>70 ? q.slice(0,70)+"…" : q;
 function summary(){
   const L=[];
-  choiceLines(L,"Task 1 · Where does the s go? (her correct sentences)",GQ,S.gq,it=>short(it.q),it=>it.o);
+  choiceLines(L,"Task 1 · Right or not? (her sentences, -s)",S1,S.s1,it=>"“"+it.s+"” ("+(it.ok?"correct":"needs fixing")+")",()=>["correct","needs fixing"]);
+  L.push((S.cq.ok?"✓ ":S.cq.picks.length?"✗ ":"")+"What the correct ones have in common → "+(S.cq.picks.length?S.cq.picks.map(k=>CQ.o[k]).join(" → ")+" ("+tries(S.cq.picks.length)+")":"not answered"),"");
   const ff=S.fx.filter(s=>s.ok&&s.tries.length===1).length;
   L.push("Task 2 · Fix her -s sentences","Fixed "+S.fx.filter(s=>s.ok).length+" of "+FIX.length+" ("+ff+" on the first try)");
   FIX.forEach((it,i)=>{ const st=S.fx[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". “"+it.s+"” → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
@@ -433,7 +418,8 @@ HW.start({
   id:"hw5", title:"Who needs what? (3 Dec)",
   get:()=>S,
   set:(z)=>{
-    if(Array.isArray(z.gq)&&z.gq.length===GQ.length) S.gq=z.gq;
+    if(Array.isArray(z.s1)&&z.s1.length===S1.length) S.s1=z.s1;
+    if(z.cq&&Array.isArray(z.cq.picks)) S.cq={picks:z.cq.picks, ok:!!z.cq.ok};
     if(Array.isArray(z.fx)&&z.fx.length===FIX.length) S.fx=z.fx;
     if(z.v) S.v={used:Array.isArray(z.v.used)?z.v.used.filter(w=>VBANK.includes(w)):[], sent:!!z.v.sent};
     if(z.m&&Array.isArray(z.m.done)&&z.m.done.length===PAIRS.length) S.m={done:z.m.done, wrong:Array.isArray(z.m.wrong)&&z.m.wrong.length===PAIRS.length?z.m.wrong:PAIRS.map(()=>0), log:Array.isArray(z.m.log)?z.m.log:[]};

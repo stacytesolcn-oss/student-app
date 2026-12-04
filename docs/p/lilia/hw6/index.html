@@ -261,38 +261,46 @@ function story(step){
   return art;
 }
 
+/* ---------- find step ---------- */
+function findStep(){
+  const doneA = foundOf("a")===NA || S.n.shownA, doneB = foundOf("b")===NB || S.n.shownB;
+  return !doneA ? "a" : !doneB ? "b" : "";
+}
+function findStatus(step){
+  const box=el("div","box");
+  if(step==="a") box.append(el("b",null,"Part 2 · need / want / ask: found "+foundOf("a")+" of "+NA));
+  else if(step==="b") box.append(el("b",null,"Part 2 · let: found "+foundOf("b")+" of "+NB));
+  else box.append(el("b",null,"Part 2 · all found ✓"));
+  if(missKey && step) box.append(el("p",null, step==="a" ? "Not this one. Look for need / want / ask + a person + to, then tap the verb." : "Not this one. Look for let + a person, then tap the verb."));
+  return box;
+}
+
 /* ---------- Part 1: read ---------- */
-function part1(app, showStory){
+function part1(app){
   const part=el("section","part");
   partHead(part,1,"Read the story","Read it once for the main idea. Don't worry about every word.");
-  if(showStory) part.append(story(""));
+  const step=findStep();
+  part.append(story(step));
+  if(S.n.taps.length) part.append(findStatus(step));
   part.append(choiceCard(0,GIST.q,GIST.o,GIST.a,S.g,"opt",GIST.fb));
   app.append(part);
-  return S.g.ok||S.g.picks.length>=MAX;
 }
 
 /* ---------- Part 2: find ---------- */
-function part2(app, hidden){
+function part2(app){
   const part=el("section","part");
   partHead(part,2,"Find them");
-  const fa=foundOf("a"), fb=foundOf("b");
-  const doneA = fa===NA || S.n.shownA, doneB = fb===NB || S.n.shownB;
-  const step = !doneA ? "a" : !doneB ? "b" : "";
+  const step=findStep();
   const how=el("div","how");
-  if(step==="a") how.textContent="In the story, someone needs, wants or asks another person to do something. Find these sentences. Tap the verb that comes after to. It turns green.";
-  else if(step==="b") how.textContent="Now find 2 sentences with let + a person. Tap the verb after the person.";
-  else how.textContent="Well done! The green verbs are the ones you found.";
+  how.append(el("p",null,"1. In the story, someone needs, wants or asks another person to do something. Find these sentences and tap the verb that comes after to. It turns green. There are "+NA+"."));
+  how.append(el("p",null,"2. Then find "+NB+" sentences with let + a person. Tap the verb after the person."));
+  how.append(el("p",null,"Go back up to the story and tap there ↑"));
   part.append(how);
-  if(step==="a") part.append(el("p","counter","need / want / ask: found "+fa+" of "+NA));
-  if(step==="b") part.append(el("p","counter","let: found "+fb+" of "+NB));
-  if(!hidden) part.append(story(step));
-  else part.append(el("p","muted","(The story is hidden now: see Part 4.)"));
-  if(missKey && step) part.append(el("div","fb bad", step==="a" ? "Not this one. Look for need / want / ask + a person + to, then tap the verb." : "Not this one. Look for let + a person, then tap the verb."));
+  part.append(findStatus(step));
   const taps=S.n.taps.filter(t=>t.slice(2,3)===step).length;
   if(step==="a" && taps>=9){ const b=el("button","ghost","Show me the rest"); b.type="button"; b.onclick=()=>{S.n.shownA=true; missKey=""; render();}; part.append(b); }
   if(step==="b" && taps>=5){ const b=el("button","ghost","Show me the rest"); b.type="button"; b.onclick=()=>{S.n.shownB=true; missKey=""; render();}; part.append(b); }
   app.append(part);
-  return !step;
 }
 
 /* ---------- Part 3: notice ---------- */
@@ -315,10 +323,10 @@ function part3(app){
 /* ---------- Part 4: from memory ---------- */
 function part4(app){
   const part=el("section","part");
-  partHead(part,4,"From memory","The story is hidden now. Write the missing words. Use the words in brackets.");
+  partHead(part,4,"From memory","Don’t look at the story! Write the missing words from memory. Use the words in brackets.");
   const pk=el("div","card");
   if(peek){ pk.append(story("")); const b=el("button","ghost","Hide the story"); b.type="button"; b.onclick=()=>{peek=false; render();}; pk.append(b); }
-  else { pk.append(el("p","muted","Try first without looking. Stuck?")); const b=el("button","ghost","Peek at the story"); b.type="button"; b.onclick=()=>{peek=true; S.peeks++; render();}; pk.append(b); }
+  else { pk.append(el("p","muted","Try first without scrolling up. Stuck?")); const b=el("button","ghost","Peek at the story"); b.type="button"; b.onclick=()=>{peek=true; S.peeks++; render();}; pk.append(b); }
   part.append(pk);
   RC.forEach((it,i)=>{ const st=S.r[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
     const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",it.q+" ("+it.v+")")); card.append(top);
@@ -359,16 +367,8 @@ function part5(app){
 /* ---------- render ---------- */
 function render(){
   const app=document.getElementById("app"); app.innerHTML="";
-  const gistDone = S.g.ok||S.g.picks.length>=MAX;
-  const findDone = (foundOf("a")===NA||S.n.shownA) && (foundOf("b")===NB||S.n.shownB);
-  const noticeDone = answered(S.q);
-  /* the story is shown once: in Part 1 before the gist question, then in Part 2 (tappable); hidden from Part 4 on */
-  let open=part1(app, !gistDone);
-  if(open) open=part2(app, findDone && noticeDone);
-  if(open) open=part3(app);
-  if(open) open=part4(app);
-  if(open){ part5(app); app.append(HW.sendBlock({lang:"en"})); }
-  else app.append(el("p","muted","Finish this part to see the next one."));
+  part1(app); part2(app); part3(app); part4(app); part5(app);
+  app.append(HW.sendBlock({lang:"en"}));
   save();
 }
 
