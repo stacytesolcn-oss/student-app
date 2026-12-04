@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
 /* New words box + deck (Jane) */
+.paybar.pkgbar .paydue{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.paybar.pkgbar .pkg .boxes{grid-template-columns:repeat(10,1fr)}
 .focus blockquote#noteText.rich{font-family:var(--body);font-style:normal!important;font-size:.98rem!important;line-height:1.5}
 #noteText.rich p{margin:0 0 .6rem} #noteText.rich ul{margin:0 0 .6rem;padding-left:1.1rem;display:grid;gap:5px} #noteText.rich > :last-child{margin-bottom:0}
 .fwq{background:var(--card);border-radius:20px;padding:14px 16px;font-size:.95rem;line-height:1.45}
@@ -523,6 +525,8 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
       </ul>
     </details>
 
+    <div class="paybar" id="payBar" hidden></div>
+
     <button class="strip" id="strip" data-go="progress" aria-label="Open Progress"></button>
 
     <div class="focus">
@@ -543,7 +547,6 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <div class="secrow" hidden><h2 class="sec">Read &amp; watch</h2></div>
     <div class="carousel" id="ideas" hidden></div>
 
-    <div class="paybar" id="payBar" hidden></div>
     <div class="crew" id="crew">
       <p class="mid">your teaching assistants<small class="ginger">Ginger can join them if you send me his photos.</small></p>
       <div class="g right">
@@ -1338,6 +1341,8 @@ function renderProfile(){
   $("payBar").innerHTML = pay ? '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>'+
     (daysToPay < 0 ? '<span class="t"><b>Payment due: '+esc(payDate)+'</b><span>Please pay before our next lesson</span></span>' : '<span class="t"><b>Next payment: '+esc(payDate)+'</b><span>'+esc(P.payNote || "Your monthly lesson package")+'</span></span>')+
     (P.stripe ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay</a>' : '') : '';
+  $("payBar").classList.remove("pkgbar");
+  if(K && pay && daysToPay < 0 && !$("payBar").hidden){ $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = '<div class="paydue">'+$("payBar").innerHTML+'</div>'+pkgHtml; }
   if(K && $("payBar").hidden){ $("payBar").hidden = false; $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = pkgHtml; }
   document.querySelector(".focus").hidden = !P.note;
   $("noteText").innerHTML = richNote(P.note); $("noteText").classList.add("rich"); $("notePh").hidden = true;
