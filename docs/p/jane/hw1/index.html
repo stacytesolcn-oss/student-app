@@ -194,7 +194,6 @@
   function t1(app){
     hwHead(app,1,"Put your sentences back together","Это <b>твои предложения</b> с урока 1 декабря. Нажимай на части по порядку и собери каждое предложение. Нажми на часть в рамке, чтобы убрать её.");
     UNJ.forEach((it,i)=>{
-      if(i>0 && !S.u[i-1].done) return;              /* one sentence at a time */
       const x=S.u[i]; const q=el("div","q");
       q.append(el("div","prompt",`<span class="num">${i+1}.</span>Собери предложение:`));
       if(x.done){
@@ -248,15 +247,14 @@
 
     /* A · was supposed to */
     app.append(el("div","sub","A · was supposed to"));
-    if(!discovery(app,D_SUP,S.dsup)) return;
+    discovery(app,D_SUP,S.dsup);
     SUP.forEach((it,i)=>{ const x=S.sup[i]; const q=el("div","q");
       q.append(el("div","prompt",`<span class="num">${i+1}.</span>${esc(it.b)} <span class="gap">${x.done?esc(it.o[it.a]):"___"}</span> ${esc(it.e)}`));
       mcq(q,it.o,it.a,x); app.append(q); });
-    if(!S.sup.every(x=>x.done)) return;
 
     /* B · to + verb */
     app.append(el("div","sub","B · to + verb"));
-    if(!discovery(app,D_TO,S.dto)) return;
+    discovery(app,D_TO,S.dto);
     const mq=el("div","q");
     mq.append(el("div","prompt","Соедини половинки. Нажми на начало, потом на конец."));
     MATCH.forEach((it,i)=>{ const x=S.m[i];
@@ -277,11 +275,10 @@
       const last=S.m.find(x=>!x.done&&x.tries.length); if(last) mq.append(el("div","fb no","Почти! Попробуй ещё раз."));
     }
     app.append(mq);
-    if(!S.m.every(x=>x.done)) return;
 
     /* C · spend time + -ing */
     app.append(el("div","sub","C · spend time + -ing"));
-    if(!discovery(app,D_SP,S.dsp)) return;
+    discovery(app,D_SP,S.dsp);
     SP.forEach((it,i)=>{ const x=S.sp[i]; const q=el("div","q");
       q.append(el("div","prompt",`<span class="num">${i+1}.</span>${esc(it.b)} <span class="gap">${x.done?esc(it.a[0]):"___"}</span> ${esc(it.e)}`));
       const inp=el("input"); inp.type="text"; inp.value=x.val; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
