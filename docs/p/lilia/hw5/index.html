@@ -1,0 +1,448 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Who needs what?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Raleway:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FCFAF5; --ink:#231815; --muted:#6E5C52; --line:#E3D9C8;
+  --brown:#643A24; --on-brown:#F6F1E7;
+  --butter:#F4DC96; --butter-soft:#FAF0CF;
+  --blue-soft:#E3EEF4; --blue-ink:#2F4C5E;
+  --good:#2E6B45; --good-soft:#E2F0E5; --warn:#8A4B12; --warn-soft:#F6E6D3;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --caps:"Raleway","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#231815; --card:#2E211C; --ink:#F3ECDF; --muted:#BCA995; --line:#46352C;
+  --brown:#F4DC96; --on-brown:#231815;
+  --butter:#F4DC96; --butter-soft:#3F3422;
+  --blue-soft:#253743; --blue-ink:#C1DBE8;
+  --good:#9FD3AE; --good-soft:#1F3426; --warn:#F0C08E; --warn-soft:#3E2B1B;
+  color-scheme:dark }}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.back{color:var(--muted);font-size:.9rem;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:2.4rem} h2{font-size:1.8rem} h3{font-size:1.35rem}
+p{margin:0}
+.eyebrow{font-family:var(--caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.part{display:grid;gap:12px;padding-top:10px}
+.how{background:var(--butter-soft);border-radius:20px;padding:14px 16px;display:grid;gap:6px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px;min-width:0}
+.card.ok{border-color:var(--good)}
+.top{display:flex;align-items:flex-start;gap:10px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--on-brown);display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none;margin-top:2px}
+.card.ok .num{background:var(--good);color:var(--card)}
+.sent{font-size:1.05rem;line-height:1.5}
+.hint{font-family:var(--caps);letter-spacing:.06em;font-weight:700;color:var(--muted);font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:999px;padding:10px 16px;font-weight:600;font-size:.92rem;border:1.5px solid var(--brown);background:var(--brown);color:var(--on-brown);min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+button[disabled]{opacity:.45;cursor:default}
+input,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px}
+textarea{min-height:72px;resize:vertical}
+input:disabled{opacity:.8}
+.fb{font-size:.93rem;border-radius:12px;padding:8px 12px}
+.fb.good{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--warn-soft);color:var(--warn)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:8px 6px;font-size:.88rem;border-radius:12px;background:var(--card);color:var(--ink);border-color:var(--line)}
+.seg button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+.seg button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.seg button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.box{background:var(--blue-soft);color:var(--blue-ink);border-radius:14px;padding:10px 12px;font-size:.93rem}
+.box b{display:block;font-family:var(--caps);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.88rem;color:var(--ink)}
+.chip.used{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+ul.starters{margin:0;padding-left:1.1em;display:grid;gap:2px;font-size:.95rem}
+.article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;font-size:1.02rem;line-height:1.65}
+.article h3{font-size:1.5rem}
+.photo{width:100%;height:auto;border-radius:14px;display:block;margin:4px 0}
+.gl{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 3px;cursor:pointer}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--brown);color:var(--on-brown);padding:14px max(16px,env(safe-area-inset-left,0px)) calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:flex-start;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.sheet[hidden]{display:none}
+.sheet div{flex:1;max-width:560px;margin:0 auto}
+.sheet b{display:block;font-size:1.05rem}
+.sheet button{background:transparent;border-color:var(--on-brown);color:var(--on-brown);min-height:36px;padding:4px 12px}
+.guess{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.guess:last-child{border-bottom:0}
+.tag{font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 10px;flex:none}
+.tag.good{background:var(--good-soft);color:var(--good)} .tag.bad{background:var(--warn-soft);color:var(--warn)}
+a{color:var(--brown)}
+.hw-sent{background:#dff0e4;color:#2f7d4a;font-weight:700;border-radius:12px;padding:10px 14px}
+.tok{border-radius:6px;padding:1px 1px;cursor:pointer}
+.tok.hit{background:var(--good-soft);color:var(--good);font-weight:700}
+.tok.sel{background:var(--butter);color:#231815;font-weight:600}
+.tok.miss{background:var(--warn-soft)}
+.mark{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 2px;font-weight:600}
+.txt{font-size:1.05rem;line-height:1.85}
+.counter{font-family:var(--caps);font-weight:700;letter-spacing:.06em;font-size:.85rem;color:var(--brown)}
+.chg{display:grid;gap:2px;border-left:4px solid var(--good);padding:4px 10px;font-size:.95rem}
+.chg s{color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;border-radius:14px;text-align:left;padding:8px 12px}
+.pick button.on{background:var(--brown);color:var(--on-brown);border-color:var(--brown)}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pgrid button{padding:6px 0;border-radius:10px;background:var(--card);color:var(--ink);border-color:var(--line);min-height:40px}
+.pgrid button.right{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+.pgrid button.wrong{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.pn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--butter);color:#231815;font-size:.75rem;font-weight:700;margin-right:6px;vertical-align:2px}
+.article h4{font-family:var(--caps);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 -4px}
+.mcard{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;color:var(--ink);font-weight:500;width:100%;min-height:48px}
+.mcard.her{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-soft)}
+.mcard.on{border-color:var(--brown);box-shadow:0 0 0 2px var(--brown) inset}
+.mcard.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.cols>div{display:grid;gap:8px}
+.pair{display:grid;gap:8px;background:var(--good-soft);border:1px solid var(--good);border-radius:16px;padding:10px}
+.pair .her{font-size:.92rem;color:var(--good)}
+.plan{display:grid;gap:4px;font-size:.95rem}
+</style>
+<style>
+.tok{display:inline;border-radius:6px;padding:1px 2px;cursor:pointer}
+.tok.hit{background:var(--good-soft);color:var(--good);font-weight:700}
+.tok.miss{background:var(--warn-soft);animation:sh .35s}
+.trg{background:var(--butter-soft);border-bottom:2px solid var(--butter);border-radius:4px;padding:0 3px;font-weight:600}
+.rule{background:var(--good-soft);color:var(--ink);border:1px solid var(--good);border-radius:16px;padding:12px 14px;display:grid;gap:6px;font-size:.96rem}
+.rule b{color:var(--good)}
+.remind{background:var(--blue-soft);color:var(--blue-ink);border-radius:20px;padding:14px 16px;display:grid;gap:8px;font-size:.95rem}
+.remind a{color:var(--blue-ink);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.three button{padding:8px 4px;font-size:.92rem;border-radius:12px;background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
+.three button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.three button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.opt{display:grid;gap:6px}
+.opt button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500;border-radius:14px;text-align:left;padding:10px 12px}
+.opt button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.opt button.wrong{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.gapline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gapline input{flex:1;min-width:140px}
+label.tick{display:flex;gap:10px;align-items:center;font-size:.95rem}
+label.tick input{width:22px;height:22px;min-height:0;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../" data-hw-back>← My English</a>
+  <div>
+    <p class="eyebrow">Homework · 3 Dec lesson · about 30 min</p>
+    <h1>Who needs what?</h1>
+  </div>
+  <div class="how">Your own sentences from our lesson: the -s on the verb, and need / want + someone + to. Your answers save as you go, so you can stop and come back later.</div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+/* ---------- content ---------- */
+const GOOD = [
+  "My youngest daughter <u>goes</u> to art classes twice a week.",
+  "She <u>doesn't</u> want to stay outside for long.",
+  "She <u>likes</u> to look at their artwork."
+];
+const GQ = [
+  {q:"Look at the underlined verbs. They're all about one person: she / my daughter. What do they have in common?",
+   o:["They end in -s: goes, doesn't, likes","They are in the past","They have to before them"], a:0,
+   fb:"Yes! he / she / it + verb-s: she goes, she likes, she doesn't."},
+  {q:"In our lesson you also said: “It's look really nice.” and “It's doesn't work.” Where does the s go?",
+   o:["It's looks really nice. · It's doesn't work.","It looks really nice. · It doesn't work.","Its look really nice. · Its don't work."], a:1,
+   fb:"Yes! The s goes on the verb: it looks, it doesn't. It's = it is, so we don't need it here."}
+];
+const FIX = [
+  {s:"She see that it's not raining anymore.", about:"your dog", re:/\bshe sees\b/, bad:/\bsee\b/, fix:"She sees that it's not raining anymore."},
+  {s:"The teacher do something, and it looks different.", about:"your painting workshop", re:/\bteacher does\b/, bad:/\bteacher do\b/, fix:"The teacher does something, and it looks different."},
+  {s:"He do it a few times a week.", about:"your husband and bedtime", re:/\bhe does it\b/, bad:/\bhe do\b/, fix:"He does it a few times a week."},
+  {s:"It's look really nice.", about:"your daughter's watercolour", re:/\bit looks\b/, bad:/\bit'?s look/, fix:"It looks really nice."},
+  {s:"I don't know how it's really work.", about:"your voice message", re:/\bit really works\b/, bad:/\bit'?s really/, fix:"I don't know how it really works."},
+  {s:"With watercolour, it's doesn't work like this.", about:"watercolour", re:/\bit (doesn't|does not) work\b/, bad:/\bit'?s does/, fix:"With watercolour, it doesn't work like this."}
+];
+const VSTEMS = ["My youngest usually…","My husband sometimes…","In the evening, she…"];
+const VBANK = ["put the kids to bed","fall asleep","stick to a routine","grumpy","spend quality time with","get along with","carve out some me time","go with the flow"];
+
+const PAIRS = [
+  ["pick them up","from school"],
+  ["help them","with their homework"],
+  ["play","with them"],
+  ["spend","quality time with him"],
+  ["take care of","our utility bills"],
+  ["take me","on a date"],
+  ["wait","until she falls asleep"]
+];
+const DQ = [
+  {q:"Your sentences from the lesson: “She needs me to wait until she falls asleep.” · “They want me to play with them.” What comes after need / want?",
+   o:["a person + verb: needs me wait","a person + to + verb: needs me to wait","to + a person + verb: needs to me wait"], a:1,
+   fb:"Yes: need / want + person + to + verb."},
+  {q:"Which form of the verb comes after to?",
+   o:["They want me to play with them.","They want me to played with them.","They want me to playing with them."], a:0,
+   fb:"Yes: to + the base form, like in your last homework (want to admit, try to look)."},
+  {q:"Which person word is right?",
+   o:["My daughters need I to help them.","My daughters need me to help them.","My daughters need my to help them."], a:1,
+   fb:"Yes: me, him, her, them, us after need / want."},
+  {q:"Now let. Your sentence from the last homework: “I let my girls play together.” Is there to?",
+   o:["let + person + to + verb: let my girls to play","let + person + verb, no to: let my girls play"], a:1,
+   fb:"Yes: let + person + verb. No to after let."},
+  {q:"In the lesson you said: “She needs to wait us when she falls asleep.” Which sentence says what you meant?",
+   o:["She needs me to wait until she falls asleep.","She needs to wait for me when she falls asleep."], a:0,
+   fb:"Yes: she needs me to wait. You wait, not her. And until she falls asleep (falls: she + -s!)."}
+];
+const SORT = [
+  {s:"They want me ___ play with them.", to:true},
+  {s:"I let my girls ___ play together.", to:false},
+  {s:"My husband needs me ___ take care of our utility bills.", to:true},
+  {s:"Don't let anyone ___ make you feel bad.", to:false},
+  {s:"She needs me ___ wait until she falls asleep.", to:true},
+  {s:"I don't let them ___ be mean.", to:false}
+];
+const WSTEMS = ["My daughters need me to…","My husband wants me to…","I want my husband to…"];
+
+/* ---------- state ---------- */
+const S = {
+  gq:GQ.map(()=>({picks:[], ok:false})),
+  fx:FIX.map(()=>({val:"", tries:[], ok:false})),
+  v:{used:[], sent:false},
+  m:{done:PAIRS.map(()=>false), wrong:PAIRS.map(()=>0), log:[]},
+  dq:DQ.map(()=>({picks:[], ok:false})),
+  so:SORT.map(()=>({picks:[], ok:false})),
+  w:{text:"", check:false}
+};
+let selL = -1, shakeR = -1;
+const MAX = 2;
+const norm = s => String(s||"").toLowerCase().replace(/[‘’ʼ`]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim();
+const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+const save = () => { try{ HW.save(); }catch(e){} };
+const tries = n => n+" "+(n===1?"try":"tries");
+function hwLink(path){
+  let a=""; try{ const t=sessionStorage.getItem("tgInit"); if(t) a="tgWebAppData="+encodeURIComponent(t); else { const k=localStorage.getItem("myKey"); if(k) a="k="+encodeURIComponent(k); } }catch(e){}
+  if(!a && location.hash.length>1) a=location.hash.slice(1);
+  return path+(a?"#"+a:"");
+}
+function partHead(part, n, title, sub){
+  part.append(el("p","eyebrow","Part "+n), el("h2",null,title));
+  if(sub) part.append(el("p","muted",sub));
+}
+function choiceCard(i, text, opts, ans, st, cls, fb){
+  const done=st.ok||st.picks.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+  const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent",text)); card.append(top);
+  const g=el("div",cls);
+  opts.forEach((o,k)=>{ const b=el("button",null,o); b.type="button";
+    if(st.picks.includes(k)) b.className = k===ans ? "right" : "wrong";
+    else if(done && !st.ok && k===ans) b.className="right";
+    b.disabled=done||st.picks.includes(k);
+    b.onclick=()=>{ st.picks.push(k); if(k===ans) st.ok=true; render(); };
+    g.append(b); });
+  card.append(g);
+  if(st.ok) card.append(el("div","fb good","✓ "+(fb||"Yes!")));
+  else if(done) card.append(el("div","fb bad","The answer is in green. "+(fb||"")));
+  else if(st.picks.length) card.append(el("div","fb bad","Not quite. Try again."));
+  return card;
+}
+const answered = arr => arr.every(st=>st.ok||st.picks.length>=MAX);
+
+/* ---------- reminder ---------- */
+function reminder(app){
+  const r=el("div","remind");
+  r.append(el("p",null,"Have you sent “Do it your way” yet? Please finish it and tap the send button first. This homework starts where that one ends."));
+  const a=el("a",null,"Open “Do it your way” →"); a.href=hwLink("../hw4/"); r.append(a);
+  app.append(r);
+}
+
+/* ---------- Part 1: where does the s go? ---------- */
+function part1(app){
+  const part=el("section","part");
+  partHead(part,1,"Where does the s go?","These are your sentences from our lesson. They're all correct!");
+  const c=el("div","card");
+  GOOD.forEach(t=>{ const p=el("p","sent"); p.innerHTML="✓ "+t; c.append(p); });
+  part.append(c);
+  GQ.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.gq[i],"opt",it.fb)));
+  const done=answered(S.gq);
+  if(done){
+    const r=el("div","rule");
+    r.append(el("b",null,"What you found"));
+    r.append(el("p",null,"he / she / it + verb-s → she goes · it looks · he does · it works"));
+    r.append(el("p",null,"Not it's + verb: it's = it is. It's nice. ✓ · It's look nice. ✗"));
+    part.append(r);
+  }
+  app.append(part);
+  return done;
+}
+
+/* ---------- Part 2: fix your sentences ---------- */
+function part2(app){
+  const part=el("section","part");
+  partHead(part,2,"Fix your sentences","These are your sentences too, but the -s is missing or in the wrong place. Change the sentence in the box and tap Check.");
+  FIX.forEach((it,i)=>{ const st=S.fx[i], done=st.ok||st.tries.length>=MAX, card=el("div","card"+(st.ok?" ok":""));
+    const top=el("div","top"); top.append(el("span","num",i+1), el("p","sent","“"+it.s+"”")); card.append(top);
+    card.append(el("p","muted","About "+it.about));
+    const line=el("div","gapline");
+    const inp=el("input"); inp.value=st.val||it.s; inp.disabled=done; inp.autocapitalize="sentences"; inp.autocomplete="off";
+    inp.oninput=()=>{ st.val=inp.value; save(); };
+    line.append(inp);
+    if(!done){ const b=el("button",null,"Check"); b.type="button";
+      b.onclick=()=>{ const raw=inp.value; st.val=raw; const v=norm(raw); if(!v) return; st.tries.push(raw.trim()); if(it.re.test(v)&&!it.bad.test(v)) st.ok=true; render(); };
+      line.append(b); }
+    card.append(line);
+    if(st.ok) card.append(el("div","fb good","✓ Yes! "+it.fix));
+    else if(done) card.append(el("div","fb bad","The answer: "+it.fix));
+    else if(st.tries.length) card.append(el("div","fb bad","Not quite. Look at the verb after he / she / it. Where's the s?"));
+    part.append(card);
+  });
+  app.append(part);
+  return S.fx.every(st=>st.ok||st.tries.length>=MAX);
+}
+
+/* ---------- Part 3: voice message ---------- */
+function part3(app){
+  const part=el("section","part");
+  partHead(part,3,"Your family's evenings 🎤");
+  const v=el("div","card");
+  v.append(el("p",null,"Record a voice message (1–2 minutes) about a normal evening in your family. Who does what? Tell me 3 or more true things."));
+  v.append(el("p","muted","Don't read it aloud, just talk. Send it to me in Telegram."));
+  const u=el("ul","starters"); VSTEMS.forEach(x=>u.append(el("li",null,x))); v.append(u);
+  const box=el("div","box"); box.append(el("b",null,"Words you know · use at least 2, then tap the ones you used"));
+  const ch=el("div","chips");
+  VBANK.forEach(w=>{ const on=S.v.used.includes(w), b=el("button","chip"+(on?" used":""),(on?"✓ ":"")+w); b.type="button";
+    b.style.minHeight="36px"; b.style.fontWeight="500";
+    b.onclick=()=>{ S.v.used = on ? S.v.used.filter(x=>x!==w) : S.v.used.concat(w); render(); };
+    ch.append(b); });
+  box.append(ch); v.append(box);
+  const l=el("label","tick"), cb=el("input"); cb.type="checkbox"; cb.checked=S.v.sent; cb.onchange=()=>{ S.v.sent=cb.checked; save(); };
+  l.append(cb, el("span",null,"I sent my voice message")); v.append(l);
+  part.append(v);
+  app.append(part);
+}
+
+/* ---------- Part 4: match ---------- */
+function part4(app){
+  const part=el("section","part");
+  partHead(part,4,"Who needs what?","In our lesson you talked about what your daughters and your husband need and want you to do. Match the two halves: tap the left, then the right.");
+  const done=S.m.done.every(Boolean);
+  PAIRS.forEach((p,i)=>{ if(S.m.done[i]){ const pr=el("div","pair"); pr.append(el("p",null,"✓ "+p[0]+" "+p[1])); part.append(pr); } });
+  if(!done){
+    const cols=el("div","cols"), L=el("div"), R=el("div");
+    PAIRS.forEach((p,i)=>{ if(S.m.done[i]) return;
+      const b=el("button","mcard"+(selL===i?" on":""),p[0]); b.type="button";
+      b.onclick=()=>{ selL = selL===i ? -1 : i; render(); };
+      L.append(b); });
+    const order=PAIRS.map((p,i)=>i).sort((a,b)=>((a*5+3)%7)-((b*5+3)%7));
+    order.forEach(i=>{ if(S.m.done[i]) return;
+      const b=el("button","mcard her"+(shakeR===i?" shake":""),PAIRS[i][1]); b.type="button";
+      b.onclick=()=>{ if(selL<0) return;
+        if(selL===i){ S.m.done[i]=true; S.m.log.push("✓ "+PAIRS[i][0]); selL=-1; shakeR=-1; }
+        else { S.m.wrong[selL]++; S.m.log.push("✗ "+PAIRS[selL][0]+" + "+PAIRS[i][1]); shakeR=i; }
+        render(); };
+      R.append(b); });
+    cols.append(L,R); part.append(cols);
+    if(selL<0) part.append(el("p","muted","Tap a word on the left first."));
+  } else part.append(el("div","fb good","✓ All 7 matched!"));
+  app.append(part);
+  return done;
+}
+
+/* ---------- Part 5: work it out ---------- */
+function part5(app){
+  const part=el("section","part");
+  partHead(part,5,"Work it out","Look at the sentences and answer the questions.");
+  DQ.forEach((it,i)=>part.append(choiceCard(i,it.q,it.o,it.a,S.dq[i],"opt",it.fb)));
+  const done=answered(S.dq);
+  if(done){
+    const r=el("div","rule");
+    r.append(el("b",null,"What you found"));
+    r.append(el("p",null,"need / want + person + to + base form → She needs me to wait. They want me to play."));
+    r.append(el("p",null,"let + person + base form, no to → I let my girls play."));
+    r.append(el("p",null,"Person words: me · him · her · them · us"));
+    part.append(r);
+  }
+  app.append(part);
+  return done;
+}
+
+/* ---------- Part 6: to or no to? ---------- */
+function part6(app){
+  const part=el("section","part");
+  partHead(part,6,"to or no to?","Does the sentence need to in the gap?");
+  SORT.forEach((it,i)=>part.append(choiceCard(i,it.s,["to","no to"],it.to?0:1,S.so[i],"seg",it.to?"need / want + person + to":"let + person, no to")));
+  app.append(part);
+  return answered(S.so);
+}
+
+/* ---------- Part 7: your sentences ---------- */
+function part7(app){
+  const part=el("section","part");
+  partHead(part,7,"Your sentences","What do the people in your family need and want you to do? And what do you want them to do? Use the phrases from Part 4. Write 4 sentences or more.");
+  const c=el("div","card");
+  c.append(el("p","muted","Example: My youngest needs me to wait until she falls asleep."));
+  const u=el("ul","starters"); WSTEMS.forEach(x=>u.append(el("li",null,x))); c.append(u);
+  const box=el("div","box"); box.append(el("b",null,"Phrases"));
+  const ch=el("div","chips"); PAIRS.forEach(p=>ch.append(el("span","chip",p[0]+" "+p[1]))); box.append(ch); c.append(box);
+  const ta=el("textarea"); ta.rows=6; ta.placeholder="Write here…"; ta.value=S.w.text; ta.oninput=()=>{ S.w.text=ta.value; save(); }; c.append(ta);
+  const l=el("label","tick"), cb=el("input"); cb.type="checkbox"; cb.checked=S.w.check; cb.onchange=()=>{ S.w.check=cb.checked; save(); };
+  l.append(cb, el("span",null,"I checked: to after need / want + person. And -s after he / she / it.")); c.append(l);
+  part.append(c);
+  app.append(part);
+}
+
+/* ---------- render ---------- */
+function render(){
+  const app=document.getElementById("app"); app.innerHTML="";
+  reminder(app);
+  let open=part1(app);
+  if(open) open=part2(app);
+  if(open){ part3(app); open=part4(app); }
+  if(open) open=part5(app);
+  if(open) open=part6(app);
+  if(open){ part7(app); app.append(HW.sendBlock({lang:"en"})); }
+  else app.append(el("p","muted","Finish this part to see the next one."));
+  save();
+}
+
+/* ---------- summary for Stacy ---------- */
+function choiceLines(L, title, items, states, qText, oText){
+  const f=states.filter(s=>s.ok&&s.picks.length===1).length;
+  L.push(title, "Right first try: "+f+" of "+items.length);
+  items.forEach((it,i)=>{ const st=states[i]; L.push((st.ok?"✓ ":st.picks.length?"✗ ":"")+(i+1)+". "+qText(it)+" → "+(st.picks.length?st.picks.map(k=>oText(it)[k]).join(" → ")+" ("+tries(st.picks.length)+")":"not answered")); });
+  L.push("");
+}
+const short = q => q.length>70 ? q.slice(0,70)+"…" : q;
+function summary(){
+  const L=[];
+  choiceLines(L,"Task 1 · Where does the s go? (her correct sentences)",GQ,S.gq,it=>short(it.q),it=>it.o);
+  const ff=S.fx.filter(s=>s.ok&&s.tries.length===1).length;
+  L.push("Task 2 · Fix her -s sentences","Fixed "+S.fx.filter(s=>s.ok).length+" of "+FIX.length+" ("+ff+" on the first try)");
+  FIX.forEach((it,i)=>{ const st=S.fx[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". “"+it.s+"” → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
+  L.push("");
+  L.push("Task 3 · Voice message: her family's evenings", S.v.sent?"✓ She says she sent it":"Not marked as sent", "Words she says she used: "+(S.v.used.length?S.v.used.join(", "):"—"), "");
+  const mw=S.m.wrong.reduce((a,b)=>a+b,0);
+  L.push("Task 4 · Match the halves (need / want phrases)", (S.m.done.every(Boolean)?"✓ ":"")+"Matched "+S.m.done.filter(Boolean).length+" of "+PAIRS.length+" · wrong tries: "+mw);
+  S.m.log.filter(x=>x[0]==="✗").forEach(x=>L.push(x));
+  L.push("");
+  choiceLines(L,"Task 5 · Work it out: need / want + person + to; let",DQ,S.dq,it=>short(it.q),it=>it.o);
+  choiceLines(L,"Task 6 · to or no to?",SORT,S.so,it=>it.s.replace("___","["+(it.to?"to":"—")+"]"),()=>["to","no to"]);
+  L.push("Task 7 · Her own sentences", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
+  return L.join("\n");
+}
+
+HW.start({
+  id:"hw5", title:"Who needs what? (3 Dec)",
+  get:()=>S,
+  set:(z)=>{
+    if(Array.isArray(z.gq)&&z.gq.length===GQ.length) S.gq=z.gq;
+    if(Array.isArray(z.fx)&&z.fx.length===FIX.length) S.fx=z.fx;
+    if(z.v) S.v={used:Array.isArray(z.v.used)?z.v.used.filter(w=>VBANK.includes(w)):[], sent:!!z.v.sent};
+    if(z.m&&Array.isArray(z.m.done)&&z.m.done.length===PAIRS.length) S.m={done:z.m.done, wrong:Array.isArray(z.m.wrong)&&z.m.wrong.length===PAIRS.length?z.m.wrong:PAIRS.map(()=>0), log:Array.isArray(z.m.log)?z.m.log:[]};
+    if(Array.isArray(z.dq)&&z.dq.length===DQ.length) S.dq=z.dq;
+    if(Array.isArray(z.so)&&z.so.length===SORT.length) S.so=z.so;
+    if(z.w) S.w={text:String(z.w.text||""), check:!!z.w.check};
+  },
+  summary, render
+});
+</script>
+</body>
+</html>
