@@ -1,0 +1,411 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Busy days and trip questions · Friday lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Raleway:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FCFAF5; --ink:#231815; --muted:#6E5C52; --line:#E3D9C8;
+  --brown:#643A24; --on-brown:#F6F1E7; --butter:#F4DC96; --butter-soft:#FAF0CF;
+  --blue-soft:#E3EEF4; --blue-ink:#2F4C5E;
+  --good:#2E6B45; --good-soft:#E2F0E5; --bad:#9A3324; --bad-soft:#F6DFDA;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --caps:"Raleway","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#231815; --card:#2E211C; --ink:#F3ECDF; --muted:#BCA995; --line:#46352C;
+  --brown:#F4DC96; --on-brown:#231815; --butter:#F4DC96; --butter-soft:#3F3422;
+  --blue-soft:#253743; --blue-ink:#C1DBE8;
+  --good:#9FD3AE; --good-soft:#1F3426; --bad:#F0A898; --bad-soft:#43231F;
+  color-scheme:dark }}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding-block:18px 90px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.back{color:var(--muted);font-size:.9rem;text-decoration:none}
+h1,h2{font-family:var(--display);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:2.3rem} h2{font-size:1.7rem}
+p{margin:0}
+.eyebrow{font-family:var(--caps);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;min-height:48px;font-weight:700;padding:6px}
+.tabs button.on{border-color:var(--brown);background:var(--brown);color:var(--on-brown)}
+.tabs button.fin:not(.on){border-color:var(--good);color:var(--good)}
+.how{background:var(--butter-soft);border-radius:18px;padding:12px 16px;font-size:.98rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;display:grid;gap:16px}
+.count{font-family:var(--caps);font-size:.78rem;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brown);border-radius:3px;transition:width .3s}
+.sent{font-size:1.25rem;line-height:1.5}
+.wrongv{background:var(--bad-soft);color:var(--bad);border-radius:6px;padding:0 5px;text-decoration:line-through;text-decoration-thickness:1.5px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--muted);text-align:center}
+.fill{background:var(--good-soft);color:var(--good);border-radius:6px;padding:0 5px;font-weight:700}
+.opts{display:grid;gap:10px}
+button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.opt{min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.1rem;font-weight:600;padding:10px 14px;text-align:center;touch-action:manipulation}
+.opt.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt[disabled]{cursor:default}
+.opt.wrong[disabled]{opacity:.7}
+.fb{border-radius:14px;padding:10px 14px;font-weight:600}
+.fb.good{background:var(--good-soft);color:var(--good)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.nav{display:flex;gap:10px}
+.nav button{flex:1;min-height:52px;border-radius:999px;font-weight:700;border:1.5px solid var(--brown);background:var(--brown);color:var(--on-brown)}
+.nav button.ghost{flex:0 0 auto;padding:0 18px;background:transparent;color:var(--ink);border-color:var(--line)}
+.nav button[disabled]{opacity:.4;cursor:default}
+.done{display:grid;gap:10px;text-align:center;padding:6px 0}
+.done b{font-family:var(--display);font-size:1.6rem}
+.qs{display:grid;gap:10px;margin:0;padding-left:1.3em;font-size:1.15rem}
+.stems{background:var(--blue-soft);color:var(--blue-ink);border-radius:16px;padding:12px 16px;display:grid;gap:4px;font-size:1.05rem}
+.stems b{font-family:var(--caps);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.tick{min-height:56px;border-radius:16px;border:1.5px solid var(--brown);background:transparent;color:var(--ink);font-weight:700;font-size:1.02rem;padding:10px 14px}
+.tick.on{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.btn.primary{width:100%;min-height:56px;border-radius:999px;border:1.5px solid var(--brown);background:var(--brown);color:var(--on-brown);font-weight:700;font-size:1.05rem}
+.hw-sent{background:var(--good-soft);color:var(--good);font-weight:700;border-radius:14px;padding:12px 14px;text-align:center}
+.note{color:var(--muted);font-size:.92rem;text-align:center}
+/* reward pop-up */
+.pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(35,24,21,.35);padding:24px}
+.pop[hidden]{display:none}
+.pop .in{background:var(--card);border-radius:26px;padding:20px 22px 22px;display:grid;justify-items:center;gap:10px;max-width:300px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.25);animation:popin .45s cubic-bezier(.2,1.4,.4,1) both}
+.pop img{width:150px;height:150px;object-fit:cover;border-radius:50%;background:var(--butter-soft);animation:wiggle 1.2s ease-in-out .35s 2}
+.pop b{font-family:var(--display);font-size:1.7rem;line-height:1.1;text-align:center}
+.pop button{min-height:48px;border-radius:999px;border:1.5px solid var(--brown);background:var(--brown);color:var(--on-brown);font-weight:700;padding:0 26px}
+@keyframes popin{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion: reduce){.pop .in,.pop img{animation:none}}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.parts button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;min-height:60px;font-weight:700;padding:8px;line-height:1.25}
+.parts button small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.parts button.on{background:var(--butter);border-color:var(--brown);color:#231815}
+.parts button.on small{color:#4a3a30}
+.tabs button{font-size:.92rem}
+.inp{font:inherit;font-size:1.1rem;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px;background:var(--bg);color:var(--ink)}
+.inp:disabled{opacity:.8}
+textarea.inp{min-height:150px;resize:vertical;line-height:1.5}
+.check{min-height:52px;border-radius:999px;border:1.5px solid var(--brown);background:transparent;color:var(--ink);font-weight:700}
+.check[disabled]{opacity:.4}
+.hintw .hw{display:inline-block;white-space:pre;background:var(--butter-soft);border-radius:6px;padding:0 5px;margin:2px 6px 2px 0;font-family:ui-monospace,Menlo,monospace}
+.hintw{white-space:normal}
+.vtab{width:100%;border-collapse:collapse;font-size:.95rem}
+.vtab td{border-top:1px solid var(--line);padding:6px 4px;vertical-align:top}
+.vtab td:first-child{font-weight:700;color:var(--brown);white-space:nowrap;width:5.5em}
+.vtab .chips span{display:inline-block;background:var(--good-soft);color:var(--good);border-radius:8px;padding:1px 7px;margin:2px 4px 2px 0}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vbtns .opt{min-height:50px;font-size:1rem}
+.multi .opt.sel{border-color:var(--brown);background:var(--butter-soft)}
+.play{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:18px;border:1.5px solid var(--brown);background:var(--butter-soft);color:var(--ink);font-weight:700;font-size:1.1rem}
+.play.sm{min-height:48px;justify-content:flex-start;padding:0 14px;font-size:1rem}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;padding:6px 12px}
+.tile[disabled]{opacity:.25}
+.line{min-height:56px;border:1.5px dashed var(--muted);border-radius:14px;padding:8px 10px;font-size:1.1rem}
+.profile{background:var(--blue-soft);color:var(--blue-ink);border-radius:16px;padding:12px 16px;display:grid;gap:2px}
+.profile b{font-size:1.1rem}
+.small{font-size:.92rem;color:var(--muted)}
+.btn.primary[disabled]{opacity:.4;cursor:default}
+.mcol{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.mcol>div{display:grid;gap:8px}
+.mb{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:.95rem;line-height:1.3;padding:8px 10px;text-align:left;touch-action:manipulation}
+.mb.sel,.chip.sel,.gapb.sel{border-color:var(--brown);background:var(--butter-soft)}
+.made{display:grid;gap:6px}
+.made p{border-radius:12px;padding:8px 12px;font-weight:600}
+.made p.ok{background:var(--good-soft);color:var(--good)}
+.made p.no{background:var(--butter-soft);color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:.98rem;padding:6px 12px;touch-action:manipulation}
+.chip.big{min-height:50px;font-size:1.02rem}
+.chip.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.chip[disabled]{cursor:default}
+.chip[disabled]:not(.right):not(.wrong){opacity:.3}
+.vt{display:grid;gap:6px}
+.vrow{display:grid;grid-template-columns:5.6em 1fr;gap:8px;align-items:start;text-align:left;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px}
+.vrow b{color:var(--brown)}
+.vrow span{display:flex;flex-wrap:wrap;gap:4px}
+.vrow i{font-style:normal;background:var(--good-soft);color:var(--good);border-radius:8px;padding:1px 7px;font-size:.92rem}
+.vrow i.shown{background:var(--butter-soft);color:var(--ink)}
+.rrow{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.rrow b{color:var(--brown);font-size:1.1rem}
+.item{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.num{display:inline-block;min-width:1.6em;color:var(--muted);font-weight:700;font-size:.9rem}
+.qr{font-weight:600}
+.sent{font-size:1.1rem}
+.gapb{display:inline-block;vertical-align:baseline;min-width:5em;min-height:36px;border:none;border-bottom:2px solid var(--muted);border-radius:6px 6px 0 0;background:transparent;color:var(--ink);font-weight:700;padding:0 6px;margin:0 2px}
+.gapb.full{background:var(--blue-soft);color:var(--blue-ink)}
+.fill.shownf{background:var(--butter-soft);color:var(--ink)}
+.row{display:flex;gap:8px}
+.row .inp{flex:1}
+.check.sm{min-height:44px;padding:0 18px;flex:0 0 auto}
+.stab{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--blue-soft);color:var(--blue-ink);border-radius:12px;overflow:hidden}
+.stab th,.stab td{padding:6px;text-align:left;vertical-align:top;border:1px solid var(--bg)}
+.stab th{font-weight:700}
+</style>
+<style>
+.gfrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wb{display:flex;flex-wrap:wrap;gap:6px}
+.wb span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 9px;font-size:.95rem}
+.listing{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px}
+.listing b{font-size:1.1rem}
+.listing ul{margin:0;padding-left:1.2em}
+.listing a{color:var(--blue-ink)}
+.sub{font-family:var(--display);font-size:1.4rem;font-weight:600;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../" data-hw-back>← My English</a>
+  <p class="eyebrow">Friday lesson · 4 December</p>
+  <h1>Busy days and trip questions</h1>
+  <div class="tabs" id="tabs" style="grid-template-columns:repeat(5,1fr)"></div>
+  <main id="app" style="display:grid;gap:16px"></main>
+</div>
+<div class="pop" id="pop" hidden><div class="in"><img id="popImg" alt=""><b id="popTxt"></b><button type="button" id="popBtn">Next</button></div></div>
+<script src="../../../kit/hw.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const POPS = [
+  { img: "../cats/miso.webp", lines: ["Good job, Inna!", "Miso approves."] },
+  { img: "../cats/nori.webp", lines: ["Keep going!", "Nori is impressed!"] },
+  { img: "../cats/miso-study.webp", lines: ["Great work, Inna!", "Miso is taking notes."] },
+  { img: "../cats/nori-sleep.webp", lines: ["Well done!", "Nori can relax now."] }
+];
+const TABS = ["1 · Good or fix?", "2 · Work tasks", "3 · had to", "4 · People", "5 · Sri Lanka"];
+
+/* 1 · Good or fix (her own sentences, 2 Dec) */
+const GF = [
+  { s: "Yesterday we have a lot of tasks.", bad: "have", opts: ["had", "has"], a: "had" },
+  { s: "Usually, when we go to karate, we take Misha together.", good: true },
+  { s: "Yesterday Misha want to tear his training pad.", bad: "want", opts: ["wanted", "wants"], a: "wanted" },
+  { s: "The driver picked up our guests at the hotel.", good: true },
+  { s: "On Tuesday I have one driver for our guests.", bad: "have", opts: ["had", "has"], a: "had" },
+  { s: "Yesterday we didn't take Misha because the weather was cold.", good: true },
+  { s: "Then the driver take them to our warehouse.", bad: "take", opts: ["took", "takes"], a: "took" },
+  { s: "Yesterday I had to text our driver and guests.", good: true }
+];
+/* 2 · Work task collocations */
+const M1 = [
+  ["stay in touch", "with the guests and drivers"], ["text", "the new driver"], ["pick up", "the guests at the hotel"],
+  ["take", "them to the warehouse"], ["arrange", "visitor passes"], ["book", "a hotel for Ilya"],
+  ["upgrade", "from economy to business"], ["read", "a lot of messages"]
+];
+const M1R = [3, 6, 0, 7, 2, 5, 1, 4];
+/* 3 · had to */
+const DISC = { q: "Which sentence is correct?", opts: ["I had need to text the guests.", "I had to text the guests."], a: 1 };
+const BANK = ["text the drivers and guests", "stay in touch with the guests", "arrange a pickup", "arrange a car for Ilya", "arrange visitor passes",
+  "pick up the guests at the hotel", "take them to the warehouse", "meet the guests", "book a hotel for Ilya (again!)", "book a round trip",
+  "upgrade their seats", "read a lot of messages", "check in clients for their flight", "fill in Excel tables", "take Roma to his English class"];
+const HAD = ["On Tuesday I had to …", "Today I have to …", "I didn't have to … because …"];
+/* 4 · People */
+const PPL = ["What does Victoria like doing?", "What does Ivan like doing on his trips?",
+  "Roman's wife and daughter are going to Paris. What would they like to do there? What are they interested in?",
+  "What would you like to do in Sri Lanka?"];
+/* 5 · Sri Lanka */
+const LISTINGS = [
+  { t: "Elephant jeep safari, Minneriya National Park", u: "https://www.booking.com/attractions/lk/prkqhjndqzwn-minneriya-national-park-half-day-jeep-safari-with-hotel-pickup.html",
+    f: ["Half-day safari, about 4 hours, morning or evening", "Private jeep, water and king coconut", "Free pickup from hotels in the Habarana area",
+        "Park ticket NOT included: 45 USD per person", "Free cancellation up to 24 hours before"] },
+  { t: "Kandy to Ella train tickets (reserved seats)", u: "https://www.expedia.com/things-to-do/kandy-to-ella-train-tickets-reserved-seats-blue-train.a2403279.activity-details",
+    f: ["Trains at 8:47 and 11:03", "Reserved seats, seat number on the ticket", "1st, 2nd or 3rd class: it depends on availability",
+        "They bring the tickets to your hotel the night before or early in the morning"] }
+];
+const SCAN = [
+  { q: "How long does the safari take?", pre: "It takes about ", post: ".", opts: ["4 hours", "2 hours", "a day"], a: "4 hours" },
+  { q: "Can they pick us up at our hotel?", pre: "Yes, if your hotel is ", post: ".", opts: ["in the Habarana area", "anywhere in Sri Lanka", "in Kandy"], a: "in the Habarana area" },
+  { q: "Is the park ticket included in the price?", pre: "No, it isn't. It costs ", post: " per person.", opts: ["45 USD", "4 USD", "24 USD"], a: "45 USD" },
+  { q: "Can we cancel?", pre: "Yes, for free, up to ", post: " before.", opts: ["24 hours", "4 hours", "a week"], a: "24 hours" },
+  { q: "What time does the train leave Kandy?", pre: "At ", post: ".", opts: ["8:47 or 11:03", "6:00 or 9:00", "every hour"], a: "8:47 or 11:03" },
+  { q: "How do we get the train tickets?", pre: "They ", post: ".", opts: ["bring them to our hotel", "send them by email", "sell them at the station only"], a: "bring them to our hotel" }
+];
+const M2 = [
+  ["Do you have a jeep available", "on Saturday morning?"], ["Can you pick us up", "from our hotel in Sigiriya?"],
+  ["Is the park ticket", "included in the price?"], ["Is it suitable", "for children?"], ["Does the guide", "speak Russian?"],
+  ["Can we cancel", "if it rains?"], ["Do you still have seats", "on the 8:47 train on the 12th?"],
+  ["Can you deliver the tickets", "to our hotel?"], ["What time", "do you pick us up?"]
+];
+const M2R = [5, 2, 8, 0, 6, 3, 1, 7, 4];
+const MSG_STEMS = ["Hi! I'd like to book … for … on …", "Do you have … available on …?", "Can we … if …?"];
+
+const mkM = n => ({ pairs: Array(n).fill(false), shown: Array(n).fill(false), tries: Array.from({ length: n }, () => []), sel: null, msg: "" });
+const mkT = () => ({ tries: [], ok: false, shown: false });
+const S = {
+  tab: 0, pops: 0, fin: [false, false, false, false, false],
+  gf: GF.map(() => ({ j: null, jok: false, f: mkT() })), m1: mkM(M1.length),
+  disc: mkT(), had: HAD.map(() => ""), ppl: PPL.map(() => ""),
+  scan: SCAN.map(mkT), m2: mkM(M2.length), ask: M2.map(() => false), own: "", msg: ""
+};
+
+function attempt(st, val, right) { st.tries.push(val); if (right) st.ok = true; else if (st.tries.length >= 2) st.shown = true; }
+const fin = st => st.ok || st.shown;
+const gfDone = i => GF[i].good ? S.gf[i].j !== null : S.gf[i].j !== null && fin(S.gf[i].f);
+const mDone = m => m.pairs.every(Boolean);
+function tabDone(t) {
+  if (t === 0) return GF.every((_, i) => gfDone(i));
+  if (t === 1) return mDone(S.m1);
+  if (t === 2) return fin(S.disc) && S.had.every(x => x.trim());
+  if (t === 3) return S.ppl.every(x => x.trim());
+  return S.scan.every(fin) && mDone(S.m2) && S.msg.trim();
+}
+function reward() {
+  const p = POPS[S.pops % POPS.length]; S.pops++;
+  $("popImg").src = p.img; $("popTxt").textContent = p.lines[Math.floor(Math.random() * p.lines.length)]; $("pop").hidden = false;
+}
+$("popBtn").onclick = () => { $("pop").hidden = true; };
+function check() { const t = S.tab; if (!S.fin[t] && tabDone(t)) { S.fin[t] = true; render(); reward(); } }
+
+const how = t => '<div class="how">' + t + '</div>';
+const fb = (st, ans) => st.ok ? '<p class="fb good" lang="en">' + (st.tries.length === 1 ? "Correct!" : "Yes, that's it!") + '</p>'
+  : st.shown ? '<p class="fb bad" lang="en">The answer is: <b>' + esc(ans) + '</b></p>'
+  : st.tries.length ? '<p class="fb bad" lang="en">Not quite. Try again.</p>' : "";
+const ta = (k, i, v, ph) => '<textarea class="inp" lang="en" data-in="' + k + '" data-i="' + i + '" placeholder="' + esc(ph || "Write here") + '">' + esc(v) + '</textarea>';
+const stems = (title, arr) => '<div class="stems" lang="en"><b>' + title + '</b>' + arr.map(x => '<span>' + esc(x) + '</span>').join("") + '</div>';
+
+function matchHTML(key, L, R) {
+  const m = S[key]; let h = "";
+  const done = L.map((_, i) => i).filter(i => m.pairs[i]);
+  if (done.length) h += '<div class="made" lang="en">' + done.map(i => '<p class="' + (m.shown[i] ? "no" : "ok") + '">' + esc(L[i][0] + " " + L[i][1]) + '</p>').join("") + '</div>';
+  if (done.length < L.length) h += '<div class="mcol" lang="en"><div>' + L.map((p, i) => m.pairs[i] ? "" :
+      '<button type="button" class="mb' + (m.sel === i ? " sel" : "") + '" data-act="ml" data-k="' + key + '" data-i="' + i + '">' + esc(p[0]) + '</button>').join("") +
+    '</div><div>' + R.map(i => m.pairs[i] ? "" : '<button type="button" class="mb" data-act="mr" data-k="' + key + '" data-i="' + i + '">' + esc(L[i][1]) + '</button>').join("") + '</div></div>';
+  if (m.msg) h += '<p class="fb bad" lang="en">' + esc(m.msg) + '</p>';
+  return h;
+}
+function mcq(key, i, opts, st, ans) {
+  return (fin(st) ? "" : '<div class="bank" lang="en">' + opts.map(o => '<button type="button" class="chip' + (st.tries.includes(o) ? " wrong" : "") + '"' +
+    (st.tries.includes(o) ? " disabled" : "") + ' data-act="' + key + '" data-i="' + i + '" data-v="' + esc(o) + '">' + esc(o) + '</button>').join("") + '</div>') + fb(st, ans);
+}
+
+function tabHTML(t) {
+  let h = '<div class="card">';
+  if (t === 0) {
+    h += how("Это ваши предложения со вторника. Правильно или есть ошибка? Нажмите <b>Good</b> или <b>Fix</b>. Если есть ошибка, выберите правильное слово.");
+    h += GF.map((it, i) => { const st = S.gf[i]; let x = '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ';
+      if (!it.good && st.j !== null) { const k = it.s.indexOf(" " + it.bad + " ");
+        x += esc(it.s.slice(0, k + 1)) + (fin(st.f) ? '<span class="fill">' + esc(it.a) + '</span>' : '<span class="wrongv">' + esc(it.bad) + '</span>') + esc(it.s.slice(k + 1 + it.bad.length)); }
+      else x += esc(it.s);
+      x += '</p>';
+      if (st.j === null) x += '<div class="gfrow"><button type="button" class="opt" data-act="gj" data-i="' + i + '" data-v="good">✓ Good</button><button type="button" class="opt" data-act="gj" data-i="' + i + '" data-v="fix">✗ Fix</button></div>';
+      else { x += '<p class="fb ' + (st.jok ? "good" : "bad") + '" lang="en">' + (it.good ? (st.jok ? "Yes, it's correct!" : "Actually, this one is correct.") : (st.jok ? "Yes, there's a mistake. Fix it:" : "There's a mistake here. Fix it:")) + '</p>';
+        if (!it.good) x += mcq("gf", i, it.opts, st.f, it.a); }
+      return x + '</div>'; }).join("");
+  }
+  if (t === 1) {
+    h += how("Ваши рабочие задачи. Нажмите на глагол слева, потом на конец справа.");
+    h += matchHTML("m1", M1, M1R);
+  }
+  if (t === 2) {
+    h += how("Что вам <b>нужно было</b> сделать? Сначала выберите правильное предложение.");
+    h += '<p class="sent" lang="en">' + esc(DISC.q) + '</p>' + mcq("disc", 0, DISC.opts, S.disc, DISC.opts[DISC.a]);
+    if (fin(S.disc)) {
+      h += how("Напишите 3 предложения о своей работе на этой неделе. Слова из рамки помогут.");
+      h += '<div class="stems" lang="en"><b>Word bank</b><div class="wb">' + BANK.map(w => '<span>' + esc(w) + '</span>').join("") + '</div></div>';
+      h += HAD.map((s, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ' + esc(s) + '</p>' + ta("had", i, S.had[i], s) + '</div>').join("");
+    }
+  }
+  if (t === 3) {
+    h += how("Ответьте на вопросы. Используйте <b>likes doing</b>, <b>would like to</b> и <b>interested in</b>.");
+    h += stems("You can use", ["… likes …ing.", "… would like to …", "… is / are interested in …"]);
+    h += PPL.map((q, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ' + esc(q) + '</p>' + ta("ppl", i, S.ppl[i]) + '</div>').join("");
+  }
+  if (t === 4) {
+    h += how("Вы планируете поездку на Шри-Ланку. Прочитайте два предложения туров и ответьте на вопросы.");
+    h += LISTINGS.map(l => '<div class="listing" lang="en"><b>' + esc(l.t) + '</b><ul>' + l.f.map(x => '<li>' + esc(x) + '</li>').join("") +
+      '</ul><a href="' + esc(l.u) + '" target="_blank" rel="noopener">See the real page ↗</a></div>').join("");
+    h += SCAN.map((it, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> <b>' + esc(it.q) + '</b><br>' + esc(it.pre) +
+      (fin(S.scan[i]) ? '<span class="fill">' + esc(it.a) + '</span>' : '<span class="gap">___</span>') + esc(it.post) + '</p>' + mcq("scan", i, it.opts, S.scan[i], it.a) + '</div>').join("");
+    h += '</div><div class="card"><p class="sub">Questions to a tour company</p>';
+    h += how("Соедините начало и конец вопроса.");
+    h += matchHTML("m2", M2, M2R);
+    if (mDone(S.m2)) {
+      h += how("Какие вопросы вы бы <b>действительно</b> задали? На какие уже есть ответ на странице? Отметьте свои.");
+      h += '<div class="opts multi" lang="en">' + M2.map((p, i) => '<button type="button" class="opt' + (S.ask[i] ? " sel" : "") + '" style="text-align:left;font-size:1rem" data-act="ask" data-i="' + i + '">' + (S.ask[i] ? "✓ " : "") + esc(p[0] + " " + p[1]) + '</button>').join("") + '</div>';
+      h += '<p class="sent" lang="en">Your own question:</p><input class="inp" lang="en" data-in="own" data-i="0" placeholder="Is it …? / Can we …?" value="' + esc(S.own) + '">';
+      h += '</div><div class="card"><p class="sub">Your message</p>';
+      h += how("Напишите сообщение в WhatsApp компании: какой тур, для кого, когда, и 2–3 вопроса. Потом Stacy ответит вам как компания.");
+      h += stems("You can start like this", MSG_STEMS) + ta("msg", 0, S.msg, "Hi! I'd like to book …");
+    }
+  }
+  h += '</div>';
+  if (t < 4) h += '<div class="nav"><button type="button" data-act="tab" data-i="' + (t + 1) + '">Next →</button></div>';
+  else h += '<div id="send"></div><p class="note">Когда закончите, нажмите «Готово».</p>';
+  return h;
+}
+function render() {
+  $("tabs").innerHTML = TABS.map((t, i) => '<button type="button" class="' + (S.tab === i ? "on" : "") + (S.fin[i] ? " fin" : "") + '" data-act="tab" data-i="' + i + '">' + esc(t.split(" · ")[0]) + '</button>').join("");
+  $("app").innerHTML = '<p class="eyebrow">' + esc(TABS[S.tab].split(" · ")[1]) + '</p>' + tabHTML(S.tab);
+  if ($("send")) { const sb = HW.sendBlock(); if (sb.className === "hw-sent") sb.textContent = "Отправлено ✓ Stacy видит ваши ответы."; $("send").appendChild(sb); }
+  HW.save();
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]"); if (!b || HW.preview) return;
+  const a = b.dataset.act, i = +b.dataset.i, v = b.dataset.v;
+  if (a === "tab") { S.tab = i; render(); window.scrollTo(0, 0); return; }
+  if (a === "gj") { const st = S.gf[i]; st.j = v; st.jok = (v === "good") === !!GF[i].good; }
+  if (a === "gf") attempt(S.gf[i].f, v, v === GF[i].a);
+  if (a === "disc") attempt(S.disc, v, v === DISC.opts[DISC.a]);
+  if (a === "scan") attempt(S.scan[i], v, v === SCAN[i].a);
+  if (a === "ask") S.ask[i] = !S.ask[i];
+  if (a === "ml") { const m = S[b.dataset.k]; m.sel = m.sel === i ? null : i; m.msg = ""; }
+  if (a === "mr") { const m = S[b.dataset.k], L = b.dataset.k === "m1" ? M1 : M2;
+    if (m.sel === null) { m.msg = "First tap a beginning on the left."; }
+    else { const l = m.sel; m.tries[l].push(L[i][1]);
+      if (l === i) { m.pairs[l] = true; m.sel = null; m.msg = ""; }
+      else if (m.tries[l].length >= 2) { m.pairs[l] = true; m.shown[l] = true; m.sel = null; m.msg = "Here's the right ending: " + L[l][0] + " " + L[l][1]; }
+      else m.msg = "Not quite. Try again."; } }
+  render(); check();
+});
+document.addEventListener("input", ev => {
+  const t = ev.target; if (!t.dataset || !t.dataset.in || HW.preview) return;
+  const k = t.dataset.in, i = +t.dataset.i;
+  if (k === "had") S.had[i] = t.value; else if (k === "ppl") S.ppl[i] = t.value; else if (k === "own") S.own = t.value; else if (k === "msg") S.msg = t.value;
+  HW.save();
+});
+document.addEventListener("focusout", ev => { if (ev.target.dataset && ev.target.dataset.in) check(); });
+
+const tr = st => st.tries.length ? st.tries.join(" → ") + " (" + st.tries.length + (st.tries.length === 1 ? " try" : " tries") + ")" : "not answered";
+const mark = st => st.ok ? "✓" : st.tries.length ? "✗" : "—";
+function mSum(key, L) { const m = S[key];
+  return L.map((p, i) => (m.pairs[i] && !m.shown[i] ? "✓ " : m.pairs[i] ? "✗ " : "— ") + p[0] + " " + p[1] + (m.tries[i].length > 1 || m.shown[i] ? " · tries: " + m.tries[i].join(" → ") : "")); }
+function summary() {
+  const out = [];
+  const gfOk = GF.filter((_, i) => S.gf[i].jok && (GF[i].good || S.gf[i].f.ok)).length;
+  out.push("Task 1 · Good or fix (her 2 Dec sentences)", gfOk + " of " + GF.length + " judged and fixed right");
+  GF.forEach((it, i) => { const st = S.gf[i];
+    out.push((i + 1) + ". " + it.s + " → said " + (st.j || "—") + " " + (st.j === null ? "" : st.jok ? "✓" : "✗") + (it.good ? "" : " · fix: " + mark(st.f) + " " + tr(st.f))); });
+  out.push("", "Task 2 · Work task collocations", S.m1.pairs.filter((p, i) => p && !S.m1.shown[i]).length + " of " + M1.length + " matched", ...mSum("m1", M1));
+  out.push("", "Task 3 · had to", "had need to vs had to: " + mark(S.disc) + " " + tr(S.disc), ...HAD.map((s, i) => s + " " + (S.had[i].trim() || "—")));
+  out.push("", "Task 4 · likes doing / would like to", ...PPL.map((q, i) => q + "\n   " + (S.ppl[i].trim() || "—")));
+  out.push("", "Task 5 · Sri Lanka tours", S.scan.filter(x => x.ok).length + " of " + SCAN.length + " page questions right",
+    ...SCAN.map((it, i) => it.q + " → " + mark(S.scan[i]) + " " + tr(S.scan[i])),
+    "Question halves: " + S.m2.pairs.filter((p, i) => p && !S.m2.shown[i]).length + " of " + M2.length, ...mSum("m2", M2),
+    "Would ask: " + (M2.filter((_, i) => S.ask[i]).map(p => p[0] + " " + p[1]).join(" | ") || "—"),
+    "Own question: " + (S.own.trim() || "—"), "Message:", S.msg.trim() || "—");
+  return out.join("\n");
+}
+HW.start({
+  id: "hw8", title: "Busy days and trip questions",
+  get: () => S,
+  set: z => {
+    if (!z) return;
+    if (typeof z.tab === "number") S.tab = Math.min(Math.max(z.tab, 0), 4);
+    if (typeof z.pops === "number") S.pops = z.pops;
+    if (Array.isArray(z.fin) && z.fin.length === 5) S.fin = z.fin;
+    if (Array.isArray(z.gf) && z.gf.length === GF.length) S.gf = z.gf;
+    if (z.m1 && Array.isArray(z.m1.pairs) && z.m1.pairs.length === M1.length) S.m1 = z.m1;
+    if (z.m2 && Array.isArray(z.m2.pairs) && z.m2.pairs.length === M2.length) S.m2 = z.m2;
+    if (z.disc) S.disc = z.disc;
+    if (Array.isArray(z.had) && z.had.length === HAD.length) S.had = z.had;
+    if (Array.isArray(z.ppl) && z.ppl.length === PPL.length) S.ppl = z.ppl;
+    if (Array.isArray(z.scan) && z.scan.length === SCAN.length) S.scan = z.scan;
+    if (Array.isArray(z.ask) && z.ask.length === M2.length) S.ask = z.ask;
+    S.own = String(z.own || ""); S.msg = String(z.msg || "");
+  },
+  summary, render
+});
+</script>
+</body>
+</html>
