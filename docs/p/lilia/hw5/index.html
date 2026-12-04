@@ -192,20 +192,17 @@ const DQ = [
   {q:"Which person word is right?",
    o:["My daughters need I to help them.","My daughters need me to help them.","My daughters need my to help them."], a:1,
    fb:"Yes: me, him, her, them, us after need / want."},
-  {q:"Now let. Your sentence from the last homework: “I let my girls play together.” Is there to?",
-   o:["let + person + to + verb: let my girls to play","let + person + verb, no to: let my girls play"], a:1,
-   fb:"Yes: let + person + verb. No to after let."},
   {q:"In the lesson you said: “She needs to wait us when she falls asleep.” Which sentence says what you meant?",
    o:["She needs me to wait until she falls asleep.","She needs to wait for me when she falls asleep."], a:0,
    fb:"Yes: she needs me to wait. You wait, not her. And until she falls asleep (falls: she + -s!)."}
 ];
 const SORT = [
-  {s:"They want me ___ play with them.", to:true},
-  {s:"I let my girls ___ play together.", to:false},
-  {s:"My husband needs me ___ take care of our utility bills.", to:true},
-  {s:"Don't let anyone ___ make you feel bad.", to:false},
-  {s:"She needs me ___ wait until she falls asleep.", to:true},
-  {s:"I don't let them ___ be mean.", to:false}
+  {s:"They want me ___ with them.", o:["play","to play","playing"], a:1},
+  {s:"My husband needs me ___ care of our utility bills.", o:["to take","take","taking"], a:0},
+  {s:"She needs me ___ until she falls asleep.", o:["wait","waited","to wait"], a:2},
+  {s:"My youngest ___ me to pick her up early on Fridays.", o:["need","needs","to need"], a:1},
+  {s:"My daughters ___ me to help them with their homework.", o:["need","needs","to need"], a:0},
+  {s:"I want ___ to take me on a date.", o:["to my husband","my husband","my husband's"], a:1}
 ];
 const WSUBJ = ["My daughters","My youngest","My eldest","My husband","I"];
 
@@ -356,7 +353,6 @@ function part5(app){
     const r=el("div","rule");
     r.append(el("b",null,"What you found"));
     r.append(el("p",null,"need / want + person + to + base form → She needs me to wait. They want me to play."));
-    r.append(el("p",null,"let + person + base form, no to → I let my girls play."));
     r.append(el("p",null,"Person words: me · him · her · them · us"));
     part.append(r);
   }
@@ -364,11 +360,11 @@ function part5(app){
   return done;
 }
 
-/* ---------- Part 6: to or no to? ---------- */
+/* ---------- Part 6: choose the right one ---------- */
 function part6(app){
   const part=el("section","part");
-  partHead(part,6,"to or no to?","Does the sentence need to in the gap?");
-  SORT.forEach((it,i)=>part.append(choiceCard(i,it.s,["to","no to"],it.to?0:1,S.so[i],"seg",it.to?"need / want + person + to":"let + person, no to")));
+  partHead(part,6,"Choose the right one","Tap the word that fits the gap.");
+  SORT.forEach((it,i)=>part.append(choiceCard(i,it.s,it.o,it.a,S.so[i],"three")));
   app.append(part);
   return answered(S.so);
 }
@@ -417,8 +413,8 @@ function summary(){
   L.push("Task 4 · Match the halves (need / want phrases)", (S.m.done.every(Boolean)?"✓ ":"")+"Matched "+S.m.done.filter(Boolean).length+" of "+PAIRS.length+" · wrong tries: "+mw);
   S.m.log.filter(x=>x[0]==="✗").forEach(x=>L.push(x));
   L.push("");
-  choiceLines(L,"Task 5 · Work it out: need / want + person + to; let",DQ,S.dq,it=>short(it.q),it=>it.o);
-  choiceLines(L,"Task 6 · to or no to?",SORT,S.so,it=>it.s.replace("___","["+(it.to?"to":"—")+"]"),()=>["to","no to"]);
+  choiceLines(L,"Task 5 · Work it out: need / want + person + to",DQ,S.dq,it=>short(it.q),it=>it.o);
+  choiceLines(L,"Task 6 · Choose the right one",SORT,S.so,it=>it.s.replace("___","["+it.o[it.a]+"]"),it=>it.o);
   L.push("Task 7 · Her own sentences", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
   return L.join("\n");
 }
