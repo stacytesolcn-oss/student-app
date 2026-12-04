@@ -360,19 +360,10 @@ function part5(app){
   return done;
 }
 
-/* ---------- Part 6: choose the right one ---------- */
-function part6(app){
-  const part=el("section","part");
-  partHead(part,6,"Choose the right one","Tap the word that fits the gap.");
-  SORT.forEach((it,i)=>part.append(choiceCard(i,it.s,it.o,it.a,S.so[i],"three")));
-  app.append(part);
-  return answered(S.so);
-}
-
 /* ---------- Part 7: your sentences ---------- */
 function part7(app){
   const part=el("section","part");
-  partHead(part,7,"Your sentences","What do the people in your family need or want you to do? And what do you want them to do? Write 4 sentences or more. You can use the phrases from Part 4 or your own ideas.");
+  partHead(part,6,"Your sentences","What do the people in your family need or want you to do? And what do you want them to do? Write 4 sentences or more. You can use the phrases from Part 4 or your own ideas.");
   const c=el("div","card");
   const who=el("div","box"); who.append(el("b",null,"Who? Start with one of these")); const wc=el("div","chips"); WSUBJ.forEach(x=>wc.append(el("span","chip",x))); who.append(wc); c.append(who);
   const box=el("div","box"); box.append(el("b",null,"Phrases"));
@@ -387,7 +378,7 @@ function part7(app){
 /* ---------- render ---------- */
 function render(){
   const app=document.getElementById("app"); app.innerHTML="";
-  part1(app); part2(app); part3(app); part4(app); part5(app); part6(app); part7(app);
+  part1(app); part2(app); part3(app); part4(app); part5(app); part7(app);
   app.append(HW.sendBlock({lang:"en"}));
   save();
 }
@@ -414,8 +405,7 @@ function summary(){
   S.m.log.filter(x=>x[0]==="✗").forEach(x=>L.push(x));
   L.push("");
   choiceLines(L,"Task 5 · Work it out: need / want + person + to",DQ,S.dq,it=>short(it.q),it=>it.o);
-  choiceLines(L,"Task 6 · Choose the right one",SORT,S.so,it=>it.s.replace("___","["+it.o[it.a]+"]"),it=>it.o);
-  L.push("Task 7 · Her own sentences", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
+  L.push("Task 6 · Her own sentences", S.w.text.trim()||"—", "Checked her verbs: "+(S.w.check?"yes":"no"));
   return L.join("\n");
 }
 
