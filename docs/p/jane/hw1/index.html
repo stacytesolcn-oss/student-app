@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Look how much you can say</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#fff; --ink:#1f1d1a; --muted:#6b665e; --line:#e4ded4;
+    --accent:#d9572b; --ok:#1d8a4e; --ok-soft:#e2f4ea;
+    --bad:#c23b3b; --bad-soft:#fbe4e4; --blue:#2f5fa7; --blue-soft:#e6eefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 80px}
+  header h1{font-size:22px;margin:4px 0 2px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .progress{display:flex;gap:6px;margin:16px 0 18px}
+  .progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .progress span.on{background:var(--accent)}
+  .task-head{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+  .task-head .n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .task-head h2{font-size:19px;margin:2px 0 6px}
+  .task-head p{margin:0;color:var(--muted);font-size:15px}
+  .sub{font-weight:700;margin:18px 0 8px;font-size:16px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .q .prompt{font-weight:600;margin-bottom:10px}
+  .num{color:var(--muted);font-weight:500;margin-right:4px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:var(--ink);min-height:44px;flex:1;min-width:72px;text-align:center}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt:disabled{cursor:default}
+  .fb{font-size:14px;margin-top:8px}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+  .gap{display:inline-block;min-width:56px;border-bottom:2px solid var(--muted);text-align:center;color:var(--blue);font-weight:700}
+  input[type=text]{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
+  input.correct{border-color:var(--ok);background:var(--ok-soft)}
+  input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+  .btn.small{padding:8px 14px;min-height:40px;font-size:15px}
+  .btn.main{background:var(--accent);color:#fff;width:100%;margin-top:8px}
+  .btn.sec{background:var(--blue-soft);color:var(--blue)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .nav .btn{flex:1}
+  .built{min-height:52px;border:1.5px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tiles{display:flex;flex-wrap:wrap;gap:6px}
+  .tile{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px;color:var(--ink);text-align:left}
+  .tile.in{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+  .tile.okp{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .tile.sel{outline:3px solid var(--accent)}
+  .tile small{display:block;font-size:12px;color:var(--muted)}
+  .done-s{font-weight:600;color:var(--ok)}
+  .win{background:var(--ok-soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .win h3{margin:0 0 8px;font-size:18px}
+  .win ul{margin:6px 0 0;padding-left:20px}
+  .win li{margin:4px 0}
+  .then{background:#faf8f4;border-left:4px solid var(--line);border-radius:8px;padding:8px 12px;font-size:15px;margin-bottom:10px}
+  .then p{margin:4px 0}
+  .rule{background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;margin:8px 0}
+  .stems{background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px;margin-bottom:8px}
+  .stems div{margin:3px 0}
+  .cols{display:flex;flex-direction:column;gap:10px}
+  .col{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+  .col h3{margin:0 0 6px;font-size:15px}
+  .col .items{display:flex;flex-wrap:wrap;gap:6px;min-height:40px}
+  .col.target{border-color:var(--accent);cursor:pointer}
+  .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:44px}
+  .check{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-weight:600}
+  .check input{width:24px;height:24px}
+  .done-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .done-card h2{margin:4px 0 8px}
+  .back-link{display:inline-block;color:var(--muted);text-decoration:none;font-size:15px;padding:6px 0;min-height:44px}
+  .hw-sent{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:10px;padding:12px 14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../" data-hw-back class="back-link">← My English</a>
+  <header>
+    <h1>Look how much you can say</h1>
+    <p>Домашка · 3 коротких задания · около 15 минут · ответы сохраняются сами</p>
+  </header>
+  <div class="progress" id="progress"></div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+(function(){
+  /* ================= CONTENT (all from Jane's lessons) ================= */
+  /* Task 1: her own sentences from 1 Dec. mix = order the chunks are shown in. */
+  const UNJ = [
+    {c:["I was supposed to","work out with my trainer,","but I didn't have time","for it."], mix:[2,0,3,1], s:"was supposed to"},
+    {c:["On Sunday","I stayed home","to work."], mix:[2,1,0], s:"to + verb (зачем?)"},
+    {c:["I had time for","coffee, a walk with my dogs","and my skincare routine."], mix:[1,2,0], s:"had time for"},
+    {c:["When I work,","I forget","about food."], mix:[2,0,1], s:"When I…, I…"},
+    {c:["I don't want to","skip a lecture","because","it can be helpful."], mix:[3,1,2,0], s:"I don't want to… because…"},
+    {c:["This week","I plan to","finish one project."], mix:[1,2,0], s:"I plan to…"}
+  ];
+  const BOLD = [
+    "I <b>was supposed to</b> work out with my trainer, but I didn't have time for it.",
+    "On Sunday I stayed home <b>to work</b>.",
+    "I <b>had time for</b> coffee, a walk with my dogs and my skincare routine.",
+    "<b>When I work,</b> I forget about food.",
+    "I <b>don't want to</b> skip a lecture <b>because</b> it can be helpful.",
+    "This week I <b>plan to</b> finish one project."
+  ];
+
+  /* Task 2 */
+  const D_SUP = {s:"I was supposed to work out with my trainer, but I didn't have time for it.", q:"Ты ходила к тренеру?", o:["Да","Нет"], a:1,
+    rule:"<b>was supposed to</b> = планировала, но не получилось. После <b>supposed to</b> — глагол без окончаний: <b>to work</b>, <b>to go</b>."};
+  const SUP = [
+    {b:"I was supposed to", e:"out with my trainer, but I didn't have time for it.", o:["worked","work","working"], a:1},
+    {b:"I", e:"supposed to have lunch with friends, but I had a lecture.", o:["was","am","were"], a:0},
+    {b:"We", e:"supposed to go to Bodrum, but our plans changed.", o:["was","were","are"], a:1},
+    {b:"I was supposed to", e:"this project in January.", o:["finishing","finished","finish"], a:2},
+    {b:"The panels were supposed to", e:"brick red, but they are grey.", o:["are","be","being"], a:1}
+  ];
+  const D_TO = {s:"On Sunday I stayed home to work.", q:"«to work» отвечает на вопрос:", o:["Когда?","Зачем?","Где?"], a:1,
+    rule:"<b>to + глагол</b> = зачем: I stayed home <b>to work</b>."};
+  const MATCH = [
+    {l:"On Sunday I stayed home", r:"to work."},
+    {l:"I went to the gym", r:"to burn calories."},
+    {l:"I drink Red Bull", r:"to stay awake."},
+    {l:"I went to bed late", r:"to finish work."},
+    {l:"I decided to take a course", r:"to learn about commercial design."}
+  ];
+  const RMIX = [3,0,4,2,1];
+  const D_SP = {s:"I spent a lot of time studying.", q:"Посмотри на глагол после «spent a lot of time». Какое у него окончание?", o:["-ed","-ing","без окончания"], a:1,
+    rule:"<b>spend / spent a lot of time + глагол-ing</b>: I spent a lot of time <b>studying</b>."};
+  const SP = [
+    {b:"Last week I spent a lot of time", e:"(study).", a:["studying"], hint:"study → studying"},
+    {b:"On vacation we spent a lot of time", e:"(sunbathe).", a:["sunbathing"], hint:"sunbathe → убираем e → sunbathing"},
+    {b:"I spend a lot of time", e:"(drive).", a:["driving"], hint:"drive → убираем e → driving"},
+    {b:"This weekend I didn't spend time", e:"my friends.", a:["with"], hint:"spend time with + кто: spend time with my friends"}
+  ];
+
+  /* Task 3 */
+  const GROUPS = ["Rest · отдых","Work and study · работа и учёба","Friends · друзья","Sport and self-care · спорт и забота о себе"];
+  const CH = [
+    {t:"rest"},{t:"sleep in"},{t:"have a nap"},{t:"recharge my batteries"},{t:"stay home"},{t:"cuddle with my dogs", ru:"обниматься с собаками"},
+    {t:"work on my laptop"},{t:"work on blueprints"},{t:"finish one project"},{t:"go to a lecture"},
+    {t:"have lunch with my friends"},{t:"use my massage voucher"},{t:"go out"},{t:"go to banya with friends"},
+    {t:"go to the gym"},{t:"work out with my trainer"},{t:"do my skincare routine"},{t:"walk the dogs"},{t:"go for a walk"}
+  ];
+  const CMIX = [12,3,7,16,0,10,18,5,8,14,1,11,6,17,4,13,9,15,2];
+
+  const STEPS = ["Your sentences","Your structures","Your weekend"];
+
+  /* ================= STATE ================= */
+  const st = () => ({tries:[],ok:false,done:false});
+  const S = {
+    step:0,
+    u: UNJ.map(()=>({order:[],keep:0,tries:[],ok:false,done:false})),
+    dsup:st(), sup:SUP.map(st),
+    dto:st(), m:MATCH.map(st),
+    dsp:st(), sp:SP.map(()=>({val:"",tries:[],ok:false,done:false})),
+    sort:CH.map(()=>-1), voice:false
+  };
+  let selL = -1, selC = -1;
+
+  /* ================= HELPERS ================= */
+  const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?]+/g," ").replace(/\s+/g," ").trim();
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
+  const tries = n => n + (n===1?" try":" tries");
+  const locked = () => HW.preview || HW.submitted;
+  const mark = x => x.done ? (x.ok?"✓ ":"✗ ") : "— ";
+  function go(n){ S.step=n; selL=-1; selC=-1; render(); window.scrollTo(0,0); }
+  function nav(app){
+    const n=el("div","nav");
+    if(S.step>0){ const b=el("button","btn ghost","← Назад"); b.onclick=()=>go(S.step-1); n.append(b); }
+    const f=el("button","btn main", S.step<STEPS.length-1 ? "Дальше →" : "Готово →"); f.onclick=()=>go(S.step+1); n.append(f);
+    app.append(n);
+  }
+  function hwHead(app, n, title, text){
+    app.append(el("div","task-head",`<div class="n">Задание ${n}</div><h2>${title}</h2><p>${text}</p>`));
+  }
+  /* multiple choice: two tries, then the answer shows */
+  function mcq(box, opts, a, x){
+    const wrap=el("div","opts");
+    opts.forEach((t,j)=>{ const b=el("button","opt"); b.textContent=t;
+      if(x.done){ b.disabled=true; if(j===a)b.classList.add("correct"); else if(x.tries.indexOf(t)>-1)b.classList.add("wrong"); }
+      else if(x.tries.indexOf(t)>-1){ b.disabled=true; b.classList.add("wrong"); }
+      b.onclick=()=>{ if(x.done||locked())return; x.tries.push(t); if(j===a){x.ok=true;x.done=true;} else if(x.tries.length>=2)x.done=true; render(); };
+      wrap.append(b); });
+    box.append(wrap);
+    if(!x.done && x.tries.length) box.append(el("div","fb no","Почти! Попробуй ещё раз."));
+  }
+
+  /* ================= TASK 1 · unjumble ================= */
+  function t1(app){
+    hwHead(app,1,"Put your sentences back together","Это <b>твои предложения</b> с урока 1 декабря. Нажимай на части по порядку и собери каждое предложение. Нажми на часть в рамке, чтобы убрать её.");
+    UNJ.forEach((it,i)=>{
+      if(i>0 && !S.u[i-1].done) return;              /* one sentence at a time */
+      const x=S.u[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${i+1}.</span>Собери предложение:`));
+      if(x.done){
+        q.append(el("div","done-s",esc(it.c.join(" "))));
+        q.append(el("div","fb "+(x.ok?"ok":"no"), x.ok?"✓ Отлично!":"Вот так правильно. Ничего страшного!"));
+        app.append(q); return;
+      }
+      const built=el("div","built");
+      x.order.forEach((ci,pos)=>{ const b=el("button","tile "+(pos<x.keep?"okp":"in")); b.textContent=it.c[ci];
+        b.onclick=()=>{ if(locked()||pos<x.keep)return; x.order.splice(pos,1); render(); }; built.append(b); });
+      q.append(built);
+      const pool=el("div","tiles");
+      it.mix.forEach(ci=>{ if(x.order.indexOf(ci)>-1)return; const b=el("button","tile"); b.textContent=it.c[ci];
+        b.onclick=()=>{ if(locked())return; x.order.push(ci); render(); }; pool.append(b); });
+      q.append(pool);
+      if(x.order.length===it.c.length){
+        const c=el("button","btn sec small","Проверить"); c.style.marginTop="8px";
+        c.onclick=()=>{ if(locked())return;
+          x.tries.push(x.order.map(ci=>it.c[ci]).join(" "));
+          if(x.order.every((ci,k)=>ci===k)){ x.ok=true; x.done=true; }
+          else if(x.tries.length>=2){ x.done=true; x.order=it.c.map((_,k)=>k); }
+          else { let k=0; while(k<x.order.length && x.order[k]===k) k++; x.keep=k; x.order=x.order.slice(0,k); }
+          render(); };
+        q.append(c);
+      }
+      if(!x.done && x.tries.length) q.append(el("div","fb no", x.keep ? "Зелёные части на месте. Остальные вернулись вниз — попробуй ещё раз." : "Первая часть не та. Все части вернулись вниз — попробуй ещё раз."));
+      app.append(q);
+    });
+    if(S.u.every(x=>x.done)){
+      const w=el("div","win");
+      w.append(el("h3",null,"Well done, Jane! ⭐"));
+      w.append(el("p",null,"Это всё предложения, которые <b>ты сама</b> сказала на уроке. Посмотри, сколько разных конструкций ты уже используешь:"));
+      const ul=el("ul"); BOLD.forEach(t=>ul.append(el("li",null,t))); w.append(ul);
+      w.append(el("p",null,"Раньше ты говорила короткими фразами. Сейчас — длинными предложениями с <b>because</b>, <b>but</b>, <b>to</b>. Это настоящий прогресс!"));
+      app.append(w);
+    }
+  }
+
+  /* ================= TASK 2 · structures ================= */
+  function discovery(app, d, x){
+    const q=el("div","q");
+    q.append(el("div","then",`<p><b>${esc(d.s)}</b></p>`));
+    q.append(el("div","prompt",esc(d.q)));
+    mcq(q,d.o,d.a,x);
+    if(x.done){ q.append(el("div","fb "+(x.ok?"ok":"no"),(x.ok?"✓ Верно! ":"Ответ: "+esc(d.o[d.a])+". "))); q.append(el("div","rule",d.rule)); }
+    app.append(q);
+    return x.done;
+  }
+  function t2(app){
+    hwHead(app,2,"Your structures","Давай посмотрим поближе на три конструкции из твоих предложений. Сначала короткий вопрос, потом выбери правильный вариант.");
+
+    /* A · was supposed to */
+    app.append(el("div","sub","A · was supposed to"));
+    if(!discovery(app,D_SUP,S.dsup)) return;
+    SUP.forEach((it,i)=>{ const x=S.sup[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${i+1}.</span>${esc(it.b)} <span class="gap">${x.done?esc(it.o[it.a]):"___"}</span> ${esc(it.e)}`));
+      mcq(q,it.o,it.a,x); app.append(q); });
+    if(!S.sup.every(x=>x.done)) return;
+
+    /* B · to + verb */
+    app.append(el("div","sub","B · to + verb"));
+    if(!discovery(app,D_TO,S.dto)) return;
+    const mq=el("div","q");
+    mq.append(el("div","prompt","Соедини половинки. Нажми на начало, потом на конец."));
+    MATCH.forEach((it,i)=>{ const x=S.m[i];
+      const row=el("div"); row.style.margin="6px 0";
+      if(x.done){ row.className = "fb "+(x.ok?"ok":"no"); row.style.fontSize="15px"; row.textContent=(x.ok?"✓ ":"")+it.l+" "+it.r; }
+      else { const b=el("button","tile"+(selL===i?" sel":"")); b.textContent=it.l+" …";
+        b.onclick=()=>{ if(locked())return; selL=i; render(); }; row.append(b); }
+      mq.append(row); });
+    if(!S.m.every(x=>x.done)){
+      mq.append(el("div","fb",selL>-1?"Теперь выбери конец:":"&nbsp;"));
+      const pool=el("div","tiles");
+      RMIX.forEach(ri=>{ if(S.m[ri].done)return; const b=el("button","tile in"); b.textContent=MATCH[ri].r;
+        b.onclick=()=>{ if(locked()||selL<0)return; const x=S.m[selL]; x.tries.push(MATCH[ri].r);
+          if(ri===selL){x.ok=true;x.done=true;} else if(x.tries.length>=2){x.done=true;}
+          selL=-1; render(); };
+        pool.append(b); });
+      mq.append(pool);
+      const last=S.m.find(x=>!x.done&&x.tries.length); if(last) mq.append(el("div","fb no","Почти! Попробуй ещё раз."));
+    }
+    app.append(mq);
+    if(!S.m.every(x=>x.done)) return;
+
+    /* C · spend time + -ing */
+    app.append(el("div","sub","C · spend time + -ing"));
+    if(!discovery(app,D_SP,S.dsp)) return;
+    SP.forEach((it,i)=>{ const x=S.sp[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${i+1}.</span>${esc(it.b)} <span class="gap">${x.done?esc(it.a[0]):"___"}</span> ${esc(it.e)}`));
+      const inp=el("input"); inp.type="text"; inp.value=x.val; inp.autocapitalize="off"; inp.autocomplete="off"; inp.spellcheck=false;
+      inp.disabled=x.done||locked(); if(x.done) inp.className=x.ok?"correct":"wrong";
+      inp.oninput=()=>{ x.val=inp.value; HW.save(); }; q.append(inp);
+      if(!x.done){
+        const b=el("button","btn sec small","Проверить"); b.style.marginTop="8px";
+        b.onclick=()=>{ if(locked())return; const v=x.val.trim(); if(!v)return; x.tries.push(v);
+          if(it.a.indexOf(norm(v))>-1){x.ok=true;x.done=true;} else if(x.tries.length>=2){x.done=true;} render(); };
+        q.append(b);
+        if(x.tries.length) q.append(el("div","fb no","Почти! Посмотри на окончание и попробуй ещё раз."));
+      } else q.append(el("div","fb "+(x.ok?"ok":"no"),(x.ok?"✓ Отлично! ":"Ответ: "+esc(it.a[0])+". ")+esc(it.hint)));
+      app.append(q); });
+  }
+
+  /* ================= TASK 3 · weekend ================= */
+  function t3(app){
+    hwHead(app,3,"Your weekend","Это слова и фразы с наших уроков. Сначала разложи их по группам, как тебе кажется. Правильных и неправильных ответов нет. Потом расскажи мне про свои выходные.");
+    app.append(el("div","sub","Шаг 1 · Разложи по группам"));
+    const q=el("div","q");
+    q.append(el("div","prompt", selC>-1 ? "Теперь нажми на группу:" : "Нажми на фразу, потом на группу. Чтобы вернуть фразу, нажми на неё ещё раз."));
+    const pool=el("div","pool");
+    CMIX.forEach(ci=>{ if(S.sort[ci]>-1)return; pool.append(chip(ci,"tile"+(selC===ci?" sel":""))); });
+    if(!pool.children.length) pool.append(el("div","fb ok","✓ Всё разложено!"));
+    q.append(pool);
+    const cols=el("div","cols");
+    GROUPS.forEach((g,gi)=>{ const c=el("div","col"+(selC>-1?" target":""));
+      c.append(el("h3",null,esc(g)));
+      const items=el("div","items");
+      CH.forEach((_,ci)=>{ if(S.sort[ci]===gi) items.append(chip(ci,"tile in")); });
+      c.append(items);
+      c.onclick=e=>{ if(locked()||selC<0||e.target.closest(".tile"))return; S.sort[selC]=gi; selC=-1; render(); };
+      cols.append(c); });
+    q.append(cols);
+    app.append(q);
+
+    app.append(el("div","sub","Шаг 2 · Голосовое сообщение"));
+    const v=el("div","q");
+    v.append(el("p",null,"Запиши мне <b>голосовое сообщение</b> в Telegram, примерно <b>1 минуту</b>: коротко про эту неделю и подробнее про выходные. Используй фразы из своих групп."));
+    v.append(el("div","stems","<div>This week I was supposed to ___, but ___.</div><div>This weekend I want to ___. I need to ___.</div><div>I don't want to ___.</div>"));
+    v.append(el("p",null,"<b>Не читай с листа</b> — смотри на фразы и просто говори. Ошибки — это нормально 🙂"));
+    const c=el("label","check"); const cb=el("input"); cb.type="checkbox"; cb.checked=S.voice; cb.disabled=locked();
+    cb.onchange=()=>{ S.voice=cb.checked; HW.save(); }; c.append(cb, document.createTextNode("Я отправила голосовое")); v.append(c);
+    app.append(v);
+  }
+  function chip(ci, cls){
+    const b=el("button",cls); b.innerHTML=esc(CH[ci].t)+(CH[ci].ru?`<small>${esc(CH[ci].ru)}</small>`:"");
+    b.onclick=e=>{ e.stopPropagation(); if(locked())return;
+      if(S.sort[ci]>-1){ S.sort[ci]=-1; selC=-1; } else selC = selC===ci ? -1 : ci;
+      render(); };
+    return b;
+  }
+
+  function finish(app){
+    const d=el("div","done-card","<h2>Ты молодец, Женя! 🎉</h2><p>Проверь, что голосовое ушло в Telegram. Потом нажми на кнопку, и я увижу твои ответы.</p>");
+    d.append(HW.sendBlock());
+    app.append(d);
+    const n=el("div","nav"); const b=el("button","btn ghost","← Назад"); b.onclick=()=>go(STEPS.length-1); n.append(b); app.append(n);
+  }
+
+  const TASKS=[t1,t2,t3];
+  function render(){
+    if(S.step<0||S.step>TASKS.length) S.step=0;
+    const pr=document.getElementById("progress"); pr.innerHTML="";
+    for(let i=0;i<=TASKS.length;i++){ const s=el("span"); if(i<=S.step)s.className="on"; pr.append(s); }
+    const app=document.getElementById("app"); app.innerHTML="";
+    if(S.step<TASKS.length){ TASKS[S.step](app); nav(app); } else finish(app);
+    HW.save();
+  }
+
+  /* ================= SUMMARY (for Stacy) ================= */
+  function summary(){
+    const L=[];
+    L.push("Task 1 · Put your sentences back together");
+    L.push(`First try: ${S.u.filter(x=>x.ok&&x.tries.length===1).length}/${UNJ.length} · in the end: ${S.u.filter(x=>x.ok).length}/${UNJ.length}`);
+    UNJ.forEach((it,i)=>{ const x=S.u[i]; L.push(mark(x)+`${it.c.join(" ")} → ${x.tries.length?x.tries.join(" | ")+" ("+tries(x.tries.length)+")":"not done"}`); });
+    L.push("","Task 2 · Your structures");
+    const all=[S.dsup].concat(S.sup,[S.dto],S.m,[S.dsp],S.sp);
+    L.push(`Right on the 1st or 2nd try: ${all.filter(x=>x.ok).length}/${all.length}`);
+    L.push(mark(S.dsup)+`was supposed to · did she go to the trainer? → ${S.dsup.tries.join(" → ")||"not done"}`);
+    SUP.forEach((it,i)=>{ const x=S.sup[i]; L.push(mark(x)+`${it.b} [${it.o[it.a]}] ${it.e} → ${x.tries.join(" → ")||"not done"}`); });
+    L.push(mark(S.dto)+`to + verb · "to work" answers: → ${S.dto.tries.join(" → ")||"not done"}`);
+    MATCH.forEach((it,i)=>{ const x=S.m[i]; L.push(mark(x)+`${it.l} + ${it.r} → ${x.tries.join(" → ")||"not done"}`); });
+    L.push(mark(S.dsp)+`spend time · ending after "spent a lot of time": → ${S.dsp.tries.join(" → ")||"not done"}`);
+    SP.forEach((it,i)=>{ const x=S.sp[i]; L.push(mark(x)+`${it.b} [${it.a[0]}] ${it.e} → ${x.tries.join(" → ")||"not done"}`); });
+    L.push("","Task 3 · Your weekend");
+    GROUPS.forEach((g,gi)=>{ const t=CH.filter((_,ci)=>S.sort[ci]===gi).map(c=>c.t); L.push(`${g.split(" · ")[0]}: ${t.join(", ")||"—"}`); });
+    const left=CH.filter((_,ci)=>S.sort[ci]<0).length; if(left) L.push(`Not sorted: ${left}`);
+    L.push(`${S.voice?"✓ ":"— "}Voice message: ${S.voice?"sent":"not ticked"}`);
+    return L.join("\n");
+  }
+
+  /* ================= START ================= */
+  function restore(z){
+    if(!z) return;
+    if(typeof z.step==="number") S.step=z.step;
+    const same=(k,n)=>Array.isArray(z[k])&&z[k].length===n;
+    if(same("u",UNJ.length)) S.u=z.u;
+    if(z.dsup&&Array.isArray(z.dsup.tries)) S.dsup=z.dsup;
+    if(same("sup",SUP.length)) S.sup=z.sup;
+    if(z.dto&&Array.isArray(z.dto.tries)) S.dto=z.dto;
+    if(same("m",MATCH.length)) S.m=z.m;
+    if(z.dsp&&Array.isArray(z.dsp.tries)) S.dsp=z.dsp;
+    if(same("sp",SP.length)) S.sp=z.sp;
+    if(same("sort",CH.length)) S.sort=z.sort;
+    S.voice=!!z.voice;
+  }
+  HW.start({ id:"hw1", title:"Look how much you can say", get:()=>S, set:restore, summary, render });
+})();
+</script>
+</body>
+</html>
