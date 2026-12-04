@@ -281,7 +281,6 @@ function mcq(key, i, opts, st, ans) {
 function tabHTML(t) {
   let h = '<div class="card">';
   if (t === 0) {
-    h += how("Это ваши предложения со вторника. Правильно или есть ошибка? Нажмите <b>Good</b> или <b>Fix</b>. Если есть ошибка, выберите правильное слово.");
     h += GF.map((it, i) => { const st = S.gf[i]; let x = '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ';
       if (!it.good && st.j !== null) { const k = it.s.indexOf(" " + it.bad + " ");
         x += esc(it.s.slice(0, k + 1)) + (fin(st.f) ? '<span class="fill">' + esc(it.a) + '</span>' : '<span class="wrongv">' + esc(it.bad) + '</span>') + esc(it.s.slice(k + 1 + it.bad.length)); }
@@ -293,50 +292,42 @@ function tabHTML(t) {
       return x + '</div>'; }).join("");
   }
   if (t === 1) {
-    h += how("Ваши рабочие задачи. Нажмите на глагол слева, потом на конец справа.");
     h += matchHTML("m1", M1, M1R);
   }
   if (t === 2) {
-    h += how("Что вам <b>нужно было</b> сделать? Сначала выберите правильное предложение.");
     h += '<p class="sent" lang="en">' + esc(DISC.q) + '</p>' + mcq("disc", 0, DISC.opts, S.disc, DISC.opts[DISC.a]);
     if (fin(S.disc)) {
-      h += how("Напишите 3 предложения о своей работе на этой неделе. Слова из рамки помогут.");
       h += '<div class="stems" lang="en"><b>Word bank</b><div class="wb">' + BANK.map(w => '<span>' + esc(w) + '</span>').join("") + '</div></div>';
       h += HAD.map((s, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ' + esc(s) + '</p>' + ta("had", i, S.had[i], s) + '</div>').join("");
     }
   }
   if (t === 3) {
-    h += how("Ответьте на вопросы. Используйте <b>likes doing</b>, <b>would like to</b> и <b>interested in</b>.");
     h += stems("You can use", ["… likes …ing.", "… would like to …", "… is / are interested in …"]);
     h += PPL.map((q, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> ' + esc(q) + '</p>' + ta("ppl", i, S.ppl[i]) + '</div>').join("");
   }
   if (t === 4) {
-    h += how("Вы планируете поездку на Шри-Ланку. Прочитайте два предложения туров и ответьте на вопросы.");
     h += LISTINGS.map(l => '<div class="listing" lang="en"><b>' + esc(l.t) + '</b><ul>' + l.f.map(x => '<li>' + esc(x) + '</li>').join("") +
       '</ul><a href="' + esc(l.u) + '" target="_blank" rel="noopener">See the real page ↗</a></div>').join("");
     h += SCAN.map((it, i) => '<div class="item"><p class="sent" lang="en"><span class="num">' + (i + 1) + '</span> <b>' + esc(it.q) + '</b><br>' + esc(it.pre) +
       (fin(S.scan[i]) ? '<span class="fill">' + esc(it.a) + '</span>' : '<span class="gap">___</span>') + esc(it.post) + '</p>' + mcq("scan", i, it.opts, S.scan[i], it.a) + '</div>').join("");
     h += '</div><div class="card"><p class="sub">Questions to a tour company</p>';
-    h += how("Соедините начало и конец вопроса.");
     h += matchHTML("m2", M2, M2R);
     if (mDone(S.m2)) {
-      h += how("Какие вопросы вы бы <b>действительно</b> задали? На какие уже есть ответ на странице? Отметьте свои.");
       h += '<div class="opts multi" lang="en">' + M2.map((p, i) => '<button type="button" class="opt' + (S.ask[i] ? " sel" : "") + '" style="text-align:left;font-size:1rem" data-act="ask" data-i="' + i + '">' + (S.ask[i] ? "✓ " : "") + esc(p[0] + " " + p[1]) + '</button>').join("") + '</div>';
       h += '<p class="sent" lang="en">Your own question:</p><input class="inp" lang="en" data-in="own" data-i="0" placeholder="Is it …? / Can we …?" value="' + esc(S.own) + '">';
       h += '</div><div class="card"><p class="sub">Your message</p>';
-      h += how("Напишите сообщение в WhatsApp компании: какой тур, для кого, когда, и 2–3 вопроса. Потом Stacy ответит вам как компания.");
       h += stems("You can start like this", MSG_STEMS) + ta("msg", 0, S.msg, "Hi! I'd like to book …");
     }
   }
   h += '</div>';
   if (t < 4) h += '<div class="nav"><button type="button" data-act="tab" data-i="' + (t + 1) + '">Next →</button></div>';
-  else h += '<div id="send"></div><p class="note">Когда закончите, нажмите «Готово».</p>';
+  else h += '<div id="send"></div>';
   return h;
 }
 function render() {
   $("tabs").innerHTML = TABS.map((t, i) => '<button type="button" class="' + (S.tab === i ? "on" : "") + (S.fin[i] ? " fin" : "") + '" data-act="tab" data-i="' + i + '">' + esc(t.split(" · ")[0]) + '</button>').join("");
   $("app").innerHTML = '<p class="eyebrow">' + esc(TABS[S.tab].split(" · ")[1]) + '</p>' + tabHTML(S.tab);
-  if ($("send")) { const sb = HW.sendBlock(); if (sb.className === "hw-sent") sb.textContent = "Отправлено ✓ Stacy видит ваши ответы."; $("send").appendChild(sb); }
+  if ($("send")) { const sb = HW.sendBlock({lang:"en"}); if (sb.className === "hw-sent") sb.textContent = "Sent ✓"; $("send").appendChild(sb); }
   HW.save();
 }
 
@@ -386,10 +377,25 @@ function summary() {
     "Own question: " + (S.own.trim() || "—"), "Message:", S.msg.trim() || "—");
   return out.join("\n");
 }
+
+/* Live view for Stacy: in Teacher-view preview, follow the student's answers every 3 s. */
+if (HW.preview) {
+  const k = new URLSearchParams(location.search).get("k") || new URLSearchParams(location.hash.slice(1)).get("k");
+  let lastAt = 0;
+  if (k) setInterval(() => {
+    fetch("https://nrnjubhnpaicuokidnjl.supabase.co/functions/v1/app/state", { headers: { "x-auth": "key " + k } })
+      .then(r => r.ok ? r.json() : null).then(j => { const sv = j && (j.state || {})["hw:hw8"];
+        if (sv && sv.s && sv.at && sv.at !== lastAt) { lastAt = sv.at; SET(sv.s); render(); } })
+      .catch(() => {});
+  }, 3000);
+}
 HW.start({
   id: "hw8", title: "Lesson · Friday 4 Dec",
   get: () => S,
-  set: z => {
+  set: z => SET(z),
+  summary, render
+});
+function SET(z) {
     if (!z) return;
     if (typeof z.tab === "number") S.tab = Math.min(Math.max(z.tab, 0), 4);
     if (typeof z.pops === "number") S.pops = z.pops;
@@ -403,9 +409,7 @@ HW.start({
     if (Array.isArray(z.scan) && z.scan.length === SCAN.length) S.scan = z.scan;
     if (Array.isArray(z.ask) && z.ask.length === M2.length) S.ask = z.ask;
     S.own = String(z.own || ""); S.msg = String(z.msg || "");
-  },
-  summary, render
-});
+}
 </script>
 </body>
 </html>
