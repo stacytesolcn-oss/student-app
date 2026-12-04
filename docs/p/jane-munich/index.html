@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
 /* New words box + deck (Jane) */
+.hwhint{margin:2px 4px 0;font-size:.9rem;color:var(--muted);line-height:1.4}
+.hwhint button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--brown);text-decoration:underline;cursor:pointer}
 .paybar.pkgbar .paydue{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .paybar.pkgbar .pkg .boxes{grid-template-columns:repeat(10,1fr)}
 .focus blockquote#noteText.rich{font-family:var(--body);font-style:normal!important;font-size:.98rem!important;line-height:1.5}
@@ -539,6 +541,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
       <div class="pcard pc-lesson" id="pcLesson"></div>
       <button class="pcard pc-hw" id="pcHw" data-go="homework" hidden></button>
     </div>
+    <p class="hwhint" id="hwHint" hidden>Want more practice? There's homework for you in the <button type="button" data-go="homework">Homework</button> tab.</p>
     <details class="how zhelp" hidden></details>
     <button class="paybar rwrow" id="rwRow" data-go="watch" hidden><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></span><span class="t"><b id="rwTitle"></b><span id="rwTopics"></span></span><span class="arr" aria-hidden="true">→</span></button>
 
@@ -1427,7 +1430,8 @@ const dueLabel = d => d ? "Due "+new Date(d+"T00:00:00Z").toLocaleDateString("en
 function renderHomework(){
   const all = PROFILE.homework || [], hw = all.filter(h=>!h.past), past = all.filter(h=>h.past), open = hw.filter(h=>!hwDone(h.id));
   const card = $("pcHw");
-  card.hidden = !hw.length;
+  card.hidden = true;                    // Dec 4: no homework tile on Today for now, just a hint
+  $("hwHint").hidden = !open.length;
   if(hw.length){
     const next = open.slice().sort((a,b)=>(a.due||"9").localeCompare(b.due||"9"))[0];
     card.classList.toggle("done", !open.length);
