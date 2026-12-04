@@ -143,17 +143,17 @@ label.tick input{width:22px;height:22px;min-height:0;flex:none}
 <script src="../../../kit/hw.js"></script>
 <script>
 /* ---------- content ---------- */
-/* *a:word* = verb after need / want / ask + person + to · *b:word* = verb after let + person */
+/* *a:...* = need / want / ask + person + to + verb · *b:...* = let + person + verb · ^...^ = the person she taps */
 const ART = [
-  "It's 10 p.m. The kids are finally asleep, my husband is watching a series, and I'm lying in bed with a list in my head. Tomorrow my youngest needs me to *a:pick* her up from school early. My eldest wants me to *a:help* her with her science project. The water bill is due on Friday. Her art class has moved to Sunday. And we're out of milk again.",
+  "It's 10 p.m. The kids are finally asleep, my husband is watching a series, and I'm lying in bed with a list in my head. Tomorrow my youngest *a:needs ^me^ to pick* her up from school early. My eldest *a:wants ^me^ to help* her with her science project. The water bill is due on Friday. Her art class has moved to Sunday. And we're out of milk again.",
   "My husband is a great dad. He helps with the kids, and he takes care of the car. But somehow all the little things live in my head, not in his.",
-  "Last month, I wanted him to *a:ask* his parents to *a:stay* with the kids so we could go out for our anniversary. I reminded him once. Then twice. Then ten times. I didn't want to send the message myself, because I wanted him to *a:remember* it on his own. In the end, he sent it. I felt happy, and also very tired.",
-  "So we tried something new. Every evening, after we put the kids to bed, my husband asks me, “What's on your list?” I say everything out loud: the bill, the art class, the milk. I don't need him to *a:do* all of it. I need him to *a:see* it. Then we decide together who does what.",
-  "Now I let him *b:do* things his way. If he packs the girls' lunch and forgets the apple, I try not to say anything. If he lets the girls *b:go* to bed a bit later, that's OK too. It doesn't have to be perfect.",
+  "Last month, I *a:wanted ^him^ to ask* *a:^his parents^ to stay* with the kids so we could go out for our anniversary. I reminded him once. Then twice. Then ten times. I didn't want to send the message myself, because I *a:wanted ^him^ to remember* it on his own. In the end, he sent it. I felt happy, and also very tired.",
+  "So we tried something new. Every evening, after we put the kids to bed, my husband asks me, “What's on your list?” I say everything out loud: the bill, the art class, the milk. I don't *a:need ^him^ to do* all of it. I *a:need ^him^ to see* it. Then we decide together who does what.",
+  "Now I *b:let ^him^ do* things his way. If he packs the girls' lunch and forgets the apple, I try not to say anything. If he *b:lets ^the girls^ go* to bed a bit later, that's OK too. It doesn't have to be perfect.",
   "Some evenings, it's just me and the list again. But more often now, I fall asleep faster. And last Saturday, he took me on a date. I didn't even have to ask."
 ];
 const TG = [];
-ART.forEach(x=>x.replace(/\*([ab]):([^*]+)\*/g,(m,g,w)=>{TG.push({g,w});return m;}));
+ART.forEach(x=>x.replace(/\*([ab]):([^*]+)\*/g,(m,g,w)=>{TG.push({g,w:w.replace(/\^/g,"")});return m;}));
 const NA = TG.filter(t=>t.g==="a").length, NB = TG.filter(t=>t.g==="b").length;
 
 const GIST = {q:"Read the story. What changed for this mum?",
@@ -161,7 +161,7 @@ const GIST = {q:"Read the story. What changed for this mum?",
   fb:"Yes! They talk about the list together, and she lets him do things his way."};
 
 const NQ = [
-  {q:"Look at your green verbs: to pick, to help, to remember, to see… What comes between need / want / ask and to?",
+  {q:"Look at your green phrases: needs me to pick, wants me to help, need him to see… What comes between need / want / ask and to?",
    o:["a person: me, him, his parents","nothing: needs to pick","the verb: needs pick to"], a:0,
    fb:"Yes: need / want / ask + person + to + verb."},
   {q:"“I wanted him to ask his parents to stay with the kids.” Who stays with the kids?",
@@ -240,13 +240,22 @@ function story(step){
     x.split(/(\*[ab]:[^*]+\*)/).forEach(bit=>{
       if(!bit) return;
       const m=bit.match(/^\*([ab]):(.+)\*$/);
-      if(m){ const idx=ti++, g=m[1], shown=(g==="a"&&S.n.shownA)||(g==="b"&&S.n.shownB);
-        const s=el("span","tok"+(S.n.found[idx]||shown?" hit":""),m[2]);
-        if(step && !S.n.found[idx] && !shown) s.onclick=()=>{
-          if(g===step){ S.n.found[idx]=true; S.n.taps.push("✓ "+step+": "+m[2]); missKey=""; }
-          else { S.n.taps.push("✗ "+step+": "+m[2]+" (other group)"); missKey="t"+idx; }
-          render(); };
-        p.append(s); return; }
+      if(m){ const idx=ti++, g=m[1], shown=(g==="a"&&S.n.shownA)||(g==="b"&&S.n.shownB), hit=S.n.found[idx]||shown;
+        const phr=el("span", hit?"tok hit":""), full=m[2].replace(/\^/g,"");
+        m[2].split(/(\^[^^]+\^)/).forEach(part=>{
+          if(!part) return;
+          const isP=/^\^.+\^$/.test(part), txt=part.replace(/\^/g,"");
+          if(hit){ phr.append(document.createTextNode(txt)); return; }
+          txt.split(/(\s+)/).forEach(w=>{
+            if(!w.trim()){ phr.append(document.createTextNode(w)); return; }
+            const key="p"+idx+"_"+(wi++), sp=el("span","tok"+(missKey===key?" miss":""),w);
+            if(step) sp.onclick = isP
+              ? ()=>{ if(g===step){ S.n.found[idx]=true; S.n.taps.push("✓ "+step+": "+full); missKey=""; } else { S.n.taps.push("✗ "+step+": "+w+" (in “"+full+"”, the other part)"); missKey=key; } render(); }
+              : ()=>{ S.n.taps.push("✗ "+step+": "+w+" (in “"+full+"”)"); missKey=key; render(); };
+            phr.append(sp);
+          });
+        });
+        p.append(phr); return; }
       bit.split(/(\s+)/).forEach(w=>{
         if(!w.trim()){ p.append(document.createTextNode(w)); return; }
         const key="w"+(wi++), clean=w.replace(/[.,!?“”"]/g,"");
@@ -273,7 +282,7 @@ function findStatus(step){
   if(step==="a") box.append(el("b",null,"Part 2 · need / want / ask: found "+foundOf("a")+" of "+NA));
   else if(step==="b") box.append(el("b",null,"Part 2 · let: found "+foundOf("b")+" of "+NB));
   else box.append(el("b",null,"Part 2 · all found ✓"));
-  if(missKey && step) box.append(el("p",null, step==="a" ? "Not this one. Look for need / want / ask + a person + to, then tap the verb." : "Not this one. Look for let + a person, then tap the verb."));
+  if(missKey && step) box.append(el("p",null, step==="a" ? "Not this one. Find need / want / ask, then tap the person right after it (me, him…)." : "Not this one. Find let, then tap the person right after it."));
   return box;
 }
 
@@ -294,8 +303,8 @@ function part2(app){
   partHead(part,2,"Find them");
   const step=findStep();
   const how=el("div","how");
-  how.append(el("p",null,"1. In the story, someone needs, wants or asks another person to do something. Find these sentences and tap the verb that comes after to. It turns green. There are "+NA+"."));
-  how.append(el("p",null,"2. Then find "+NB+" sentences with let + a person. Tap the verb after the person."));
+  how.append(el("p",null,"1. In the story, someone needs, wants or asks another person to do something. Find need / want / ask and tap the person right after it (me, him…). The whole phrase turns green. There are "+NA+"."));
+  how.append(el("p",null,"2. Then find let ("+NB+" times) and tap the person after it."));
   how.append(el("p",null,"Go back up to the story and tap there ↑"));
   part.append(how);
   part.append(findStatus(step));
@@ -395,7 +404,7 @@ function summary(){
   const L=[];
   L.push("Task 1 · Gist: what changed?", (S.g.ok?"✓ ":S.g.picks.length?"✗ ":"")+(S.g.picks.length?S.g.picks.map(k=>GIST.o[k]).join(" → ")+" ("+tries(S.g.picks.length)+")":"not answered"), "");
   const fa=foundOf("a"), fb=foundOf("b"), miss=S.n.taps.filter(t=>t[0]==="✗");
-  L.push("Task 2 · Find the verbs in the story",
+  L.push("Task 2 · Find the phrases in the story (tap the person)",
     (fa===NA&&!S.n.shownA?"✓ ":"")+"need / want / ask + person + to: found "+fa+" of "+NA+(S.n.shownA?" (then tapped “show me the rest”)":""),
     (fb===NB&&!S.n.shownB?"✓ ":"")+"let + person: found "+fb+" of "+NB+(S.n.shownB?" (then tapped “show me the rest”)":""),
     "Wrong taps: "+miss.length);
