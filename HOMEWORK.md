@@ -170,3 +170,9 @@ shows "Coming up" (next ~24 h: evening-before, homework-due, 1-hour-before, sche
 
 ## Teacher view: Coming up = next 7 days (Dec 1, 2026)
 Teacher view → student → Messages → "Coming up · next 7 days" lists every reminder the cron will send in the next 7 days: evening-before (with the payment line when due), 1 hour before each lesson, homework-due (today only), scheduled notices, and a placeholder row for each daily practice reminder (its text is picked at send time). Server: Edge Function `app` v34 (`queued()`), repo file in sync. Jane's page also: teacher preview never reads/saves progress in the browser; newest dated cards first; focus note renders paragraphs, `• ` lists and `**bold**`.
+
+## New words deck (Dec 4, 2026) — Jane Munich only so far
+Jane's page has a blue "✨ N new words from our lessons" box under the greeting and a "New words" deck first in Extra practice.
+A card with `META.added` stays in New words until 7 days after its first practice (`store.s[w].f`, set in `setSched`), or 60 days
+after `added` if never practised; then it shows in its topic deck. Topic decks hide cards that are still in New words.
+Code: `NEW WORDS DECK (Jane)` block above `NEW CARDS FIRST`. Cards can have 4 sentences: "From our lesson" is always the last one.

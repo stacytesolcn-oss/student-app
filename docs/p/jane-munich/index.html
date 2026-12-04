@@ -1,4 +1,12 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
+/* New words box + deck (Jane) */
+.newbox{border:0;width:100%;display:flex;align-items:center;gap:14px;text-align:left;font:inherit;color:var(--ink);background:var(--blue-soft);border:1.5px solid var(--blue);border-radius:24px;padding:14px 16px;cursor:pointer}
+.newbox .nb-n{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#1E3442;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.5rem}
+.newbox .nb-n i{position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:50%;background:#D9534F;border:2px solid var(--blue-soft)}
+.newbox .t{display:grid;gap:3px;flex:1;min-width:0}
+.newbox .t b{font-size:1rem;line-height:1.3}
+.newbox .t span{font-size:.86rem;line-height:1.35;color:var(--muted)}
+.newbox .arr{font-size:1.3rem;flex:none}
 </style></head><body>
 <title>Jane's English</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -496,6 +504,8 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
       </div>
     </div>
 
+    <button class="newbox" id="newBox" hidden></button>
+
     <button class="strip" id="strip" data-go="progress" aria-label="Open Progress"></button>
 
     <div class="focus">
@@ -883,11 +893,36 @@ const CARDS = {
 "weed":{"def": "a wild plant growing where you don't want it (noun) / pull out those plants (verb)", "ex": ["The yard {was overgrown with} [weeds].", "I've been [weeding] {the vegetable garden}.", "I [weed] {my garden} once every two weeks."], "q": "It's October and the plants you don't want keep appearing in your yard. What do you have to do, and how often?"},
 "gardening":{"def": "taking care of a garden as an activity or hobby", "ex": ["My mother has always {enjoyed} [gardening].", "I might {do a bit of} [gardening] this afternoon.", "Spring is the busiest time for [gardening]."], "q": "Your daughter asks what you're doing on Saturday morning. You plan to spend an hour with the plants in your yard. What do you tell her?", "noOwn": true},
 "low-maintenance":{"def": "doesn't need much care, effort or money (opposite: high-maintenance)", "ex": ["Lavender is a fairly [low-maintenance] {plant} and will only need to be fertilized once a year.", "If you're looking for a [low-maintenance] {pet}, a guinea pig might be a good choice for you.", "I have two {plants} that are really [low-maintenance]."], "q": "Say it another way: \"Hibiscus and bamboo don't need much care, so they're perfect for my yard.\""},
-"thrive":{"def": "grow strong and healthy; do really well, not just survive", "ex": ["Most hydrangeas [thrive] {in} areas that receive partial to full sunlight.", "New businesses [thrive] {in} this area.", "Creative people are usually very determined and [thrive] {on} overcoming obstacles."], "q": "Your hibiscus kept making new flowers all through the heat wave. How is it doing now, compared with the plants that only just survived?", "noOwn": true},
+"thrive":{"def": "grow strong and healthy; do really well, not just survive", "ex": ["Most hydrangeas [thrive] {in} areas that receive partial to full sunlight.", "New businesses [thrive] {in} this area.", "He [thrives] {on} praise."], "q": "Your hibiscus kept making new flowers all through the heat wave. How is it doing now, compared with the plants that only just survived?", "noOwn": true},
 "mow the lawn":{"def": "cut the grass with a machine", "ex": ["In summer we have to [mow the lawn] {twice a week}.", "I [mow the lawn] {every week} in summer.", "They still [mow the lawn] in our park {every three weeks}."], "q": "How often do they cut the grass in the park where you walk Ginger? Do they do it in winter too?"},
 "lawn mower":{"def": "a machine for cutting grass", "ex": ["I even {bought} a [lawn mower].", "Then he goes out and {starts up} the [lawn mower].", "Our neighbor's [lawn mower] is so loud on Saturday mornings."], "q": "What do the park workers use to cut the grass in the fields where Ginger plays?", "noOwn": true},
 "freshly mowed grass":{"def": "grass that has just been cut", "ex": ["{The smell of} [freshly mowed grass] is synonymous with summer in most people's minds.", "I love {the smell of} [freshly mowed grass] in the morning.", "The whole park smelled of [freshly mowed grass]."], "q": "Say it another way: \"When they've just cut the grass in the park, it smells amazing.\"", "noOwn": true},
-"grow back":{"def": "grow again after being cut or pulled out", "ex": ["If you don't pull out the roots, weeds [grow back] {in a few days}.", "I cut off the dead stems, and the plants started to [grow back].", "These plants [grow back] {very quickly}."], "q": "You weeded your yard last week, but the weeds are everywhere again. What happened?"}
+"grow back":{"def": "grow again after being cut or pulled out", "ex": ["If you don't pull out the roots, weeds [grow back] {in a few days}.", "I cut off the dead stems, and the plants started to [grow back].", "These plants [grow back] {very quickly}."], "q": "You weeded your yard last week, but the weeds are everywhere again. What happened?"},
+"what's got into someone":{"def": "used when someone suddenly behaves in a strange way and you don't know why", "ex": ["I don't know [what's got into] Sally recently.", "[What's got into] you today? You're so quiet.", "My neighbour's dog has been howling all morning. I don't know [what's got into] him."], "q": "Ginger suddenly barks at every dog in the park today. What do you say to your husband?"},
+"what came over me":{"def": "said when you did something strange or bad and don't know why you did it", "ex": ["I'm sorry about that, I don't know [what came over] me.", "A wave of sleepiness [came over] me.", "Sorry I snapped at you. I don't know [what came over] me."], "q": "You shouted at your daughter over something small and then felt bad. What do you tell her?"},
+"startle":{"def": "surprise or frighten someone suddenly", "ex": ["Sorry, I didn't mean to [startle] you.", "You [startled](past) me! I didn't hear you come in.", "Any animal can {get} [startled]."], "q": "What happens to Ginger when a bike suddenly comes up behind him?"},
+"be caught off guard":{"def": "be surprised by something when you aren't ready for it", "ex": ["He [caught](past) me completely [off guard].", "The question seemed to [catch] him [off] his [guard].", "I don't want to be [caught off guard]."], "q": "Why are you always alert when Ginger is off the lead?"},
+"a split second":{"def": "a very, very short moment", "ex": ["{For} [a split second], she struggled.", "It all happened {in} [a split second].", "They freeze, and {in} [a split second], they jump on each other."], "q": "Two dogs stand still, nose to nose. What happens next?"},
+"drag someone away from":{"def": "pull someone away from something, often when they don't want to go", "ex": ["Police [dragged](past) protesters [away from] the embassy entrance.", "It's time you [dragged] yourself [away from] that computer!", "I [drag] him [away from] other dogs when the tension increases."], "q": "What do you do when Ginger and another dog start to look tense?"},
+"squint":{"def": "look with your eyes partly closed, because of bright light or bad weather", "ex": ["Anna [squinted](past) {in} the sudden bright sunlight.", "She [squinted](past) {at} the sign but couldn't read what it said.", "It was drizzling, like a fine spray in the air, and Ginger was [squinting]."], "q": "What does Ginger's face do in the drizzle?"},
+"consistent":{"def": "always doing things in the same way (opposite: inconsistent)", "ex": ["She's not very [consistent] {in} the way she treats her children.", "We need to be [consistent] {in} our approach.", "I'm very [consistent] {in} giving him treats."], "q": "Why did Ginger get calmer once you and your husband agreed on the same rules?"},
+"tend to":{"def": "usually do something or usually be a certain way", "ex": ["Young children [tend to] get sick more often than adults.", "Children [tend to] be like their parents.", "Vizslas are known as Velcro dogs because they [tend to] be very clingy."], "q": "What are Vizslas usually like as a breed?"},
+"walk past":{"def": "walk near someone or something and continue without stopping", "ex": ["She smiled at me as she [walked past](past).", "Every morning I [walk past] a little bakery.", "He can now [walk past] other dogs {without} barking."], "q": "What can Ginger do on your walks now that he couldn't do before?"},
+"affectionate":{"def": "showing love, for example with hugs and cuddles", "ex": ["She's a very [affectionate] child.", "He gave me an [affectionate] {hug} and then left.", "He's very [affectionate] at home."], "q": "How is Ginger in the evening when he comes and pushes his forehead into you?"},
+"palpable":{"def": "so strong that you can almost feel it (about tension, excitement, relief)", "ex": ["{The tension} in the room was almost [palpable].", "There was a [palpable] {excitement} in the air as the town prepared for the festival.", "There was a [palpable] {tension} between the dogs."], "q": "Two dogs are stiff and staring at each other. What's the atmosphere like?"},
+"let off steam":{"def": "get rid of strong feelings or energy by doing something active", "ex": ["Those boys need to get out and [let off] some [steam].", "I was so annoyed, I had to {go for a run} just to [let off steam].", "They need to run to [let off steam]."], "q": "Why do the dogs suddenly start running after a tense moment?"},
+"high-maintenance":{"def": "needs a lot of care, attention, time or money (opposite: low-maintenance)", "ex": ["People think that long hair is [high-maintenance], but it's so easy to manage.", "I'm certainly not a [high-maintenance] girl who spends a lot of money on her appearance.", "My daughter is right: he's a [high-maintenance] dog."], "q": "Pyjamas, a duvet, special treats… What does your daughter say about Ginger?"},
+"under your breath":{"def": "very quietly, so other people can't really hear", "ex": ["‘Rubbish!’ she {muttered} [under her breath].", "It made him so angry he'd return home {mumbling} [under his breath].", "The man next to me was {cursing} [under his breath] the whole time."], "q": "You're stuck in traffic and annoyed, but your daughter is in the car. How do you complain?"},
+"contain":{"def": "keep a strong feeling inside, so you don't show it (often: can't contain…)", "ex": ["Jane couldn't [contain] her {amusement} any longer.", "I found it more and more difficult to [contain] my {anger}.", "He couldn't [contain] his {excitement}."], "q": "What did Ginger do when he saw the snow in South Tyrol?"},
+"wiggle room":{"def": "extra time, space or money you plan in, so you can deal with problems", "ex": ["We should allow for some [wiggle room] when we plan the schedule.", "The salesman has some [wiggle room] to reduce the price of the car.", "{Leave} yourself some [wiggle room] {in case} your first train is late."], "q": "You have only 18 minutes to change trains in Munich. What's your advice?"},
+"a buffer":{"def": "a few extra minutes you plan between two things, in case something goes wrong", "ex": ["I always {add} a 30-minute [buffer] before flights in case traffic is heavy.", "{Leave} a 15-minute [buffer] between Zoom calls so you aren't rushed.", "I {leave} a time [buffer] before my afternoon appointments."], "q": "How do you plan your afternoon when you have a walk with Ginger and then an appointment?"},
+"site":{"def": "a place where something is, was or happens", "ex": ["Hard hats must be worn on the {construction} [site].", "The fort is now a {historic} [site].", "The company hasn't yet chosen the [site] for the new hospital.", "We visited a lot of {historic} [sites]."], "q": "What did you see in Vienna apart from the cafés?"},
+"not do something justice":{"def": "not show how good something or someone really is", "ex": ["That photo [doesn't do] you [justice].", "The review [did not do justice] {to} her talents.", "The film [doesn't do] the book [justice]."], "q": "Your Alps photos look flat. What do you tell your friends?"},
+"it doesn't make sense":{"def": "it isn't a good or sensible idea", "ex": ["It [doesn't make sense] to drive if you can walk.", "There are parts of the plan that simply [don't make sense].", "This year it [doesn't make sense] to change the date."], "q": "Your party is on Saturday anyway. Why not move your birthday this year?"},
+"sleep on it":{"def": "wait until the next day before you decide something", "ex": ["We decided to [sleep on it].", "[Sleep on it], and tell me what you think in the morning.", "I think I need to [sleep on it]."], "q": "Your daughter suggests a big change. What do you say before you decide?"},
+"process":{"def": "think about new information or feelings until you understand and accept them", "ex": ["It took me a minute to [process] what he was saying.", "I need some time to [process] this.", "I need some time to [process] this information."], "q": "A friend tells you big news. Why are you quiet for a moment?"},
+"joint":{"def": "shared by two or more people", "ex": ["The meal was a [joint] {effort}.", "They decided to have a [joint] {birthday party}.", "Having a [joint] {birthday party} can be more fun."], "q": "Two girls share one party on Saturday. What kind of party is it?"},
+"split the cost":{"def": "share what something costs, each person paying a part", "ex": ["We agreed to [split the cost].", "Our parents [split the cost](past) of our tuition and housing.", "They [split] all [the costs]."], "q": "Why is a shared birthday party cheaper for both families?"}
 };
 
 /* part of speech, IPA (American), and what goes before / after: [before, phrase form, after] */
@@ -938,18 +973,44 @@ const META = {
 "mow the lawn":{"pos": "verb phrase", "ipa": "/ˌmoʊ ðə ˈlɑːn/", "pat": [["", "mow the lawn", "every week / twice a week"]]},
 "lawn mower":{"pos": "noun", "ipa": "/ˈlɑːn ˌmoʊ.ɚ/", "pat": [["buy / start up", "a lawn mower", ""]]},
 "freshly mowed grass":{"pos": "noun phrase", "ipa": "/ˌfreʃ.li moʊd ˈɡræs/", "pat": [["the smell of", "freshly mowed grass", ""]]},
-"grow back":{"pos": "phrasal verb", "ipa": "/ˌɡroʊ ˈbæk/", "past": "grew back", "pat": [["", "grow back", "very quickly / in a few days"]]}
+"grow back":{"pos": "phrasal verb", "ipa": "/ˌɡroʊ ˈbæk/", "past": "grew back", "pat": [["", "grow back", "very quickly / in a few days"]]},
+"what's got into someone":{"added": "2026-12-04", "pos": "phrase · informal", "ipa": "/ˌwɑːts ɡɑːt ˈɪn.tuː ˈsʌm.wʌn/", "pat": [["I don't know", "what's got into", "someone"]]},
+"what came over me":{"added": "2026-12-04", "pos": "phrase · informal", "ipa": "/ˌwɑːt keɪm ˈoʊ.vɚ miː/", "pat": [["I don't know", "what came over", "me / him / her"]]},
+"startle":{"added": "2026-12-04", "pos": "verb", "ipa": "/ˈstɑːr.t̬əl/", "pat": [["get / be", "startled", ""], ["", "startle", "someone"]]},
+"be caught off guard":{"added": "2026-12-04", "pos": "idiom", "ipa": "/bi ˌkɑːt ɑːf ˈɡɑːrd/", "past": "was caught off guard", "pat": [["be", "caught off guard", ""], ["catch someone", "off guard", ""]]},
+"a split second":{"added": "2026-12-04", "pos": "noun phrase", "ipa": "/ə ˌsplɪt ˈsek.ənd/", "pat": [["in / for", "a split second", ""]]},
+"drag someone away from":{"added": "2026-12-04", "pos": "phrasal verb", "ipa": "/dræɡ ˈsʌm.wʌn əˈweɪ frʌm/", "past": "dragged someone away from", "pat": [["", "drag someone away", "from someone / something"]]},
+"squint":{"added": "2026-12-04", "pos": "verb", "ipa": "/skwɪnt/", "pat": [["", "squint", "in the sun / at something"]]},
+"consistent":{"added": "2026-12-04", "pos": "adjective", "ipa": "/kənˈsɪs.tənt/", "pat": [["be", "consistent", "in something / in + -ing"]]},
+"tend to":{"added": "2026-12-04", "pos": "verb phrase", "ipa": "/ˈtend tuː/", "pat": [["", "tend to", "do something / be + adjective"]]},
+"walk past":{"added": "2026-12-04", "pos": "phrasal verb", "ipa": "/ˌwɑːk ˈpæst/", "pat": [["", "walk past", "someone / something"]]},
+"affectionate":{"added": "2026-12-04", "pos": "adjective", "ipa": "/əˈfek.ʃən.ət/", "pat": [["very", "affectionate", ""], ["an", "affectionate", "hug"]]},
+"palpable":{"added": "2026-12-04", "pos": "adjective", "ipa": "/ˈpæl.pə.bəl/", "pat": [["the tension / excitement was", "palpable", ""], ["a", "palpable", "tension / excitement"]]},
+"let off steam":{"added": "2026-12-04", "pos": "idiom · informal", "ipa": "/ˌlet ɑːf ˈstiːm/", "past": "let off steam", "pat": [["go for a run to", "let off steam", ""]]},
+"high-maintenance":{"added": "2026-12-04", "pos": "adjective · informal", "ipa": "/ˌhaɪˈmeɪn.tən.əns/", "pat": [["be", "high-maintenance", ""], ["a", "high-maintenance", "dog / girl"]]},
+"under your breath":{"added": "2026-12-04", "pos": "idiom", "ipa": "/ˌʌn.dɚ jʊr ˈbreθ/", "pat": [["mutter / mumble / curse", "under your breath", ""]]},
+"contain":{"added": "2026-12-04", "pos": "verb", "ipa": "/kənˈteɪn/", "pat": [["can't / couldn't", "contain", "your excitement / anger"]]},
+"wiggle room":{"added": "2026-12-04", "pos": "noun · informal", "ipa": "/ˈwɪɡ.əl ˌruːm/", "pat": [["leave / allow for some", "wiggle room", "in case …"]]},
+"a buffer":{"added": "2026-12-04", "pos": "noun", "ipa": "/ə ˈbʌf.ɚ/", "pat": [["leave / add a (15-minute)", "buffer", "before / between something"]]},
+"site":{"added": "2026-12-04", "pos": "noun", "ipa": "/saɪt/", "pat": [["a construction / historic / UNESCO World Heritage", "site", ""]]},
+"not do something justice":{"added": "2026-12-04", "pos": "idiom", "ipa": "/nɑːt duː ˈsʌm.θɪŋ ˈdʒʌs.tɪs/", "pat": [["", "doesn't do someone / something justice", ""], ["", "doesn't do justice", "to something"]]},
+"it doesn't make sense":{"added": "2026-12-04", "pos": "phrase", "ipa": "/ɪt ˌdʌz.ənt meɪk ˈsens/", "pat": [["it", "doesn't make sense", "to do something"]]},
+"sleep on it":{"added": "2026-12-04", "pos": "idiom · informal", "ipa": "/ˈsliːp ɑːn ɪt/", "past": "slept on it", "pat": [["need to / decide to", "sleep on it", ""]]},
+"process":{"added": "2026-12-04", "pos": "verb", "ipa": "/ˈprɑː.ses/", "pat": [["need (some) time to", "process", "something"]]},
+"joint":{"added": "2026-12-04", "pos": "adjective", "ipa": "/dʒɔɪnt/", "pat": [["a", "joint", "birthday party / effort"]]},
+"split the cost":{"added": "2026-12-04", "pos": "verb phrase", "ipa": "/ˌsplɪt ðə ˈkɑːst/", "past": "split the cost", "pat": [["agree to", "split the cost", "of something"]]}
 };
 
 const PHOTOS = {};
 
 /* Topic decks for extra practice. New cards are introduced in deck order, then any card not in a deck. */
 const TOPICS = [
- {"name": "Life with Ginger", "sub": "His moods, his walks, his triggers", "color": "gold", "words": ["gross someone out", "make someone gag", "howl", "keep your cool", "be on edge", "agitated", "tense up", "clingy", "in your element", "give someone attitude", "naughty", "trigger"]},
+ {"name": "Life with Ginger", "sub": "His moods, his walks, his triggers", "color": "gold", "words": ["gross someone out", "make someone gag", "howl", "keep your cool", "be on edge", "agitated", "tense up", "clingy", "in your element", "give someone attitude", "naughty", "trigger", "what's got into someone", "what came over me", "startle", "be caught off guard", "a split second", "drag someone away from", "squint", "consistent", "tend to", "walk past", "affectionate", "palpable", "let off steam", "high-maintenance", "under your breath", "contain"]},
  {"name": "Garden and plants", "sub": "Your yard, the park and what grows", "color": "plum", "words": ["weed", "gardening", "low-maintenance", "thrive", "mow the lawn", "lawn mower", "freshly mowed grass", "grow back"]},
+ {"name": "Trips and plans", "sub": "Travel, time and decisions", "color": "teal", "words": ["wiggle room", "a buffer", "site", "not do something justice", "it doesn't make sense", "sleep on it", "process"]},
  {"name": "The lost trousers", "sub": "Trust, tags and consequences", "color": "coral", "words": ["complaint", "tag", "grow out of", "lie to someone's face", "get away with", "get through to someone", "on the same page", "come to terms with"]},
  {"name": "Clothes and shopping", "sub": "What we wear, buy and try on", "color": "gold", "words": ["flattering", "low-cut", "revealing", "appropriate", "try something on", "throw something on", "adjust", "tug at", "keep something covered", "feel exposed", "self-conscious", "attract unwanted attention", "spoiled for choice", "a walk-in closet"]},
- {"name": "Family and people", "sub": "Getting on with the people around you", "color": "teal", "words": ["get to know", "get on well", "push someone's buttons", "on the condition that", "take up space"]}
+ {"name": "Family and people", "sub": "Getting on with the people around you", "color": "teal", "words": ["get to know", "get on well", "push someone's buttons", "on the condition that", "take up space", "joint", "split the cost"]}
 ];
 
 const ALL = Object.keys(CARDS);
@@ -1038,6 +1099,28 @@ const doneToday = () => store.log[today()] || 0;
 const NEW_FIRST = ["gross someone out", "make someone gag", "howl", "keep your cool", "be on edge"];
 const DAILY_MIN = 8;          // top up with early reviews so a day never has fewer than this (if there are enough cards)
 let early = new Set();
+/* ===== NEW WORDS DECK (Jane) =====
+   Cards with META[w].added stay in "New words" until 7 days after their first practice, then show in their topic deck.
+   Unpractised new cards stay there (up to 60 days after they were added). */
+const NEW_DECK_DAYS = 7, NEW_DECK_MAX = 60;
+function inNewDeck(w){
+  const a = META[w] && META[w].added; if(!a) return false;
+  if((Date.now() - Date.parse(a)) >= NEW_DECK_MAX*DAY) return false;
+  const s = st(w);
+  if(!s || s.f == null) return true;
+  return today() - s.f < NEW_DECK_DAYS;
+}
+const newDeckWords = () => ALL.filter(inNewDeck);
+const topicDecks = () => { const nd = new Set(newDeckWords()); return TOPICS.map(t => Object.assign({}, t, {words: t.words.filter(w => !nd.has(w))})).filter(t => t.words.length); };
+function renderNewBox(){
+  const b = $("newBox"); if(!b) return;
+  const nd = newDeckWords(), left = nd.filter(isNew).length;
+  b.hidden = !nd.length; if(!nd.length) return;
+  b.innerHTML = '<span class="nb-n">'+nd.length+(left?'<i aria-hidden="true"></i>':'')+'</span>'+
+    '<span class="t"><b>✨ '+nd.length+' new words from our lessons</b><span>'+
+    (left ? (left===nd.length ? 'Start with these. They come first in your daily cards.' : left+' not practised yet. They come first in your daily cards.')
+          : 'Keep practising them this week. Then they move into their topics.')+'</span></span><span class="arr" aria-hidden="true">→</span>';
+}
 /* ===== NEW CARDS FIRST (shared) ===== */
 /* Cards with META[w].added (YYYY-MM-DD) in the last 14 days come first while unseen, and the cards box says so.
    Pages without any `added` dates fall back to their old FIRST / NEW_FIRST / PROFILE.newFirst list. */
@@ -1247,6 +1330,7 @@ function renderProfile(){
 }
 document.addEventListener("click", e => { const a = e.target.closest('a[href="#"]'); if(a) e.preventDefault(); });
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+$("newBox").addEventListener("click",()=>{ const nd = newDeckWords(); if(nd.length) openDeck("New words", nd, false); });
 $("pcCards").addEventListener("click",()=>{ const q2 = todayQueue(); if(q2.length) openDeck("Today's cards", q2, true); else show("cards"); });
 
 const ICONS = {
@@ -1346,18 +1430,21 @@ function render(){
   const q = todayQueue(), all = counts(ALL);
   $("badge").hidden = !q.length; $("badge").textContent = q.length;
   const startBtn = '<button class="btn" data-start>'+("Start practice")+'</button>';
-  $("cardsSummary").innerHTML = '<span class="eyebrow">Today</span><h3>'+(q.length ? q.length+" cards to practise today" : "All done for today ✓")+'</h3>'+chipsHTML(all)+(q.length?startBtn:""); newNote();
+  $("cardsSummary").innerHTML = '<span class="eyebrow">Today</span><h3>'+(q.length ? q.length+" cards to practise today" : "All done for today ✓")+'</h3>'+chipsHTML(all)+(q.length?startBtn:""); newNote(); renderNewBox();
   document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>{ const q2 = todayQueue(); if(q2.length) openDeck("Today's cards", q2, true); else show("cards"); }));
   const tile = (attrs, cls, n, color, name, sub, arr) => '<button class="topic '+cls+'" '+attrs+'><span class="dot" style="background:var(--'+color+'-soft);color:var(--'+color+')">'+n+'</span>'+
     '<span class="t"><strong>'+esc(name)+'</strong><span>'+esc(sub)+'</span></span><span class="arr" aria-hidden="true">'+arr+'</span></button>';
+  const TD = topicDecks(), ND = newDeckWords();
   $("topics").innerHTML =
+    (ND.length ? tile('data-k="new"','',ND.length,'plum',"New words","From our latest lessons. After a week of practice they move into their topics.","›") : '')+
     tile('data-k="all"','all',ALL.length,'teal',"All cards, mixed","Every word and phrase, in random order","›")+
-    tile('data-k="topics" aria-expanded="'+topicsOpen+'"','','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>','plum',"Practise by topic",TOPICS.length+" topics",'<span class="rot" style="display:inline-block;transform:rotate('+(topicsOpen?90:0)+'deg)">›</span>')+
-    '<div class="sub-topics"'+(topicsOpen?'':' hidden')+'>'+TOPICS.map((t,i)=>tile('data-i="'+i+'"','',t.words.length,t.color,t.name,t.sub,"›")).join("")+'</div>';
+    tile('data-k="topics" aria-expanded="'+topicsOpen+'"','','<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>','plum',"Practise by topic",TD.length+" topics",'<span class="rot" style="display:inline-block;transform:rotate('+(topicsOpen?90:0)+'deg)">›</span>')+
+    '<div class="sub-topics"'+(topicsOpen?'':' hidden')+'>'+TD.map((t,i)=>tile('data-i="'+i+'"','',t.words.length,t.color,t.name,t.sub,"›")).join("")+'</div>';
   document.querySelectorAll("#topics .topic").forEach(b=>b.addEventListener("click",()=>{
     if(b.dataset.k==="topics"){ topicsOpen = !topicsOpen; render(); return; }
     if(b.dataset.k==="all"){ openDeck("All cards, mixed", shuffle(ALL), false); return; }
-    const t=TOPICS[+b.dataset.i]; openDeck(t.name, t.words.slice(), false);
+    if(b.dataset.k==="new"){ openDeck("New words", newDeckWords(), false); return; }
+    const t=TD[+b.dataset.i]; openDeck(t.name, t.words.slice(), false);
   }));
 }
 
@@ -1386,7 +1473,7 @@ function showCard(){
   $("againTag").hidden = !missed.has(w);
   $("front").innerHTML =
     '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+
-    '<ol class="ex">'+c.ex.map((s,k)=>{ const own = k===2 && !c.noOwn; return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
+    '<ol class="ex">'+c.ex.map((s,k)=>{ const own = k===c.ex.length-1 && !c.noOwn; return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
     '<div class="tap">Say the phrase, then tap to check</div>';
   $("backFace").innerHTML =
     patternHTML(m.pat)+
@@ -1415,6 +1502,7 @@ $("flash").addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") 
 
 function setSched(w, i, days){
   const s = store.s[w] || {i:0,n:0};
+  if(s.f == null) s.f = today();          // first practice day (New words deck)
   s.i = i; s.due = today()+days; s.n = (s.n||0)+1; store.s[w] = s;
 }
 function rate(r){
