@@ -1,21 +1,18 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
 /* Jane: "Что ты уже умеешь" block in Progress */
+.can{gap:10px!important}
 .can h3{margin:0;font-size:1.15rem}
-.can .can-intro{margin:0;color:var(--muted);font-size:.95rem}
-.can .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.can .stat{background:var(--butter-soft);border-radius:16px;padding:10px 6px;text-align:center}
-.can .stat b{display:block;font-size:1.9rem;line-height:1.1;color:var(--brown)}
-.can .stat span{font-size:.8rem;color:var(--muted);line-height:1.25;display:block}
-.can .skills{display:grid;gap:8px}
-.can .skill{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--blue-soft);border-radius:16px;padding:10px 12px}
-.can .skill .ck{width:28px;height:28px;border-radius:50%;background:var(--brown);color:var(--on-brown);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.can .can-intro{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+.can .stat{display:flex;align-items:center;gap:12px;background:var(--butter-soft);border-radius:14px;padding:8px 14px}
+.can .stat b{font-size:2rem;line-height:1;color:var(--brown)}
+.can .stat span{font-size:.92rem;line-height:1.3}
+.can .skills{display:grid}
+.can .skill{padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem;line-height:1.4}
+.can .skill:last-child{border-bottom:0;padding-bottom:0}
 .can .skill .s{font-weight:700}
-.can .skill .ru{color:var(--muted);font-size:.85rem}
-.can .skill .ex{font-size:.92rem;margin-top:3px;font-style:normal}
-.can details{background:var(--sand-soft);border-radius:16px;padding:10px 12px}
-.can summary{cursor:pointer;font-weight:600}
-.can details ul{margin:8px 0 0;padding-left:18px}
-.can details li{margin:4px 0}
+.can .skill .s::before{content:"✓ ";color:var(--brown)}
+.can .skill .ru{color:var(--muted)}
+.can .skill .ex{color:var(--ink);opacity:.85}
 </style></head><body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
@@ -1382,8 +1379,8 @@ function renderProfile(){
     if(G && G.skills){
       pn.hidden=false;
       pn.innerHTML='<h3>'+esc(G.title||"Что ты уже умеешь")+'</h3>'+(G.intro?'<p class="can-intro">'+b(G.intro)+'</p>':'')+
-        (G.stats&&G.stats.length?'<div class="stats">'+G.stats.map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("")+'</div>':'')+
-        '<div class="skills">'+G.skills.map(x=>'<div class="skill"><span class="ck">✓</span><div><div class="s">'+b(x.s)+'</div>'+(x.ru?'<div class="ru">'+esc(x.ru)+'</div>':'')+(x.ex?'<div class="ex">'+b(x.ex)+'</div>':'')+'</div></div>').join("")+'</div>'+
+        (G.stats||[]).map(x=>'<div class="stat"><b>'+esc(x[0])+'</b><span>'+b(x[1])+'</span></div>').join("")+
+        '<div class="skills">'+G.skills.map(x=>'<div class="skill"><span class="s">'+b(x.s)+'</span>'+(x.ru?' <span class="ru">· '+esc(x.ru)+'</span>':'')+(x.ex?'<div class="ex">'+b(x.ex)+'</div>':'')+'</div>').join("")+'</div>'+
         (G.sentences&&G.sentences.length?'<details><summary>'+esc(G.sentencesTitle||"Все твои предложения")+'</summary><ul>'+G.sentences.map(x=>'<li>'+b(x)+'</li>').join("")+'</ul></details>':'');
     } else { pn.hidden=!P.progressNote; pn.innerHTML = P.progressNote ? '<h3>'+esc(P.progressTitle||"Что ты уже умеешь")+'</h3><div class="note-body">'+noteHTML(P.progressNote)+'</div>' : ''; }
   }catch(e){}
