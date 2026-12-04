@@ -165,8 +165,13 @@ const FIX = [
   {s:"I don't know how it's really work.", about:"your voice message", re:/\bit really works\b/, bad:/\bit'?s really/, fix:"I don't know how it really works."},
   {s:"With watercolour, it's doesn't work like this.", about:"watercolour", re:/\bit (doesn't|does not) work\b/, bad:/\bit'?s does/, fix:"With watercolour, it doesn't work like this."}
 ];
-const VSTEMS = ["My youngest usually…","My husband sometimes…","In the evening, she…"];
-const VBANK = ["put the kids to bed","fall asleep","stick to a routine","grumpy","spend quality time with","get along with","carve out some me time","go with the flow"];
+const VSTEMS = ["My youngest usually…","On weekends, my husband…","My eldest often…"];
+const VGROUPS = [
+  {t:"School and kids", w:["pick them up","drop them off","help them get ready for school","help them with their homework","go to art classes","go on a field trip","get along with","keep up with","struggle with","stick to a routine","put the kids to bed","fall asleep"]},
+  {t:"Weekends and family time", w:["go out for breakfast","go on a road trip","go cycling","take a selfie","celebrate … with","have a blast + -ing","spend quality time with","go with the flow"]},
+  {t:"Me time and home", w:["carve out some me time","make … from scratch","knit / crochet","take care of","stay on top of"]}
+];
+const VBANK = VGROUPS.flatMap(g=>g.w);
 
 const PAIRS = [
   ["pick them up","from school"],
@@ -291,18 +296,23 @@ function part2(app){
 /* ---------- Part 3: voice message ---------- */
 function part3(app){
   const part=el("section","part");
-  partHead(part,3,"Your family's evenings 🎤");
+  partHead(part,3,"Your family's habits 🎤");
   const v=el("div","card");
-  v.append(el("p",null,"Record a voice message (1–2 minutes) about a normal evening in your family. Who does what? Tell me 3 or more true things."));
+  v.append(el("p",null,"Record a voice message (1–2 minutes) about your family's habits. What does each person usually do? Talk about your daughters, your husband and you. Remember the -s: she goes, he takes."));
   v.append(el("p","muted","Don't read it aloud, just talk. Send it to me in Telegram."));
   const u=el("ul","starters"); VSTEMS.forEach(x=>u.append(el("li",null,x))); v.append(u);
-  const box=el("div","box"); box.append(el("b",null,"Words you know · use at least 2, then tap the ones you used"));
-  const ch=el("div","chips");
-  VBANK.forEach(w=>{ const on=S.v.used.includes(w), b=el("button","chip"+(on?" used":""),(on?"✓ ":"")+w); b.type="button";
-    b.style.minHeight="36px"; b.style.fontWeight="500";
-    b.onclick=()=>{ S.v.used = on ? S.v.used.filter(x=>x!==w) : S.v.used.concat(w); render(); };
-    ch.append(b); });
-  box.append(ch); v.append(box);
+  const box=el("div","box"); box.append(el("b",null,"Ideas: phrases you know"));
+  box.append(el("p",null,"You don't have to use them. They're just ideas. If you use some, tap them so I can see."));
+  VGROUPS.forEach(g=>{
+    const gh=el("p",null,g.t); gh.style.cssText="margin-top:8px;font-weight:700"; box.append(gh);
+    const ch=el("div","chips");
+    g.w.forEach(w=>{ const on=S.v.used.includes(w), b=el("button","chip"+(on?" used":""),(on?"✓ ":"")+w); b.type="button";
+      b.style.minHeight="36px"; b.style.fontWeight="500";
+      b.onclick=()=>{ S.v.used = on ? S.v.used.filter(x=>x!==w) : S.v.used.concat(w); render(); };
+      ch.append(b); });
+    box.append(ch);
+  });
+  v.append(box);
   const l=el("label","tick"), cb=el("input"); cb.type="checkbox"; cb.checked=S.v.sent; cb.onchange=()=>{ S.v.sent=cb.checked; save(); };
   l.append(cb, el("span",null,"I sent my voice message")); v.append(l);
   part.append(v);
@@ -403,7 +413,7 @@ function summary(){
   L.push("Task 2 · Fix her -s sentences","Fixed "+S.fx.filter(s=>s.ok).length+" of "+FIX.length+" ("+ff+" on the first try)");
   FIX.forEach((it,i)=>{ const st=S.fx[i]; L.push((st.ok?"✓ ":st.tries.length?"✗ ":"")+(i+1)+". “"+it.s+"” → "+(st.tries.length?"“"+st.tries.join("” → “")+"” ("+tries(st.tries.length)+")":"not answered")); });
   L.push("");
-  L.push("Task 3 · Voice message: her family's evenings", S.v.sent?"✓ She says she sent it":"Not marked as sent", "Words she says she used: "+(S.v.used.length?S.v.used.join(", "):"—"), "");
+  L.push("Task 3 · Voice message: her family's habits (-s)", S.v.sent?"✓ She says she sent it":"Not marked as sent", "Words she says she used: "+(S.v.used.length?S.v.used.join(", "):"—"), "");
   const mw=S.m.wrong.reduce((a,b)=>a+b,0);
   L.push("Task 4 · Match the halves (need / want phrases)", (S.m.done.every(Boolean)?"✓ ":"")+"Matched "+S.m.done.filter(Boolean).length+" of "+PAIRS.length+" · wrong tries: "+mw);
   S.m.log.filter(x=>x[0]==="✗").forEach(x=>L.push(x));
