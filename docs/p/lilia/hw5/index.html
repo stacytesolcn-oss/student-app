@@ -207,7 +207,7 @@ const SORT = [
   {s:"She needs me ___ wait until she falls asleep.", to:true},
   {s:"I don't let them ___ be mean.", to:false}
 ];
-const WSTEMS = ["My daughters need me to…","My husband wants me to…","I want my husband to…"];
+const WSUBJ = ["My daughters","My youngest","My eldest","My husband","I"];
 
 /* ---------- state ---------- */
 const S = {
@@ -376,10 +376,9 @@ function part6(app){
 /* ---------- Part 7: your sentences ---------- */
 function part7(app){
   const part=el("section","part");
-  partHead(part,7,"Your sentences","What do the people in your family need and want you to do? And what do you want them to do? Use the phrases from Part 4. Write 4 sentences or more.");
+  partHead(part,7,"Your sentences","What do the people in your family need or want you to do? And what do you want them to do? Write 4 sentences or more. You can use the phrases from Part 4 or your own ideas.");
   const c=el("div","card");
-  c.append(el("p","muted","Example: My youngest needs me to wait until she falls asleep."));
-  const u=el("ul","starters"); WSTEMS.forEach(x=>u.append(el("li",null,x))); c.append(u);
+  const who=el("div","box"); who.append(el("b",null,"Who? Start with one of these")); const wc=el("div","chips"); WSUBJ.forEach(x=>wc.append(el("span","chip",x))); who.append(wc); c.append(who);
   const box=el("div","box"); box.append(el("b",null,"Phrases"));
   const ch=el("div","chips"); PAIRS.forEach(p=>ch.append(el("span","chip",p[0]+" "+p[1]))); box.append(ch); c.append(box);
   const ta=el("textarea"); ta.rows=6; ta.placeholder="Write here…"; ta.value=S.w.text; ta.oninput=()=>{ S.w.text=ta.value; save(); }; c.append(ta);
