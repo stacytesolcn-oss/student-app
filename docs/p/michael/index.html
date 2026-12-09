@@ -1,4 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.newnote{display:block;font-size:.84rem;font-weight:700;line-height:1.35;margin:.35rem 0 .45rem;text-transform:none;letter-spacing:0}
+.prevpkg{font-size:13px;opacity:.7;margin:0 0 8px}
 </style></head><body>
 
 <title>Michael&#39;s English</title>
@@ -1587,7 +1588,12 @@ function renderProfile(){
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
   const K = P.pack, used = K ? packUsed(K) : 0, left = K ? K.size - used : 0;
   const startDate = K ? new Date(K.start+"T00:00:00Z").toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}) : "";
-  const pkgHtml = K ? '<div class="pkg"><div class="row"><b>'+(K.paid ? 'Оплачен пакет: ' : 'Пакет: ')+K.size+' уроков</b><span>с '+esc(startDate)+'</span></div>'+
+  const ruDate = d => new Date(d+"T00:00:00Z").toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"});
+  const urok = n => n%10===1&&n%100!==11 ? 'урок' : (n%10>=2&&n%10<=4&&(n%100<12||n%100>14)) ? 'урока' : 'уроков';
+  const PV = (P.prevPacks||[]).filter(x=>x && x.paid && x.end).slice(-1)[0];
+  const started = K && Date.parse(K.start+"T00:00:00Z")/DAY <= today();
+  const prevHtml = PV ? '<div class="prevpkg">Предыдущий пакет: '+PV.size+' '+urok(PV.size)+' — оплачен '+esc(ruDate(PV.paid))+', закончился '+esc(ruDate(PV.end))+'</div>' : '';
+  const pkgHtml = K ? prevHtml+'<div class="pkg"><div class="row"><b>'+(K.paid ? 'Оплачен пакет: ' : (PV ? 'Новый пакет: ' : 'Пакет: '))+K.size+' '+urok(K.size)+'</b><span>'+(started ? 'начался ' : 'с ')+esc(startDate)+'</span></div>'+
     '<div class="boxes" role="img" aria-label="'+used+' из '+K.size+' уроков прошло">'+Array.from({length:K.size},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
     (left>0 ? '' : '<span class="note">Все уроки пакета прошли.</span>')+
     (pay ? (daysToPay < 0 ? '<span class="small"><b>Нужно оплатить: '+esc(payDate)+'</b></span>' : daysToPay === 0 ? '<span class="small"><b>Оплата сегодня</b></span>' : '<span class="small">Следующая оплата: '+esc(payDate)+'</span>') : '')+'</div>' : '';

@@ -70,13 +70,13 @@ async function studentFromReq(req: Request) {
   const { kind, value } = parseAuth(req);
   if (kind === "key" && /^[a-f0-9]{20,64}$/.test(value)) {
     const { data } = await db.from("students").select("*").eq("access_key", value).eq("active", true).maybeSingle();
-    return data;
+    return data ? await rolled(data) : data;
   }
   if (kind === "tg") {
     const u = await verifyInitData(value);
     if (!u) return null;
     const { data } = await db.from("students").select("*").eq("tg_user_id", u.id).eq("active", true).maybeSingle();
-    return data;
+    return data ? await rolled(data) : data;
   }
   return null;
 }
@@ -256,6 +256,7 @@ async function teacher(req: Request) {
     db.from("homework").select("id,student_id,title,due,tasks,published,started_at,completed_at,created_at")
       .order("created_at", { ascending: false }).limit(100),
   ]);
+  for (const s of (students || []) as any[]) await rolled(s);
   const ids = (hw || []).map((h: any) => h.id);
   let answers: any[] = [];
   if (ids.length) {
@@ -405,6 +406,33 @@ function startNewPack(P: any, today: string, size?: number) {
   const after = old.start ? lessonDates(P, old.start, (Number(old.size) || 8) + 1)[Number(old.size) || 8] : null;
   P.prevPacks = [...(P.prevPacks || []), old].slice(-6);
   P.pack = { size: n, start: after || today, paid: today, skip: [], add: [] };
+}
+// Dec 9: a PAID package whose lessons are all used rolls over by itself on the first lesson after it:
+// the old one goes to prevPacks (with its last lesson as `end`), a new UNPAID package of the same size starts.
+// Without this the page kept showing the old package as "paid" while the next one was already due.
+function rollPack(P: any, today: string) {
+  let changed = false;
+  for (let i = 0; i < 6; i++) {
+    const K = P.pack;
+    if (!K?.start || !K.paid || P.payAtEnd) break;
+    const size = Number(K.size) || 8;
+    const d = lessonDates(P, K.start, size + 1);
+    if (!d[size] || d[size] > today) break;
+    P.prevPacks = [...(P.prevPacks || []), { ...K, end: d[size - 1] }].slice(-6);
+    P.pack = { size, start: d[size], skip: (K.skip || []).filter((x: string) => x >= d[size]), add: (K.add || []).filter((x: string) => x >= d[size]) };
+    changed = true;
+  }
+  if (changed) withAutoPayment(P);
+  return changed;
+}
+async function rolled(s: any) {
+  if (!s?.profile) return s;
+  const P = { ...s.profile };
+  if (rollPack(P, tzParts(tzOf(s)).date)) {
+    await db.from("students").update({ profile: P }).eq("id", s.id);
+    s.profile = P;
+  }
+  return s;
 }
 
 // ---------- progress summaries ----------
@@ -655,8 +683,11 @@ async function cron(req: Request) {
   const c = await cfg();
   if (!safeEq(req.headers.get("x-cron") || "", c.CRON_SECRET || "")) return send(401, {});
   const { data: students } = await db.from("students").select("*").eq("active", true).not("tg_chat_id", "is", null);
+  const { data: all } = await db.from("students").select("id,tz,profile").eq("active", true);
+  for (const s of (all || []) as any[]) await rolled(s);
   let sent = 0;
   for (const s of (students || []) as any[]) {
+    await rolled(s);
     if ((s.profile || {}).remindersOff) continue;
     const t = tzParts(tzOf(s));
     const st = await loadState(s.id);
