@@ -1563,7 +1563,7 @@ function tzOff(tz){
     return Math.round((Date.UTC(+p.year, p.month-1, +p.day, (+p.hour)%24, +p.minute) - d.getTime())/9e5)/4;
   }catch(e){ return 1; }
 }
-function packUsed(K){
+function packUsed(K, nocap){
   const off = tzOff(PROFILE.tzName), now = Date.now() + (store.off||0)*DAY, skip = new Set(K.skip||[]);
   const ended = (date, time) => { const [hh,mm] = time.split(":").map(Number);
     return Date.parse(date+"T00:00:00Z") + ((hh*60+(mm||0)) - off*60 + (PROFILE.minutes||60))*6e4 <= now; };
@@ -1575,7 +1575,7 @@ function packUsed(K){
     PROFILE.lessons.forEach(l=>{ if((l.from && d < l.from) || (l.until && d > l.until)) return; if(WD.indexOf(l.day)===new Date(t).getUTCDay() && ended(d, l.time)) n++; });
   }
   (K.add||[]).forEach(d=>{ if(d >= K.start) n++; });
-  return Math.min(K.size, n);
+  return nocap ? n : Math.min(K.size, n);
 }
 function renderProfile(){
   const P = PROFILE, les = P.lessons, tz = P.timezone;
@@ -1586,15 +1586,17 @@ function renderProfile(){
   const pay = P.nextPayment;
   const payDate = pay ? new Date(pay+"T00:00:00Z").toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : "";
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
-  const K = P.pack, used = K ? packUsed(K) : 0, left = K ? K.size - used : 0;
+  const K = P.pack, used = K ? packUsed(K, !K.paid) : 0, left = K ? (K.paid ? K.size - used : 1) : 0;
   const startDate = K ? new Date(K.start+"T00:00:00Z").toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"}) : "";
   const ruDate = d => new Date(d+"T00:00:00Z").toLocaleDateString("ru-RU",{day:"numeric",month:"long",timeZone:"UTC"});
   const urok = n => n%10===1&&n%100!==11 ? 'урок' : (n%10>=2&&n%10<=4&&(n%100<12||n%100>14)) ? 'урока' : 'уроков';
   const PV = (P.prevPacks||[]).filter(x=>x && x.paid && x.end).slice(-1)[0];
   const started = K && Date.parse(K.start+"T00:00:00Z")/DAY <= today();
   const prevHtml = PV ? '<div class="prevpkg">Предыдущий пакет: '+PV.size+' '+urok(PV.size)+' — оплачен '+esc(ruDate(PV.paid))+', закончился '+esc(ruDate(PV.end))+'</div>' : '';
-  const pkgHtml = K ? prevHtml+'<div class="pkg"><div class="row"><b>'+(K.paid ? 'Оплачен пакет: ' : (PV ? 'Новый пакет: ' : 'Пакет: '))+K.size+' '+urok(K.size)+'</b><span>'+(started ? 'начался ' : 'с ')+esc(startDate)+'</span></div>'+
-    '<div class="boxes" role="img" aria-label="'+used+' из '+K.size+' уроков прошло">'+Array.from({length:K.size},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
+  /* Michael buys a different number of lessons each time: an unpaid package has no size yet → only the lessons taught, ticked */
+  const nBox = K ? (K.paid ? K.size : used) : 0;
+  const pkgHtml = K ? prevHtml+'<div class="pkg"><div class="row"><b>'+(K.paid ? 'Оплачен пакет: '+K.size+' '+urok(K.size) : (PV ? 'Новый пакет' : 'Пакет'))+'</b><span>'+(started ? 'начался ' : 'с ')+esc(startDate)+'</span></div>'+
+    '<div class="boxes" role="img" aria-label="'+used+(K.paid ? ' из '+K.size : '')+' уроков прошло">'+Array.from({length:nBox},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
     (left>0 ? '' : '<span class="note">Все уроки пакета прошли.</span>')+
     (pay ? (daysToPay < 0 ? '<span class="small"><b>Нужно оплатить: '+esc(payDate)+'</b></span>' : daysToPay === 0 ? '<span class="small"><b>Оплата сегодня</b></span>' : '<span class="small">Следующая оплата: '+esc(payDate)+'</span>') : '')+'</div>' : '';
   const payBtn = P.stripe && ((K && left <= 0) || (pay && daysToPay <= 7)) ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener" style="justify-self:start">Оплатить</a>' : '';
