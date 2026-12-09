@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>From tech to yoga… and back</title>
+<title>Guess the article</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Raleway:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
@@ -135,8 +135,8 @@ label.chk input{width:22px;height:22px;accent-color:#643A24}
 <div class="wrap">
   <a class="back" href="../" data-hw-back>← My English</a>
   <header>
-    <h1>From tech to yoga… and back</h1>
-    <p>A real blog post · 6 steps · about 35 minutes. You can stop and come back: your answers save.</p>
+    <h1>Guess the article</h1>
+    <p>A real article from Substack · 6 steps · about 35 minutes. You can stop and come back: your answers save.</p>
   </header>
   <div class="progress" id="prog"></div>
   <main id="app"></main>
@@ -176,17 +176,19 @@ const GUESSES = [
 const REAL = [3, 4];
 
 const SUMS = [
-  "She left tech, opened her own yoga studio in Tenerife and now teaches full-time. She says everyone in tech should do the same.",
-  "After her yoga teacher training, she wanted to leave tech for good. But she never built a teaching career, and later she went back to tech. Now she thinks the real problem was too much sitting, so she builds movement into her workday.",
-  "She hated her yoga teacher training, so she stopped doing yoga and went back to tech. Now she works at a desk all day and is happy."
+  "She realised she didn't really hate tech: she hated sitting at a desk all day. So she went back to tech, and now she builds movement into her workday.",
+  "She learned that it's very hard to make a living as a yoga teacher, so it's better to keep yoga as a hobby and stay in a stable job.",
+  "She left tech mainly to escape something she was tired of, without a clear goal. She learned that running away from something doesn't keep you motivated: you need something to run towards.",
+  "She says a yoga teacher training is the best way to recover from burnout, even if you never become a teacher."
 ];
-const SUM_OK = 1;
-
+const SUM_OK = 2, SUM_NEAR = 0;
 const STEPS = 6;
 const S = {
   step: 0,
   gaps: GAPS.map(g => ({ val: g.map(() => ""), tries: [], ok: false })),
+  about: "",
   headline: "",
+  vo: { s1: false, s2: false },
   anyone: "",
   guesses: [],
   sum: { tries: [], ok: false },
@@ -207,6 +209,12 @@ function area(val, ph, on){
   const t = $("textarea"); t.value = val; t.placeholder = ph || "Write here";
   t.oninput = () => { on(t.value); upd(); HW.save(); }; return t;
 }
+function voiceToggle(app, key, onToggle){
+  const l = $("label", "chk"), c = $("input"); c.type = "checkbox"; c.checked = !!S.vo[key];
+  c.onchange = () => { S.vo[key] = c.checked; render(); };
+  l.append(c, document.createTextNode("I'd rather send a voice message in Telegram")); app.append(l);
+  return !!S.vo[key];
+}
 let NEXT = null, CAN = () => true;
 function upd(){ if (NEXT) NEXT.disabled = !CAN(); }
 function nav(app, can){
@@ -222,9 +230,10 @@ function nav(app, can){
 
 /* ---------- Step 1: clues ---------- */
 function stepClues(app){
-  app.append(card(1, "Guess the article",
-    "These four sentences are about a real blog post. Each one uses a phrase from our first lesson. Type the missing letters: the first and last letter of each word are already there.",
-    "Then guess what the article is about and write a title for it."));
+  app.append(card(1, "Four clues",
+    "This homework is based on a real article from Substack, written by a teacher.",
+    "Below are four sentences from the article. I rewrote them with phrases from our first lesson. Fill in the missing letters: the first and last letter of each word are already there.",
+    "Then guess: what is the article about, and what could its title be?"));
   CLUES.forEach((c, i) => {
     const st = S.gaps[i], box = $("div", "item"), sent = $("div", "sent");
     let k = 0;
@@ -260,20 +269,30 @@ function stepClues(app){
     app.append(box);
   });
   const done = S.gaps.every(g => g.ok || g.tries.length >= 2);
-  const l = $("label", "lab", "What do you think the article is about? Write a title for it."); l.hidden = !done;
-  const t = area(S.headline, "My title: …", v => S.headline = v); t.hidden = !done;
-  app.append(l, t);
-  nav(app, () => done && S.headline.trim().length > 2);
+  if (done) {
+    const g = $("div", "item");
+    g.append($("label", "lab", "What do you think the article is about? (1–2 sentences)"));
+    const voice = (() => { const tmp = $("div"); const v = voiceToggle(tmp, "s1"); return [v, tmp]; })();
+    if (!voice[0]) g.append(area(S.about, "I think it's about…", v => S.about = v),
+      $("label", "lab", "Guess the title"), area(S.headline, "My title: …", v => S.headline = v));
+    else g.append($("p", "clue", "Record a short voice message in Telegram: what do you think the article is about, and what could its title be? Don't read it aloud, just talk."));
+    g.append(voice[1]); app.append(g);
+  }
+  nav(app, () => done && (S.vo.s1 || (S.about.trim().length > 2 && S.headline.trim().length > 2)));
 }
 
 /* ---------- Step 2: real title ---------- */
 function stepTitle(app){
   app.append(card(2, "The real title", "Here is the real title. How close was yours?"));
   const t = $("div", "title", "“I quit a job in tech to become a yoga teacher”"); app.append(t);
-  if (S.headline.trim()) app.append($("p", "clue", "Your title: " + S.headline.trim()));
-  app.append($("label", "lab", "Do you know anyone who did something like this? What happened? (1–3 sentences)"),
-    area(S.anyone, "Yes, a friend of mine… / No, but…", v => S.anyone = v));
-  nav(app, () => S.anyone.trim().length > 2);
+  if (S.headline.trim() && !S.vo.s1) app.append($("p", "clue", "Your title: " + S.headline.trim()));
+  const g = $("div", "item");
+  g.append($("label", "lab", "Do you know anyone who did something like this? What happened? (1–3 sentences)"));
+  const tmp = $("div"), v = voiceToggle(tmp, "s2");
+  if (!v) g.append(area(S.anyone, "Yes, a friend of mine… / No, but…", x => S.anyone = x));
+  else g.append($("p", "clue", "Record a short voice message in Telegram about it. Don't read it aloud, just talk."));
+  g.append(tmp); app.append(g);
+  nav(app, () => S.vo.s2 || S.anyone.trim().length > 2);
 }
 
 /* ---------- Step 3: the twist ---------- */
@@ -302,7 +321,7 @@ function stepRead(app){
   const tip = $("div", "tip"); tip.append($("b", null, "A few informal words in the text:"));
   const ul = $("ul"); ["ofc = of course", "cause = because", "180 my life = change my life completely"].forEach(x => ul.append($("li", null, x)));
   tip.append(ul); app.append(tip);
-  app.append($("label", "lab", "Which summary is correct?"));
+  app.append($("label", "lab", "Which summary shows her main idea?"));
   const st = S.sum, locked = st.ok || st.tries.length >= 2;
   SUMS.forEach((s, i) => {
     const tried = st.tries.includes(i), b = $("button", "opt"); b.type = "button";
@@ -315,7 +334,8 @@ function stepRead(app){
   });
   if (st.tries.length) {
     const f = $("div", "fb " + (st.ok ? "ok" : "bad"));
-    f.textContent = st.ok ? "✓ Yes, that's it." : locked ? "The correct one is in green. Have a look at Part 2 again." : "Not quite. Try another one.";
+    const last = st.tries[st.tries.length - 1];
+    f.textContent = st.ok ? "✓ Yes, that's her main idea." : last === SUM_NEAR && !locked ? "This is in the article, but it isn't her main point. What does she say at the very end? Try again." : locked ? "Her main idea is in green. Have a look at the end of the article again." : "Not quite. Try another one.";
     app.append(f);
   }
   if (locked) {
@@ -372,13 +392,15 @@ function summary(){
   let ok1 = 0;
   S.gaps.forEach((g, i) => { if (g.ok && g.tries.length === 1) ok1++;
     L.push((i + 1) + ". " + GAPS[i].join(" … ") + " → " + (g.ok ? "✓" : g.tries.length ? "✗" : "—") + " " + (g.tries.length ? g.tries.join(" → ") + " (" + g.tries.length + (g.tries.length === 1 ? " try)" : " tries)") : "not answered")); });
-  L.push("Right first time: " + ok1 + " of " + CLUES.length, "Her title: " + (S.headline.trim() || "—"));
-  L.push("", "Task 2 · The real title", "Anyone like this? " + (S.anyone.trim() || "—"));
+  L.push("Right first time: " + ok1 + " of " + CLUES.length);
+  if (S.vo.s1) L.push("🎙 About the article + title: voice message (check Telegram)");
+  else L.push("What it's about: " + (S.about.trim() || "—"), "Her title: " + (S.headline.trim() || "—"));
+  L.push("", "Task 2 · The real title", "Anyone like this? " + (S.vo.s2 ? "🎙 voice message (check Telegram)" : (S.anyone.trim() || "—")));
   L.push("", "Task 3 · Why didn't it work? (her guesses)");
   S.guesses.forEach(i => L.push((REAL.includes(i) ? "✓ " : "✗ ") + GUESSES[i]));
   if (!S.guesses.length) L.push("—");
   L.push("", "Task 4 · Summary");
-  L.push(S.sum.tries.length ? (S.sum.ok ? "✓" : "✗") + " tried: " + S.sum.tries.map(i => "summary " + (i + 1) + (i === SUM_OK ? " (correct)" : "")).join(" → ") : "—");
+  L.push(S.sum.tries.length ? (S.sum.ok ? "✓" : "✗") + " tried: " + S.sum.tries.map(i => "summary " + (i + 1) + (i === SUM_OK ? " (correct)" : i === SUM_NEAR ? " (in the text, not the main idea)" : "")).join(" → ") : "—");
   L.push("", "Task 5 · Original sentences she found");
   S.orig.forEach((o, i) => L.push((i + 1) + ". " + (o.trim() || "—")));
   L.push("", "Task 6 · Voice message", S.voice ? "✓ She says she sent it (check Telegram)" : "✗ Not ticked yet");
@@ -386,12 +408,12 @@ function summary(){
 }
 
 HW.start({
-  id: "hw1", title: "From tech to yoga… and back",
+  id: "hw1", title: "Guess the article",
   get: () => S,
   set: z => {
     if (!z) return;
     if (Array.isArray(z.gaps) && z.gaps.length === CLUES.length && z.gaps.every((g, i) => g && Array.isArray(g.val) && g.val.length === GAPS[i].length)) S.gaps = z.gaps;
-    S.headline = String(z.headline || ""); S.anyone = String(z.anyone || "");
+    S.headline = String(z.headline || ""); S.about = String(z.about || ""); S.vo = { s1: !!(z.vo && z.vo.s1), s2: !!(z.vo && z.vo.s2) }; S.anyone = String(z.anyone || "");
     if (Array.isArray(z.guesses)) S.guesses = z.guesses.filter(i => i >= 0 && i < GUESSES.length).slice(0, 2);
     if (z.sum && Array.isArray(z.sum.tries)) S.sum = { tries: z.sum.tries, ok: !!z.sum.ok };
     if (Array.isArray(z.orig) && z.orig.length === CLUES.length) S.orig = z.orig.map(String);
