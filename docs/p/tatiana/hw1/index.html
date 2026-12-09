@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>From tech to yoga… and back</title>
+<style>
+:root{
+  --bg:#F6F1E7; --card:#FCFAF5; --ink:#231815; --muted:#6E5C52; --line:#E3D9C8;
+  --brown:#643A24; --on-brown:#F6F1E7; --butter:#F4DC96; --butter-soft:#FAF0CF;
+  --sand:#CCBB9F; --sand-soft:#EDE4D4; --pink:#F1DEDA;
+  --ok:#2F6B3A; --ok-soft:#DCEBD8; --bad:#8A2A1E; --bad-soft:#F6DDD8;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 80px}
+a.back{color:var(--brown);font-weight:600;text-decoration:none}
+header h1{font:700 26px/1.15 Georgia,"Times New Roman",serif;margin:10px 0 2px}
+header p{margin:0;color:var(--muted);font-size:14px}
+.progress{display:flex;gap:6px;margin:14px 0 16px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.on{background:var(--brown)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h2{font:700 21px/1.2 Georgia,serif;margin:2px 0 6px}
+.card p{margin:0 0 6px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.sent{line-height:2.6;font-size:17px}
+.gap{display:inline-block;vertical-align:middle}
+.gap input{font:500 16px inherit;font-family:inherit;width:var(--w);min-width:5ch;padding:5px 6px;border:2px solid var(--sand);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.gap input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gap input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-size:14px;margin-top:4px}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.btn{font:700 16px/1 inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 18px;min-height:46px;background:var(--brown);color:var(--on-brown);cursor:pointer}
+.btn.small{min-height:40px;padding:9px 14px;font-size:15px;margin-top:6px}
+.btn.ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+.btn[disabled]{opacity:.45}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.title{font:700 22px/1.25 Georgia,serif;background:var(--butter-soft);border-radius:14px;padding:14px 16px;margin:6px 0 10px}
+.title small{display:block;font:400 16px/1.4 Georgia,serif;font-style:italic;margin-top:6px}
+label.lab{display:block;font-weight:600;margin:12px 0 6px}
+textarea{width:100%;min-height:72px;font:16px/1.4 inherit;font-family:inherit;padding:10px;border:2px solid var(--sand);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;touch-action:manipulation}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--sand);margin-top:1px}
+.opt.sel{border-color:var(--brown);background:var(--butter-soft)}
+.opt.sel .dot{background:var(--brown);border-color:var(--brown)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt[disabled]{cursor:default}
+.tip{background:var(--sand-soft);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.read{display:block;text-align:center;text-decoration:none;margin:4px 0 12px}
+.check{border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:15px}
+.check.ok{background:var(--ok-soft)} .check.no{background:var(--sand-soft)}
+.clue{font-size:15px;color:var(--muted);margin:0 0 6px}
+.voice{background:var(--pink);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.voice p{margin:0 0 6px}
+.stems p{margin:0;font-weight:600}
+.stems p+p{margin-top:8px}
+label.chk{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;margin:10px 0}
+label.chk input{width:22px;height:22px}
+.hw-sent{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:12px;padding:12px 14px}
+.btn.primary{width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../" data-hw-back>← My English</a>
+  <header>
+    <h1>From tech to yoga… and back</h1>
+    <p>A real blog post · 6 steps · about 35 minutes. You can stop and come back: your answers save.</p>
+  </header>
+  <div class="progress" id="prog"></div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+{
+const URL_ART = "https://anastasiavlk.substack.com/p/i-quit-a-job-in-tech-to-become-a";
+
+/* Step 1 clues: our own sentences about the article, with phrases from our first lesson. [word] = a gap. */
+const CLUES = [
+  "She was [sick] and [tired] of her tech job. In the end, she couldn't even open a laptop.",
+  "At her yoga teacher training in Tenerife, she [fell] in [love] [with] the women she met and with the idea of helping people directly.",
+  "She filmed a whole yoga course but never edited or posted it. All that work was a [waste] of [time].",
+  "A few years later, she [gave] tech [another] [try], and to her surprise, she actually liked it."
+];
+const CLUE_FULL = CLUES.map(c => c.replace(/\[(.+?)\]/g, "$1"));
+const GAPS = CLUES.map(c => [...c.matchAll(/\[(.+?)\]/g)].map(m => m[1]));
+
+const GUESSES = [
+  "She ran out of money.",
+  "She missed her old job and her colleagues.",
+  "She didn't really like teaching yoga.",
+  "She only knew what she didn't want, not what she wanted.",
+  "She imagined the yoga-teacher life as perfect and never checked the day-to-day reality.",
+  "She got injured."
+];
+const REAL = [3, 4];
+
+const SUMS = [
+  "She left tech, opened her own yoga studio in Tenerife and now teaches full-time. She says everyone in tech should do the same.",
+  "After her yoga teacher training, she wanted to leave tech for good. But she never built a teaching career, and later she went back to tech. Now she thinks the real problem was too much sitting, so she builds movement into her workday.",
+  "She hated her yoga teacher training, so she stopped doing yoga and went back to tech. Now she works at a desk all day and is happy."
+];
+const SUM_OK = 1;
+
+const STEPS = 6;
+const S = {
+  step: 0,
+  gaps: GAPS.map(g => ({ val: g.map(() => ""), tries: [], ok: false })),
+  headline: "",
+  anyone: "",
+  guesses: [],
+  sum: { tries: [], ok: false },
+  orig: CLUES.map(() => ""),
+  voice: false
+};
+
+const $ = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const hint = w => w.length <= 2 ? w : w[0] + " " + "_ ".repeat(w.length - 2) + w[w.length - 1];
+const norm = s => String(s || "").trim().toLowerCase().replace(/[’]/g, "'");
+
+function card(n, title, ...ps){
+  const c = $("div", "card"); c.append($("div", "n", "Step " + n + " of " + STEPS), $("h2", null, title));
+  ps.forEach(p => c.append($("p", null, p))); return c;
+}
+function area(val, ph, on){
+  const t = $("textarea"); t.value = val; t.placeholder = ph || "Write here";
+  t.oninput = () => { on(t.value); upd(); HW.save(); }; return t;
+}
+let NEXT = null, CAN = () => true;
+function upd(){ if (NEXT) NEXT.disabled = !CAN(); }
+function nav(app, can){
+  CAN = can;
+  const n = $("div", "nav");
+  const b = $("button", "btn ghost", "← Back"); b.type = "button"; b.hidden = S.step === 0;
+  b.onclick = () => { S.step--; render(); scrollTo(0, 0); };
+  const f = $("button", "btn", "Next →"); f.type = "button"; NEXT = f; f.disabled = !can();
+  f.onclick = () => { S.step++; render(); scrollTo(0, 0); };
+  n.append(b); if (S.step < STEPS - 1) n.append(f); app.append(n);
+}
+
+/* ---------- Step 1: clues ---------- */
+function stepClues(app){
+  app.append(card(1, "Guess the article",
+    "These four sentences are about a real blog post. Each one uses a phrase from our first lesson. Type the missing words: you can see the first and last letter.",
+    "Then guess what the article is about and write a title for it."));
+  CLUES.forEach((c, i) => {
+    const st = S.gaps[i], box = $("div", "item"), sent = $("div", "sent");
+    let k = 0;
+    c.split(/(\[.+?\])/).forEach(part => {
+      const m = part.match(/^\[(.+)\]$/);
+      if (!m) { sent.append(document.createTextNode(part)); return; }
+      const j = k++, w = m[1], g = $("span", "gap"), inp = $("input");
+      inp.style.setProperty("--w", (w.length + 3) + "ch"); inp.placeholder = hint(w);
+      inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
+      inp.value = st.ok ? w : st.val[j]; inp.disabled = st.ok || st.tries.length >= 2;
+      if (st.ok) inp.className = "ok"; else if (st.tries.length) inp.className = norm(st.val[j]) === w.toLowerCase() ? "ok" : "bad";
+      inp.oninput = () => { st.val[j] = inp.value; HW.save(); };
+      g.append(inp); sent.append(g);
+    });
+    box.append(sent);
+    if (!st.ok && st.tries.length < 2) {
+      const b = $("button", "btn small", "Check"); b.type = "button";
+      b.onclick = () => {
+        if (st.val.some(v => !v.trim())) return;
+        st.tries.push(st.val.map(v => v.trim()).join(" / "));
+        st.ok = st.val.every((v, j) => norm(v) === GAPS[i][j].toLowerCase());
+        render();
+      };
+      box.append(b);
+    }
+    if (st.tries.length) {
+      const f = $("div", "fb " + (st.ok ? "ok" : "bad"));
+      f.textContent = st.ok ? "✓ Yes!" : st.tries.length < 2 ? "Not quite. Check the red word and try again." : "The answer: " + GAPS[i].join(" … ") + ". It's on your word cards.";
+      box.append(f);
+    }
+    app.append(box);
+  });
+  const done = S.gaps.every(g => g.ok || g.tries.length >= 2);
+  const l = $("label", "lab", "What do you think the article is about? Write a title for it."); l.hidden = !done;
+  const t = area(S.headline, "My title: …", v => S.headline = v); t.hidden = !done;
+  app.append(l, t);
+  nav(app, () => done && S.headline.trim().length > 2);
+}
+
+/* ---------- Step 2: real title ---------- */
+function stepTitle(app){
+  app.append(card(2, "The real title", "Here is the real title. How close was yours?"));
+  const t = $("div", "title", "“I quit a job in tech to become a yoga teacher”"); app.append(t);
+  if (S.headline.trim()) app.append($("p", "clue", "Your title: " + S.headline.trim()));
+  app.append($("label", "lab", "Do you know anyone who did something like this? What happened? (1–3 sentences)"),
+    area(S.anyone, "Yes, a friend of mine… / No, but…", v => S.anyone = v));
+  nav(app, () => S.anyone.trim().length > 2);
+}
+
+/* ---------- Step 3: the twist ---------- */
+function stepTwist(app){
+  app.append(card(3, "The twist", "Now read the subtitle."));
+  const t = $("div", "title", "“I quit a job in tech to become a yoga teacher”"); t.append($("small", null, "“It didn't work. Here's what I learned about running away.”"));
+  app.append(t, $("label", "lab", "Why do you think it didn't work? Choose two."));
+  GUESSES.forEach((g, i) => {
+    const b = $("button", "opt" + (S.guesses.includes(i) ? " sel" : "")); b.type = "button";
+    b.append($("span", "dot"), $("span", null, g));
+    b.onclick = () => {
+      const k = S.guesses.indexOf(i);
+      if (k >= 0) S.guesses.splice(k, 1); else { S.guesses.push(i); if (S.guesses.length > 2) S.guesses.shift(); }
+      render();
+    };
+    app.append(b);
+  });
+  app.append($("p", "clue", "There's no right or wrong yet. You'll check after reading."));
+  nav(app, () => S.guesses.length === 2);
+}
+
+/* ---------- Step 4: read + summary + check guesses ---------- */
+function stepRead(app){
+  app.append(card(4, "Read the article", "Read the whole article. It has two parts: the plan, and what really happened. Part 2 starts with “Here's what surprised me, though.”"));
+  const a = $("a", "btn read", "Open the article ↗"); a.href = URL_ART; a.target = "_blank"; a.rel = "noopener"; app.append(a);
+  const tip = $("div", "tip"); tip.append($("b", null, "A few informal words in the text:"));
+  const ul = $("ul"); ["ofc = of course", "cause = because", "180 my life = change my life completely"].forEach(x => ul.append($("li", null, x)));
+  tip.append(ul); app.append(tip);
+  app.append($("label", "lab", "Which summary is correct?"));
+  const st = S.sum, locked = st.ok || st.tries.length >= 2;
+  SUMS.forEach((s, i) => {
+    const tried = st.tries.includes(i), b = $("button", "opt"); b.type = "button";
+    if (tried) b.classList.add(i === SUM_OK ? "ok" : "bad");
+    else if (locked && i === SUM_OK) b.classList.add("ok");
+    b.disabled = locked || tried;
+    b.append($("span", "dot"), $("span", null, s));
+    b.onclick = () => { st.tries.push(i); st.ok = i === SUM_OK; render(); };
+    app.append(b);
+  });
+  if (st.tries.length) {
+    const f = $("div", "fb " + (st.ok ? "ok" : "bad"));
+    f.textContent = st.ok ? "✓ Yes, that's it." : locked ? "The correct one is in green. Have a look at Part 2 again." : "Not quite. Try another one.";
+    app.append(f);
+  }
+  if (locked) {
+    app.append($("label", "lab", "Your guesses from step 3: were you right?"));
+    S.guesses.forEach(i => app.append($("div", "check " + (REAL.includes(i) ? "ok" : "no"), (REAL.includes(i) ? "✓ " : "✗ ") + GUESSES[i])));
+    const miss = REAL.filter(i => !S.guesses.includes(i));
+    if (miss.length) { app.append($("p", "clue", "The real reasons in the article:")); miss.forEach(i => app.append($("div", "check ok", "→ " + GUESSES[i]))); }
+  }
+  nav(app, () => locked);
+}
+
+/* ---------- Step 5: find the originals ---------- */
+function stepOrig(app){
+  app.append(card(5, "Find the original sentences",
+    "Remember the four sentences from step 1? The author says the same things in her own words. Find each one in the article and paste it here.",
+    "Tip: tap and hold on the text in the article to copy it."));
+  CLUE_FULL.forEach((c, i) => {
+    const box = $("div", "item");
+    box.append($("p", "clue", (i + 1) + ". " + c), area(S.orig[i], "Paste the sentence from the article", v => S.orig[i] = v));
+    app.append(box);
+  });
+  nav(app, () => S.orig.filter(o => o.trim()).length >= 3);
+}
+
+/* ---------- Step 6: voice message ---------- */
+function stepVoice(app){
+  app.append(card(6, "Your opinion",
+    "The author's main idea: if you only run away from something, it doesn't work. Build towards something you really want."));
+  const v = $("div", "voice");
+  v.append($("p", null, "Do you agree? Send me a voice message in Telegram (1–1.5 minutes). Don't read it aloud: just talk, like in our lesson."));
+  app.append(v);
+  const s = $("div", "card stems"); ["I agree / don't agree with the author because…", "If I were her, I'd…", "My story is similar / different because…"].forEach(x => s.append($("p", null, x)));
+  app.append(s);
+  app.append($("p", "clue", "If you can, use some of our phrases: sick and tired of, gave it another try, fell in love with, a waste of time."));
+  const l = $("label", "chk"), c = $("input"); c.type = "checkbox"; c.checked = S.voice;
+  c.onchange = () => { S.voice = c.checked; render(); };
+  l.append(c, document.createTextNode("I've sent my voice message")); app.append(l);
+  app.append(HW.sendBlock({ lang: "en" }));
+  nav(app, () => false);
+}
+
+function render(){
+  if (S.step < 0 || S.step >= STEPS) S.step = 0;
+  const p = document.getElementById("prog"); p.innerHTML = "";
+  for (let i = 0; i < STEPS; i++) p.append($("span", i <= S.step ? "on" : ""));
+  const app = document.getElementById("app"); app.innerHTML = "";
+  [stepClues, stepTitle, stepTwist, stepRead, stepOrig, stepVoice][S.step](app);
+  HW.save();
+}
+
+function summary(){
+  const L = ["Task 1 · Clues with our phrases"];
+  let ok1 = 0;
+  S.gaps.forEach((g, i) => { if (g.ok && g.tries.length === 1) ok1++;
+    L.push((i + 1) + ". " + GAPS[i].join(" … ") + " → " + (g.ok ? "✓" : g.tries.length ? "✗" : "—") + " " + (g.tries.length ? g.tries.join(" → ") + " (" + g.tries.length + (g.tries.length === 1 ? " try)" : " tries)") : "not answered")); });
+  L.push("Right first time: " + ok1 + " of " + CLUES.length, "Her title: " + (S.headline.trim() || "—"));
+  L.push("", "Task 2 · The real title", "Anyone like this? " + (S.anyone.trim() || "—"));
+  L.push("", "Task 3 · Why didn't it work? (her guesses)");
+  S.guesses.forEach(i => L.push((REAL.includes(i) ? "✓ " : "✗ ") + GUESSES[i]));
+  if (!S.guesses.length) L.push("—");
+  L.push("", "Task 4 · Summary");
+  L.push(S.sum.tries.length ? (S.sum.ok ? "✓" : "✗") + " tried: " + S.sum.tries.map(i => "summary " + (i + 1) + (i === SUM_OK ? " (correct)" : "")).join(" → ") : "—");
+  L.push("", "Task 5 · Original sentences she found");
+  S.orig.forEach((o, i) => L.push((i + 1) + ". " + (o.trim() || "—")));
+  L.push("", "Task 6 · Voice message", S.voice ? "✓ She says she sent it (check Telegram)" : "✗ Not ticked yet");
+  return L.join("\n");
+}
+
+HW.start({
+  id: "hw1", title: "From tech to yoga… and back",
+  get: () => S,
+  set: z => {
+    if (!z) return;
+    if (Array.isArray(z.gaps) && z.gaps.length === CLUES.length && z.gaps.every((g, i) => g && Array.isArray(g.val) && g.val.length === GAPS[i].length)) S.gaps = z.gaps;
+    S.headline = String(z.headline || ""); S.anyone = String(z.anyone || "");
+    if (Array.isArray(z.guesses)) S.guesses = z.guesses.filter(i => i >= 0 && i < GUESSES.length).slice(0, 2);
+    if (z.sum && Array.isArray(z.sum.tries)) S.sum = { tries: z.sum.tries, ok: !!z.sum.ok };
+    if (Array.isArray(z.orig) && z.orig.length === CLUES.length) S.orig = z.orig.map(String);
+    S.voice = !!z.voice; S.step = Number(z.step) || 0;
+  },
+  summary, render
+});
+}
+</script>
+</body>
+</html>
