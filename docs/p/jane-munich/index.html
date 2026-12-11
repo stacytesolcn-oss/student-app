@@ -1125,9 +1125,15 @@ let early = new Set();
    Daily cards: New words due for a repeat → up to 12 first-time New words a day → older due reviews.
    Older cards she has never seen wait until the New words deck is empty. */
 const GRAD_DAYS = 3, NEW_PER_DAY = 12;
+/* Dec 11, 2026: Jane has gone through the Dec 4 new words. New words box/deck off; daily cards are a random mix
+   (due repeats + unseen cards, shuffled the same way all day). Set both back to false to turn the deck on again. */
+const NEW_DECK_OFF = true, MIX_CARDS = true;
+function dayShuffle(a){ a = a.slice(); let x = (today()*2654435761) >>> 0;
+  const r = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function markGood(w){ const s = store.s[w]; if(!s) return; if(s.gl !== today()){ s.gd = (s.gd||0) + 1; s.gl = today(); } }
 const learned = w => { const s = st(w); return !!(s && (s.gd||0) >= GRAD_DAYS); };
-const inNewDeck = w => !!(META[w] && META[w].added) && !learned(w);
+const inNewDeck = w => !NEW_DECK_OFF && !!(META[w] && META[w].added) && !learned(w);
 const newDeckWords = () => ALL.filter(inNewDeck);
 const topicDecks = () => { const nd = new Set(newDeckWords()); return TOPICS.map(t => Object.assign({}, t, {words: t.words.filter(w => !nd.has(w))})).filter(t => t.words.length); };
 function todayQueue(){
@@ -1156,6 +1162,7 @@ function renderNewBox(){
    Pages without any `added` dates fall back to their old FIRST / NEW_FIRST / PROFILE.newFirst list. */
 const NEW_WINDOW = 14;
 function newBatch(){
+  if(NEW_DECK_OFF) return [];
   const now = Date.now();
   const dated = ALL.filter(w => { const a = META[w] && META[w].added; return a && (now - Date.parse(a)) < NEW_WINDOW*DAY; });
   if(ALL.some(w => META[w] && META[w].added)) return dated;
@@ -1190,9 +1197,10 @@ function newNote(){
 }
 function _todayQueueBase(){
   const room = Math.max(0, DAILY_CAP - doneToday());
-  const due = ALL.filter(isDue).sort((a,b)=>st(a).due - st(b).due);
-  const fresh = [...new Set(TOPICS.flatMap(t=>t.words).concat(ALL))].filter(isNew);
-  const firstNew = NEW_FIRST.filter(w=>CARDS[w] && isNew(w));
+  let due = ALL.filter(isDue).sort((a,b)=>st(a).due - st(b).due);
+  let fresh = [...new Set(TOPICS.flatMap(t=>t.words).concat(ALL))].filter(isNew);
+  if(MIX_CARDS){ due = dayShuffle(due); fresh = dayShuffle(fresh); }
+  const firstNew = MIX_CARDS ? [] : NEW_FIRST.filter(w=>CARDS[w] && isNew(w));
   let q = [...new Set(firstNew.concat(due, fresh))].slice(0, room);
   const want = Math.min(room, Math.max(0, DAILY_MIN - doneToday()));
   early = new Set();
@@ -1231,6 +1239,7 @@ function sentence(s){
 function renderFW(){
   const el = $("fw"); if(!el) return;
   $("ujPill").hidden = true;
+  el.innerHTML = ""; return; /* Dec 11: no task this week (Barcelona + winter break) */
   el.innerHTML = '<div class="fwq"><p class="fwh">Do you notice anything?</p>'+
     '<p>Three sentences from our lesson about Ginger:</p>'+
     '<ul><li>I just call him, he come to me and sit.</li><li>He understand what I ask him to do.</li><li>Sometimes I see that he struggle in his mind.</li></ul>'+
