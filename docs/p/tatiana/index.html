@@ -257,6 +257,16 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .letter .sig{font-family:var(--hand);font-size:1.7rem;line-height:1;justify-self:end;color:var(--brown)}
 
 /* Miso & Nori */
+.pkg{display:grid;gap:8px}
+.pkg .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pkg .row b{font-weight:600}
+.pkg .row span{font-size:.84rem;color:var(--muted);white-space:nowrap}
+.boxes{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:330px}
+.boxes i{aspect-ratio:1;border-radius:6px;border:1.5px solid var(--sand);display:grid;place-items:center;color:var(--on-brown)}
+.boxes i svg{width:72%;height:72%}
+.boxes i.on{background:var(--brown);border-color:var(--brown)}
+.pkg .small{font-size:.8rem;color:var(--muted)}
+.paybar.pkgbar{display:grid}
 .crew{position:relative;height:124px;margin:0 -20px -44px;overflow:hidden;transform:translateY(-28px)}
 .crew .g{position:absolute}
 .crew .g.left{left:0;bottom:0;width:120px;height:124px}
@@ -973,6 +983,20 @@ function tzOff(tz){
     return Math.round((Date.UTC(+p.year, p.month-1, +p.day, (+p.hour)%24, +p.minute) - d.getTime())/9e5)/4;
   }catch(e){ return 1; }
 }
+function packUsed(K){
+  const off = tzOff(PROFILE.tzName), now = Date.now() + (store.off||0)*DAY, skip = new Set(K.skip||[]);
+  const ended = (date, time) => { const [hh,mm] = time.split(":").map(Number);
+    return Date.parse(date+"T00:00:00Z") + ((hh*60+(mm||0)) - off*60 + (PROFILE.minutes||60))*6e4 <= now; };
+  const iso = t => new Date(t).toISOString().slice(0,10);
+  let n = 0;
+  for(let t = Date.parse(K.start+"T00:00:00Z"); t <= now + DAY; t += DAY){
+    const d = iso(t);
+    if(skip.has(d)) continue;
+    PROFILE.lessons.forEach(l=>{ if((l.from && d < l.from) || (l.until && d > l.until)) return; if(WD.indexOf(l.day)===new Date(t).getUTCDay() && ended(d, l.time)) n++; });
+  }
+  (K.add||[]).forEach(d=>{ if(d >= K.start) n++; });
+  return Math.min(K.size, n);
+}
 function renderProfile(){
   const P = PROFILE, les = P.lessons, tz = P.timezone;
   const nl = les.length ? nextLesson(les, tzOff(P.tzName)) : null;
@@ -982,19 +1006,30 @@ function renderProfile(){
   const pay = P.nextPayment;
   const payDate = pay ? new Date(pay+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : "";
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
-  $("payBar").hidden = !pay || daysToPay > 7;
-  $("payBar").innerHTML = pay ? '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>'+
-    (daysToPay < 0 ? '<span class="t"><b>Payment due: '+esc(payDate)+'</b><span>Please pay before our next lesson</span></span>' : '<span class="t"><b>Next payment: '+esc(payDate)+'</b><span>Your monthly lesson package</span></span>')+
-    (P.stripe ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay</a>' : '') : '';
+  const K = P.pack, used = K ? packUsed(K) : 0, left = K ? K.size - used : 0;
+  const startDate = K ? new Date(K.start+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"}) : "";
+  const pkgHtml = K ? '<div class="pkg"><div class="row"><b>'+(K.paid ? 'Paid package: ' : 'Package: ')+K.size+' lessons</b><span>from '+esc(startDate)+'</span></div>'+
+    '<div class="boxes" role="img" aria-label="'+used+' of '+K.size+' lessons done">'+Array.from({length:K.size},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
+    (left>0 ? '' : '<span class="note">All lessons in this package are done.</span>')+
+    (pay ? '<span class="small">Next payment: '+esc(payDate)+'</span>' : '')+'</div>' : '';
+  const payBtn = P.stripe && ((K && left <= 0) || (pay && daysToPay <= 7)) ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener" style="justify-self:start">Pay</a>' : '';
+  if(K){
+    $("payBar").hidden = false; $("payBar").classList.add("pkgbar"); $("payBar").innerHTML = pkgHtml + payBtn;
+  } else {
+    $("payBar").hidden = !pay || daysToPay > 7;
+    $("payBar").innerHTML = pay ? '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>'+
+      (daysToPay < 0 ? '<span class="t"><b>Payment due: '+esc(payDate)+'</b><span>Please pay before our next lesson</span></span>' : '<span class="t"><b>Next payment: '+esc(payDate)+'</b><span>Your next lesson package</span></span>')+
+      (P.stripe ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay</a>' : '') : '';
+  }
   document.querySelector(".focus").hidden = !P.note;
   $("noteText").textContent = P.note; $("notePh").hidden = true;
   renderWeek();
   renderHomework();
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
   $("miroLink").href = P.miro || "#"; $("miroPh").hidden = true;
-  $("planPay").hidden = !pay && !P.stripe;
-  $("planPay").innerHTML = '<div class="top"><span class="eyebrow">'+(pay ? (daysToPay < 0 ? 'Payment due' : 'Next payment') : 'Payment')+'</span></div>'+
-    (pay ? '<div class="when">'+esc(payDate)+'</div>' : '')+'<p class="note">Lessons are paid as a monthly package.</p>'+
+  $("planPay").hidden = !K && !pay && !P.stripe;
+  $("planPay").innerHTML = '<div class="top"><span class="eyebrow">'+(K ? 'My lesson package' : pay ? (daysToPay < 0 ? 'Payment due' : 'Next payment') : 'Payment')+'</span></div>'+
+    (K ? pkgHtml : (pay ? '<div class="when">'+esc(payDate)+'</div>' : '')+'<p class="note">Lessons are paid as a package.</p>')+
     (P.stripe ? '<a class="btn" href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay online</a>' : '');
   $("termPrice").textContent = P.price; $("termMin").textContent = P.minutes || 60;
   document.querySelector(".panel.goals").hidden = !P.goals;
