@@ -175,7 +175,8 @@
   const tries = n => n + (n===1?" try":" tries");
   const locked = () => HW.preview || HW.submitted;
   const mask = w => { const L=w.replace(/[^a-z']/gi,""); if(L.length<=2) return L; let m=L[0]; for(let i=1;i<L.length-1;i++) m+= L[i]==="'"?"'":"_"; return m+L[L.length-1]; };
-  const maskKeys = c => c.replace(/^I /,"").split(" ").map(k=>mask(k).split("").join(" ")).join("   ");
+  const SMALL = ["a","the","my","me","with","was","wasn't","off","it","do","i"];
+  const maskKeys = c => c.replace(/^I /,"").split(" ").map(k=>SMALL.indexOf(k.toLowerCase())>-1 ? k : mask(k).split("").join(" ")).join("   ");
   let sel = null; /* selected card in the timeline (not saved) */
 
   function go(n){ S.step=n; sel=null; render(); window.scrollTo(0,0); }
