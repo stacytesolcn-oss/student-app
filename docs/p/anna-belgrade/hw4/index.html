@@ -137,9 +137,9 @@
      plain:"I was angry with myself.", keys:["felt","frustrated"], rx:/\bfrustrated\b/, base:/\bfeeled\b/, st:4},
     {p:2, c:"I wasn't happy with my performance", q:"Did you like how you danced?",
      plain:"I didn't like how I danced.", keys:["happy","performance"], rx:/\b(wasn't|was not) happy with my performance\b/, st:4},
-    {p:2, c:"I could do better", q:"Why weren't you happy? What did you know?",
+    {p:2, c:"I knew I could do better", q:"Why weren't you happy?",
      plain:"I can dance better than that, I know it.", keys:["could","do","better"], rx:/\bcould do better\b/, st:4},
-    {p:2, c:"the judges gave me high marks", q:"What did the judges do?",
+    {p:2, c:"gave me high marks", s:"The judges gave me high marks.", q:"What did the judges do?",
      plain:"The judges gave me good points.", keys:["high","marks"], rx:/\bhigh marks\b/, st:5},
     {p:2, c:"I won first place", q:"What was the result?",
      plain:"I was number one!", keys:["won","first","place"], rx:/\bwon (the )?first place\b/, base:/\bwin (the )?first place\b/, st:5},
@@ -147,7 +147,7 @@
      plain:"I was shocked. It was a big surprise.", keys:["couldn't","believe"], rx:/\b(couldn't|could not) believe it\b/, base:/\b(can't|cannot|can not) believe it\b/, st:5}
   ];
   /* Sentences for the timeline: the chunk as a full sentence. */
-  const SENT = C.map(x=>{ const s=x.c.charAt(0).toUpperCase()+x.c.slice(1); return x.c==="I could do better"?"I knew I could do better.":s+"."; });
+  const SENT = C.map(x=>{ const s=x.c.charAt(0).toUpperCase()+x.c.slice(1); return x.s||s+"."; });
   const STAGES = ["Before the show","At the beginning","In the middle of my routine","Near the end","After the show","The result"];
   /* Middle of the routine, in her order: outfit → blank → mistake → breath → together → kept going */
   const MID = [3,4,5,6,7,8];
