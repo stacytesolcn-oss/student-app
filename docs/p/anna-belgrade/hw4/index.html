@@ -110,46 +110,46 @@
   /* One fixed chunk set for every task. part 1 = before and during, part 2 = during, after and the result. */
   const C = [
     {p:1, c:"I was a bit nervous", q:"How did you feel before the show?",
-     plain:"Before the show, I was a little scared.", keys:["bit","nervous"], rx:/\bbit nervous\b/, st:0},
+     plain:"Before the show, I was a little scared.", rx:/\bbit nervous\b/, st:0},
     {p:1, c:"I took the stage", q:"When it was your turn, what did you do?",
-     plain:"I walked out in front of the judges and the audience.", keys:["took","stage"], rx:/\btook the stage\b/, base:/\btake the stage\b/, st:1},
+     plain:"I walked out in front of the judges and the audience.", rx:/\btook the stage\b/, base:/\btake the stage\b/, st:1},
     {p:1, c:"I performed my routine", q:"What did you show the judges?",
-     plain:"I showed my dance to the judges.", keys:["performed","routine"], rx:/\bperformed (my|the) (dance )?routine\b/, base:/\bperform (my|the) (dance )?routine\b/, st:1},
+     plain:"I showed my dance to the judges.", rx:/\bperformed (my|the) (dance )?routine\b/, base:/\bperform (my|the) (dance )?routine\b/, st:1},
     {p:1, c:"I adjusted my outfit", q:"What did you do with your costume?",
-     plain:"In the middle, I fixed my costume.", keys:["adjusted","outfit"], rx:/\badjusted (my|the) outfit\b/, base:/\badjust (my|the) outfit\b/, st:2},
+     plain:"In the middle, I fixed my costume.", rx:/\badjusted (my|the) outfit\b/, base:/\badjust (my|the) outfit\b/, st:2},
     {p:1, c:"my mind went blank", q:"What happened in your head? You couldn't think.",
-     plain:"I forgot everything. I couldn't think.", keys:["mind","went","blank"], rx:/\bmind went blank\b/, base:/\bmind (goes|go) blank\b/, st:2},
+     plain:"I forgot everything. I couldn't think.", rx:/\bmind went blank\b/, base:/\bmind (goes|go) blank\b/, st:2},
     {p:1, c:"I made a mistake", q:"Did you do every move right?",
-     plain:"I did something wrong.", keys:["made","mistake"], rx:/\bmade\b.{0,14}\bmistakes?\b/, base:/\bmake\b.{0,14}\bmistakes?\b/, st:2},
+     plain:"I did something wrong.", rx:/\bmade\b.{0,14}\bmistakes?\b/, base:/\bmake\b.{0,14}\bmistakes?\b/, st:2},
     {p:1, c:"I took a deep breath", q:"What did you do to feel calm?",
-     plain:"I breathed in slowly.", keys:["took","deep","breath"], rx:/\btook a deep breath\b/, base:/\btake a deep breath\b/, st:2},
+     plain:"I breathed in slowly.", rx:/\btook a deep breath\b/, base:/\btake a deep breath\b/, st:2},
     {p:1, c:"I pulled myself together", q:"You felt bad. How did you start again?",
-     plain:"I stopped feeling bad and got calm again.", keys:["pulled","myself","together"], rx:/\bpulled myself together\b/, base:/\bpull myself together\b/, st:2},
-    {p:2, c:"I kept going", q:"Did you stop dancing?",
-     plain:"I didn't stop. I continued dancing.", keys:["kept","going"], rx:/\bkept (going|dancing)\b/, base:/\bkeep (going|dancing)\b/, st:2, st2:3},
+     plain:"I stopped feeling bad and got calm again.", rx:/\bpulled myself together\b/, base:/\bpull myself together\b/, st:2},
+    {p:2, c:"I kept dancing", q:"After your mistake, did you stop?",
+     plain:"I didn't stop. I continued.", rx:/\bkept (dancing|going)\b/, base:/\bkeep (going|dancing)\b/, st:2, st2:3},
     {p:2, c:"the pole was sticky", q:"What was wrong with the pole?",
-     plain:"It was like there was honey on the pole.", keys:["pole","sticky"], rx:/\bsticky\b/, st:3},
+     plain:"It was like there was honey on the pole.", rx:/\bsticky\b/, st:3},
     {p:2, c:"my hand slipped", q:"What happened to your hand?",
-     plain:"My hand moved down the pole, and I didn't want that.", keys:["hand","slipped"], rx:/\bslipped\b/, base:/\b(slept|sliped|slipt|sliped|slip|slips|sleeped|sliced)\b/, st:3},
+     plain:"My hand moved down the pole, and I didn't want that.", rx:/\bslipped\b/, base:/\b(slept|sliped|slipt|sliped|slip|slips|sleeped|sliced)\b/, st:3},
     {p:2, c:"I got off the stage", q:"Where did you go after the show?",
-     plain:"I left the stage.", keys:["got","off"], rx:/\bgot off the stage\b/, base:/\bget off the stage\b/, st:4},
+     plain:"I left the stage.", rx:/\bgot off the stage\b/, base:/\bget off the stage\b/, st:4},
     {p:2, c:"I felt frustrated", q:"How did you feel after the show?",
-     plain:"I was angry with myself.", keys:["felt","frustrated"], rx:/\bfrustrated\b/, base:/\bfeeled\b/, st:4},
+     plain:"I was upset and a bit angry, because I couldn't dance the way I wanted.", rx:/\bfrustrated\b/, base:/\bfeeled\b/, st:4},
     {p:2, c:"I wasn't happy with my performance", q:"Did you like how you danced?",
-     plain:"I didn't like how I danced.", keys:["happy","performance"], rx:/\b(wasn't|was not) happy with my performance\b/, st:4},
+     plain:"I didn't like how I danced.", rx:/\b(wasn't|was not) happy with my performance\b/, st:4},
     {p:2, c:"I knew I could do better", q:"Why weren't you happy?",
-     plain:"I can dance better than that, I know it.", keys:["could","do","better"], rx:/\bcould do better\b/, st:4},
+     plain:"I can dance better than that, I know it.", rx:/\bcould do better\b/, st:4},
     {p:2, c:"gave me high marks", s:"The judges gave me high marks.", q:"What did the judges do?",
-     plain:"The judges gave me good points.", keys:["high","marks"], rx:/\bhigh marks\b/, st:5},
+     plain:"The judges gave me good points.", rx:/\bhigh marks\b/, st:5},
     {p:2, c:"I won first place", q:"What was the result?",
-     plain:"I was number one!", keys:["won","first","place"], rx:/\bwon (the )?first place\b/, base:/\bwin (the )?first place\b/, st:5},
+     plain:"I was number one!", rx:/\bwon (the )?first place\b/, base:/\bwin (the )?first place\b/, st:5},
     {p:2, c:"I couldn't believe it", q:"How did you feel about the result?",
-     plain:"I was shocked. It was a big surprise.", keys:["couldn't","believe"], rx:/\b(couldn't|could not) believe it\b/, base:/\b(can't|cannot|can not) believe it\b/, st:5}
+     plain:"I was shocked. It was a big surprise.", rx:/\b(couldn't|could not) believe it\b/, base:/\b(can't|cannot|can not) believe it\b/, st:5}
   ];
   /* Sentences for the timeline: the chunk as a full sentence. */
   const SENT = C.map(x=>{ const s=x.c.charAt(0).toUpperCase()+x.c.slice(1); return x.s||s+"."; });
   const STAGES = ["Before the show","At the beginning","In the middle of my routine","Near the end","After the show","The result"];
-  /* Middle of the routine, in her order: outfit → blank → mistake → breath → together → kept going */
+  /* Middle of the routine, in her order: outfit → blank → mistake → breath → together → kept dancing */
   const MID = [3,4,5,6,7,8];
   const MID_POOL = [6,3,8,5,7,4];
   /* Fixed shuffled order of options and timeline cards (never changes between visits) */
@@ -175,7 +175,7 @@
   const tries = n => n + (n===1?" try":" tries");
   const locked = () => HW.preview || HW.submitted;
   const mask = w => { const L=w.replace(/[^a-z']/gi,""); if(L.length<=2) return L; let m=L[0]; for(let i=1;i<L.length-1;i++) m+= L[i]==="'"?"'":"_"; return m+L[L.length-1]; };
-  const maskKeys = ks => ks.map(k=>mask(k).split("").join(" ")).join("   ");
+  const maskKeys = c => c.replace(/^I /,"").split(" ").map(k=>mask(k).split("").join(" ")).join("   ");
   let sel = null; /* selected card in the timeline (not saved) */
 
   function go(n){ S.step=n; sel=null; render(); window.scrollTo(0,0); }
@@ -227,7 +227,7 @@
     ids.forEach((i,k)=>{
       const st=S.p[i]; const it=C[i]; const q=el("div","q");
       q.append(el("div","prompt",`<span class="num">${k+1}.</span>${esc(it.plain)}`));
-      q.append(el("div","key","( "+esc(maskKeys(it.keys))+" )"));
+      q.append(el("div","key","( "+esc(maskKeys(it.c))+" )"));
       const inp=el("input"); inp.type="text"; inp.value=st.val; inp.autocapitalize="sentences"; inp.autocomplete="off"; inp.spellcheck=false;
       inp.placeholder="Write the sentence again"; inp.style.marginTop="8px";
       inp.disabled=st.done||locked(); if(st.done) inp.className = st.ok?"correct":"wrong";
