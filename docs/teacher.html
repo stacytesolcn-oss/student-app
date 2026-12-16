@@ -111,8 +111,9 @@ function hwList(s, sm){
   var P = s.profile || {}, saved = {}, ticked = ((sm || {}).hwTicked) || {};
   ((sm || {}).hw || []).forEach(function(w){ saved[w.id] = w; });
   var out = (P.homework || []).map(function(h){ var w = saved[h.id]; delete saved[h.id];
-    return {id: h.id, title: h.title, due: h.due, url: h.url, w: w, done: !!h.done || !!(w && w.submitted) || !!ticked[h.id], old: !!h.done && !w}; });
-  Object.keys(saved).forEach(function(id){ out.push({id: id, title: saved[id].title, w: saved[id], done: saved[id].submitted}); });
+    return {id: h.id, title: h.title, due: h.due, url: h.url, w: w, done: !!h.done || !!(w && w.submitted) || !!ticked[h.id], old: !!h.done || !!h.archived}; });
+  // saved answers for a page that is no longer on the student's page: earlier homework, no answers shown
+  Object.keys(saved).forEach(function(id){ out.push({id: id, title: saved[id].title, w: saved[id], done: saved[id].submitted, old: true}); });
   return out;
 }
 function hwState(x){ return x.w && x.w.submitted ? "finished" : x.w ? "progress" : x.done ? "done" : "open"; }
