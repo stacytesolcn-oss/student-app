@@ -912,7 +912,7 @@ const PROFILE = {
   tzName: "Europe/Belgrade",
   zoom: "https://us06web.zoom.us/s/87151684891?pwd=BvaxftGzVrwrtCz3LLiZNmYlTwraDi.1#success",
   nextPayment: "",
-  package: "9-lesson package",
+  package: "5-lesson package",
   pack: {size: 9, start: "2026-11-02", paid: "2026-11-02", skip: ["2026-11-13"], add: []},
   stripe: "https://buy.stripe.com/fZu00i1PAaqy0aV2JJeUU0i",
   payNote: "",
@@ -1163,6 +1163,19 @@ function renderProfile(){
   $("planPay").innerHTML = '<div class="top"><span class="eyebrow">'+(pay ? (daysToPay < 0 ? 'Payment due' : 'Next payment') : 'Payment')+'</span></div>'+
     (pay ? '<div class="when">'+esc(payDate)+(P.payNote ? ' '+esc(P.payNote) : '')+'</div>' : '')+'<p class="note">'+esc(P.payMsg || "Lessons are paid as a monthly package.")+'</p>'+
     (P.stripe ? '<a class="btn" href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay online</a>' : '');
+  /* Unpaid package: still show its lessons as boxes to tick (Dec 2026, Stacy). */
+  if(PK && PK.lessons.length){
+    $("planPay").hidden = false;
+    const offU = tzOff(P.tzName), nowU = Date.now();
+    const doneU = l => nowU >= Date.parse(l.d+"T"+l.t+":00Z") - offU*36e5 + 60*6e4;
+    const nU = PK.lessons.filter(doneU).length, totU = PK.lessons.length;
+    $("planPay").innerHTML += '<div class="when" style="margin-top:14px">'+esc(PK.name)+'</div>'+
+      '<p class="note">'+totU+' lessons · '+nU+' done, '+(totU-nU)+' to go</p>'+
+      '<div class="pkdots" role="list">'+PK.lessons.map(l=>{
+        const dt = new Date(l.d+"T00:00:00Z"), lab = dt.toLocaleDateString("en-GB",{day:"numeric",timeZone:"UTC"}), wd = dt.toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"});
+        return '<span role="listitem" class="pkd'+(doneU(l)?' on':'')+'" aria-label="'+esc(wd+' '+lab)+(doneU(l)?', done':'')+'"><b>'+esc(lab)+'</b><i>'+esc(wd)+'</i></span>';
+      }).join("")+'</div>';
+  }
   }
   $("termPrice").textContent = P.price; $("termMin").textContent = P.minutes || 60;
   document.querySelector(".panel.goals").hidden = !P.goals;
