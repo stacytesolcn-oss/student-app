@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your championship story</title>
+<style>
+  :root{
+    --bg:#f4f1ec; --card:#fff; --ink:#1f1d1a; --muted:#6b665e; --line:#e4ded4;
+    --accent:#d9572b; --ok:#1d8a4e; --ok-soft:#e2f4ea;
+    --bad:#c23b3b; --bad-soft:#fbe4e4; --blue:#2f5fa7; --blue-soft:#e6eefa;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 14px 80px}
+  header h1{font-size:22px;margin:4px 0 2px}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .progress{display:flex;gap:6px;margin:16px 0 18px}
+  .progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+  .progress span.on{background:var(--accent)}
+  .task-head{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line)}
+  .task-head .n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+  .task-head h2{font-size:19px;margin:2px 0 6px}
+  .task-head p{margin:0;color:var(--muted);font-size:15px}
+  .sub{font-weight:700;margin:18px 0 8px;font-size:16px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .q .prompt{font-weight:600;margin-bottom:10px}
+  .num{color:var(--muted);font-weight:500;margin-right:4px}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts.row{flex-direction:row;flex-wrap:wrap}
+  .opt{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
+  .opts.row .opt{flex:1;text-align:center;min-width:64px}
+  .opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.picked{border-color:var(--blue);background:var(--blue-soft)}
+  .opt:disabled{cursor:default}
+  .fb{font-size:14px;margin-top:8px}
+  .fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+  .hint{font-family:ui-monospace,Menlo,monospace;color:var(--blue);font-size:15px;letter-spacing:.06em;background:var(--blue-soft);border-radius:6px;padding:2px 6px;display:inline-block;margin:4px 0 8px}
+  input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:44px}
+  textarea{min-height:110px;resize:vertical}
+  input.correct{border-color:var(--ok);background:var(--ok-soft)}
+  input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .btn{appearance:none;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+  .btn.small{padding:8px 14px;min-height:40px;font-size:15px}
+  .btn.main{background:var(--accent);color:#fff;width:100%;margin-top:8px}
+  .btn.sec{background:var(--blue-soft);color:var(--blue)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .rowb{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .nav .btn{flex:1}
+  .photo{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin:0 0 10px}
+  .photo.small{max-height:220px;object-fit:contain;background:#f7f5f1}
+  .ask{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:600}
+  .built{min-height:48px;border:1.5px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tiles{display:flex;flex-wrap:wrap;gap:6px}
+  .tile{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px}
+  .tile.in{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+  /* sort */
+  .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;min-height:44px}
+  .tile.sel{outline:3px solid var(--accent)}
+  .tile.okp{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .tile.badp{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+  .cols{display:flex;flex-direction:column;gap:10px}
+  .col{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+  .col h3{margin:0 0 6px;font-size:15px}
+  .col .items{display:flex;flex-wrap:wrap;gap:6px;min-height:40px}
+  .col.target{border-color:var(--accent);cursor:pointer}
+  .stems{background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;margin-bottom:8px}
+  .stems div{margin:2px 0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{appearance:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+  .check{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-weight:600}
+  .check input{width:24px;height:24px}
+  .done-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .done-card h2{margin:4px 0 8px}
+  .back-link{display:inline-block;color:var(--muted);text-decoration:none;font-size:15px;padding:6px 0;min-height:44px}
+  .hw-sent{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:10px;padding:12px 14px;margin-top:10px}
+  .stage{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+  .stage.target{border-color:var(--accent);cursor:pointer;background:#fff8f4}
+  .stage h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+  .stage .items{display:flex;flex-direction:column;gap:6px}
+  .sent{appearance:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:15px;text-align:left;cursor:pointer;color:var(--ink);min-height:44px}
+  .sent.sel{outline:3px solid var(--accent)}
+  .sent.okp{background:var(--ok-soft);border-color:var(--ok)}
+  .sent.badp{background:var(--bad-soft);border-color:var(--bad)}
+  .sent.in{background:var(--blue-soft);border-color:var(--blue)}
+  .pool2{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .key{font-family:ui-monospace,Menlo,monospace;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 8px;display:inline-block;margin-top:6px;font-size:15px;letter-spacing:.08em;white-space:pre-wrap}
+  .model{background:#faf8f4;border-left:4px solid var(--ok);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}
+  .hl{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../" data-hw-back class="back-link">← My English</a>
+  <header>
+    <h1>Your championship story</h1>
+    <p>Homework · 4 tasks · about 25 minutes · your answers save as you go</p>
+  </header>
+  <div class="progress" id="progress"></div>
+  <main id="app"></main>
+</div>
+<script src="../../../kit/hw.js"></script>
+<script>
+(function(){
+  /* ================= CONTENT (all from Anna's lesson, 14 Dec 2026) ================= */
+  /* One fixed chunk set for every task. part 1 = before and during, part 2 = during, after and the result. */
+  const C = [
+    {p:1, c:"I was a bit nervous", q:"How did you feel before the show?",
+     plain:"Before the show, I was a little scared.", keys:["bit","nervous"], rx:/\bbit nervous\b/, st:0},
+    {p:1, c:"I took the stage", q:"When it was your turn, what did you do?",
+     plain:"I walked out in front of the judges and the audience.", keys:["took","stage"], rx:/\btook the stage\b/, base:/\btake the stage\b/, st:1},
+    {p:1, c:"I performed my routine", q:"What did you show the judges?",
+     plain:"I showed my dance to the judges.", keys:["performed","routine"], rx:/\bperformed (my|the) (dance )?routine\b/, base:/\bperform (my|the) (dance )?routine\b/, st:1},
+    {p:1, c:"I adjusted my outfit", q:"What did you do with your costume?",
+     plain:"In the middle, I fixed my costume.", keys:["adjusted","outfit"], rx:/\badjusted (my|the) outfit\b/, base:/\badjust (my|the) outfit\b/, st:2},
+    {p:1, c:"my mind went blank", q:"What happened in your head? You couldn't think.",
+     plain:"I forgot everything. I couldn't think.", keys:["mind","went","blank"], rx:/\bmind went blank\b/, base:/\bmind (goes|go) blank\b/, st:2},
+    {p:1, c:"I made a mistake", q:"Did you do every move right?",
+     plain:"I did something wrong.", keys:["made","mistake"], rx:/\bmade\b.{0,14}\bmistakes?\b/, base:/\bmake\b.{0,14}\bmistakes?\b/, st:2},
+    {p:1, c:"I took a deep breath", q:"What did you do to feel calm?",
+     plain:"I breathed in slowly.", keys:["took","deep","breath"], rx:/\btook a deep breath\b/, base:/\btake a deep breath\b/, st:2},
+    {p:1, c:"I pulled myself together", q:"You felt bad. How did you start again?",
+     plain:"I stopped feeling bad and got calm again.", keys:["pulled","myself","together"], rx:/\bpulled myself together\b/, base:/\bpull myself together\b/, st:2},
+    {p:2, c:"I kept going", q:"Did you stop dancing?",
+     plain:"I didn't stop. I continued dancing.", keys:["kept","going"], rx:/\bkept (going|dancing)\b/, base:/\bkeep (going|dancing)\b/, st:2, st2:3},
+    {p:2, c:"the pole was sticky", q:"What was wrong with the pole?",
+     plain:"It was like there was honey on the pole.", keys:["pole","sticky"], rx:/\bsticky\b/, st:3},
+    {p:2, c:"my hand slipped", q:"What happened to your hand?",
+     plain:"My hand moved down the pole, and I didn't want that.", keys:["hand","slipped"], rx:/\bslipped\b/, base:/\b(slept|sliped|slipt|sliped|slip|slips|sleeped|sliced)\b/, st:3},
+    {p:2, c:"I got off the stage", q:"Where did you go after the show?",
+     plain:"I left the stage.", keys:["got","off"], rx:/\bgot off the stage\b/, base:/\bget off the stage\b/, st:4},
+    {p:2, c:"I felt frustrated", q:"How did you feel after the show?",
+     plain:"I was angry with myself.", keys:["felt","frustrated"], rx:/\bfrustrated\b/, base:/\bfeeled\b/, st:4},
+    {p:2, c:"I wasn't happy with my performance", q:"Did you like how you danced?",
+     plain:"I didn't like how I danced.", keys:["happy","performance"], rx:/\b(wasn't|was not) happy with my performance\b/, st:4},
+    {p:2, c:"I could do better", q:"Why weren't you happy? What did you know?",
+     plain:"I can dance better than that, I know it.", keys:["could","do","better"], rx:/\bcould do better\b/, st:4},
+    {p:2, c:"the judges gave me high marks", q:"What did the judges do?",
+     plain:"The judges gave me good points.", keys:["high","marks"], rx:/\bhigh marks\b/, st:5},
+    {p:2, c:"I won first place", q:"What was the result?",
+     plain:"I was number one!", keys:["won","first","place"], rx:/\bwon (the )?first place\b/, base:/\bwin (the )?first place\b/, st:5},
+    {p:2, c:"I couldn't believe it", q:"How did you feel about the result?",
+     plain:"I was shocked. It was a big surprise.", keys:["couldn't","believe"], rx:/\b(couldn't|could not) believe it\b/, base:/\b(can't|cannot|can not) believe it\b/, st:5}
+  ];
+  /* Sentences for the timeline: the chunk as a full sentence. */
+  const SENT = C.map(x=>{ const s=x.c.charAt(0).toUpperCase()+x.c.slice(1); return x.c==="I could do better"?"I knew I could do better.":s+"."; });
+  const STAGES = ["Before the show","At the beginning","In the middle of my routine","Near the end","After the show","The result"];
+  /* Middle of the routine, in her order: outfit → blank → mistake → breath → together → kept going */
+  const MID = [3,4,5,6,7,8];
+  const MID_POOL = [6,3,8,5,7,4];
+  /* Fixed shuffled order of options and timeline cards (never changes between visits) */
+  const SHUF1 = [5,2,7,0,3,6,1,4];
+  const SHUF2 = [12,16,9,14,8,17,11,13,10,15];
+  const POOL_T = [10,2,15,6,0,13,4,17,8,1,12,5,16,9,3,14,7,11];
+
+  const STEPS = ["1a","1b","2a","2b","3","4"];
+
+  const S = {
+    step:0,
+    m: C.map(()=>({tries:[],ok:false,done:false})),
+    p: C.map(()=>({val:"",tries:[],ok:false,done:false})),
+    t: C.map(()=>({at:null,tries:[],ok:false,done:false})),
+    o: {order:[],tries:[],ok:false,done:false},
+    voice:false, used:C.map(()=>false)
+  };
+
+  /* ================= HELPERS ================= */
+  const norm = s => String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”".,!?—–]+/g," ").replace(/\s+/g," ").trim();
+  const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; };
+  const tries = n => n + (n===1?" try":" tries");
+  const locked = () => HW.preview || HW.submitted;
+  const mask = w => { const L=w.replace(/[^a-z']/gi,""); if(L.length<=2) return L; let m=L[0]; for(let i=1;i<L.length-1;i++) m+= L[i]==="'"?"'":"_"; return m+L[L.length-1]; };
+  const maskKeys = ks => ks.map(k=>mask(k).split("").join(" ")).join("   ");
+  let sel = null; /* selected card in the timeline (not saved) */
+
+  function go(n){ S.step=n; sel=null; render(); window.scrollTo(0,0); }
+  function nav(app){
+    const n=el("div","nav");
+    if(S.step>0){ const b=el("button","btn ghost","← Back"); b.onclick=()=>go(S.step-1); n.append(b); }
+    const f=el("button","btn main", S.step<STEPS.length-1 ? "Next →" : "Finish →"); f.onclick=()=>go(S.step+1); n.append(f);
+    app.append(n);
+  }
+  function hwHead(app, n, ttl, text){
+    app.append(el("div","task-head",`<div class="n">Task ${n}</div><h2>${ttl}</h2><p>${text}</p>`));
+  }
+
+  /* ================= TASK 1 · Questions → phrases ================= */
+  function t1(app, part){
+    const ids = C.map((_,i)=>i).filter(i=>C[i].p===part);
+    const shuf = part===1 ? SHUF1 : SHUF2;
+    hwHead(app, part===1?"1 · Part 1":"1 · Part 2", "Questions about your show",
+      part===1 ? "Remember your championship? Read each question and tap the phrase that answers it. Each phrase goes with one question."
+               : "The same thing with new phrases: read each question and tap the phrase that answers it.");
+    ids.forEach((i,k)=>{
+      const st=S.m[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${k+1}.</span>${esc(C[i].q)}`));
+      if(st.done){
+        const fb=el("div","fb "+(st.ok?"ok":"no"), (st.ok?"✓ ":"✗ The answer: ")+`<b>${esc(C[i].c)}</b>`);
+        q.append(fb);
+      } else {
+        const taken = ids.filter(j=>j!==i && S.m[j].done);
+        const opts=el("div","opts");
+        shuf.filter(j=>taken.indexOf(j)<0).forEach(j=>{
+          const b=el("button","opt"); b.textContent=C[j].c;
+          if(st.tries.indexOf(j)>-1){ b.disabled=true; b.classList.add("wrong"); }
+          b.onclick=()=>{ if(locked()||st.done) return; st.tries.push(j);
+            if(j===i){ st.ok=true; st.done=true; } else if(st.tries.length>=2){ st.done=true; } render(); };
+          opts.append(b);
+        });
+        q.append(opts);
+        if(st.tries.length){ q.append(el("div","fb no","Not this one. Read the question again and try once more.")); }
+      }
+      app.append(q);
+    });
+  }
+
+  /* ================= TASK 2 · Say it with the phrases ================= */
+  function t2(app, part){
+    const ids = C.map((_,i)=>i).filter(i=>C[i].p===part);
+    hwHead(app, part===1?"2 · Part 1":"2 · Part 2", "Say it with our phrases",
+      "Here is your story in simple words. Rewrite each sentence with a phrase from Task 1. The words in brackets help you: you see only the <b>first and the last letter</b>. Try to remember them, don't look back at Task 1!");
+    ids.forEach((i,k)=>{
+      const st=S.p[i]; const it=C[i]; const q=el("div","q");
+      q.append(el("div","prompt",`<span class="num">${k+1}.</span>${esc(it.plain)}`));
+      q.append(el("div","key","( "+esc(maskKeys(it.keys))+" )"));
+      const inp=el("input"); inp.type="text"; inp.value=st.val; inp.autocapitalize="sentences"; inp.autocomplete="off"; inp.spellcheck=false;
+      inp.placeholder="Write the sentence again"; inp.style.marginTop="8px";
+      inp.disabled=st.done||locked(); if(st.done) inp.className = st.ok?"correct":"wrong";
+      inp.oninput=()=>{ st.val=inp.value; HW.save(); };
+      q.append(inp);
+      if(!st.done){
+        const b=el("button","btn sec small","Check"); b.style.marginTop="8px";
+        b.onclick=()=>{ if(locked()) return; const v=st.val.trim(); if(!v) return; st.tries.push(v);
+          if(it.rx.test(norm(v))){ st.ok=true; st.done=true; } else if(st.tries.length>=2){ st.done=true; } render(); };
+        q.append(b);
+        if(st.tries.length){
+          const last=norm(st.tries[st.tries.length-1]);
+          let msg="Not quite. Look at the letters in brackets and try once more.";
+          if(i===10 && it.base.test(last)) msg = /slept|sleeped/.test(last) ? "Careful: slept is the past of sleep. Here we need the past of slip, with double p." : "Almost! The past of slip has a double p: slip → slipp…";
+          else if(it.base && it.base.test(last)) msg="Good phrase! But it happened at the championship, so use the past.";
+          q.append(el("div","fb no",msg));
+        }
+      } else {
+        q.append(el("div","fb "+(st.ok?"ok":"no"), st.ok?"✓ Great!":"✗ Here is one way to say it:"));
+        if(!st.ok) q.append(el("div","model",esc(SENT[i])));
+        if(i===10) q.append(el("div","fb","Remember: slip → sli<b>pp</b>ed (not slept: that's sleep)."));
+      }
+      app.append(q);
+    });
+  }
+
+  /* ================= TASK 3 · Timeline ================= */
+  function t3(app){
+    hwHead(app,3,"Your timeline","Put your story in order. Tap a sentence, then tap the part of the show where it happened.");
+    const pool=POOL_T.filter(i=>S.t[i].at===null);
+    if(pool.length){
+      const box=el("div","pool2");
+      pool.forEach(i=>{
+        const b=el("button","sent"+(sel===i?" sel":"")); b.textContent=SENT[i];
+        if(S.t[i].tries.length) b.classList.add("badp");
+        b.onclick=()=>{ if(locked()) return; sel = sel===i ? null : i; render(); };
+        box.append(b);
+      });
+      app.append(box);
+      if(S.t.some(x=>x.tries.length&&x.at===null)) app.append(el("div","fb no","A red sentence goes in a different part. Try once more."));
+    }
+    STAGES.forEach((nm,s)=>{
+      const d=el("div","stage"+(sel!==null?" target":""));
+      d.append(el("h3",null,esc(nm)));
+      const items=el("div","items");
+      C.forEach((_,i)=>{ const t=S.t[i]; if(t.at===s){ const c=el("div","sent "+(t.ok?"okp":"badp"),(t.ok?"✓ ":"✗ ")+esc(SENT[i])); items.append(c);} });
+      d.append(items);
+      d.onclick=()=>{ if(sel===null||locked()) return; const i=sel, t=S.t[i]; sel=null;
+        const good = s===C[i].st || s===C[i].st2;
+        t.tries.push(STAGES[s]);
+        if(good){ t.at=s; t.ok=true; t.done=true; }
+        else if(t.tries.length>=2){ t.at=C[i].st; t.done=true; }
+        render(); };
+      app.append(d);
+    });
+
+    /* Middle of the routine in order, after all cards are placed */
+    if(S.t.every(x=>x.done)){
+      const q=el("div","q");
+      q.append(el("div","prompt","Now zoom in on the middle of your routine. What happened first, second, third…? Tap the sentences in order."));
+      const o=S.o;
+      const built=el("div","pool2");
+      o.order.forEach((i,k)=>{ const b=el("button","sent in",(k+1)+". "+esc(SENT[i]));
+        if(o.done) b.className="sent "+(o.ok?"okp":"badp");
+        b.onclick=()=>{ if(o.done||locked()) return; o.order.splice(k,1); render(); }; built.append(b); });
+      if(!o.done){
+        q.append(el("div","sub","Your order"));
+        q.append(built.childNodes.length?built:el("p",null,"<i>Tap the first thing that happened.</i>"));
+        const left=MID_POOL.filter(i=>o.order.indexOf(i)<0);
+        const pl=el("div","pool2");
+        left.forEach(i=>{ const b=el("button","sent"); b.textContent=SENT[i]; b.onclick=()=>{ if(locked()) return; o.order.push(i); render(); }; pl.append(b); });
+        if(left.length){ q.append(el("div","sub","Sentences")); q.append(pl); }
+        if(o.order.length===MID.length){
+          const b=el("button","btn sec small","Check the order");
+          b.onclick=()=>{ if(locked()) return; o.tries.push(o.order.slice()); const ok=o.order.every((x,k)=>x===MID[k]);
+            if(ok){ o.ok=true; o.done=true; } else if(o.tries.length>=2){ o.done=true; o.order=MID.slice(); } render(); };
+          q.append(b);
+        }
+        if(o.tries.length) q.append(el("div","fb no","Not quite. Think about the music, your costume and then your mind. Tap a sentence to take it out."));
+      } else {
+        q.append(built);
+        q.append(el("div","fb "+(o.ok?"ok":"no"), o.ok?"✓ That's your story!":"✗ Here is the order from your story."));
+      }
+      app.append(q);
+    }
+  }
+
+  /* ================= TASK 4 · Voice message ================= */
+  function t4(app){
+    hwHead(app,4,"Tell me your story","Now tell me the whole story of your show in a voice message.");
+    const q=el("div","q");
+    q.append(el("p",null,"Look at your timeline in Task 3 first. Then record a <b>voice message</b> in Telegram (1–2 minutes). <b>Don't read aloud</b>: just talk, like you are telling a friend."));
+    q.append(el("div","stems","<div>When I took the stage, I…</div><div>In the middle of my routine, …</div><div>In the end, …</div>"));
+    const c=el("label","check"); const cb=el("input"); cb.type="checkbox"; cb.checked=S.voice; cb.disabled=locked();
+    cb.onchange=()=>{ S.voice=cb.checked; HW.save(); }; c.append(cb, document.createTextNode("I sent my voice message")); q.append(c);
+    app.append(q);
+    const u=el("div","q"); u.append(el("div","prompt","Listen to your message. Which phrases did you use? Tap them."));
+    const chips=el("div","chips");
+    C.forEach((x,i)=>{ const b=el("button","opt"+(S.used[i]?" picked":"")); b.style.minHeight="40px"; b.style.padding="6px 10px"; b.textContent=x.c;
+      b.onclick=()=>{ if(locked()) return; S.used[i]=!S.used[i]; render(); }; chips.append(b); });
+    u.append(chips); app.append(u);
+  }
+
+  function finish(app){
+    const d=el("div","done-card","<h2>Well done, Anna! 🎉</h2><p>Check that you sent your voice message in Telegram. Then tap the button and I'll see your answers.</p>");
+    d.append(HW.sendBlock({lang:"en"}));
+    app.append(d);
+    const n=el("div","nav"); const b=el("button","btn ghost","← Back"); b.onclick=()=>go(STEPS.length-1); n.append(b); app.append(n);
+  }
+
+  const TASKS=[a=>t1(a,1),a=>t1(a,2),a=>t2(a,1),a=>t2(a,2),t3,t4];
+  function render(){
+    if(S.step<0||S.step>TASKS.length) S.step=0;
+    const pr=document.getElementById("progress"); pr.innerHTML="";
+    for(let i=0;i<=TASKS.length;i++){ const s=el("span"); if(i<=S.step)s.className="on"; pr.append(s); }
+    const app=document.getElementById("app"); app.innerHTML="";
+    if(S.step<TASKS.length){ TASKS[S.step](app); nav(app); } else finish(app);
+    HW.save();
+  }
+
+  /* ================= SUMMARY (for Stacy) ================= */
+  function summary(){
+    const L=[];
+    L.push("Task 1 · Questions → phrases");
+    L.push(`Matched ${S.m.filter(x=>x.ok).length}/${C.length} (1st or 2nd try)`);
+    C.forEach((it,i)=>{ const st=S.m[i];
+      L.push((st.done?(st.ok?"✓ ":"✗ "):"— ")+`${it.q} → ${st.tries.length?st.tries.map(j=>C[j].c).join(" → ")+` (${tries(st.tries.length)})`:"not done"}`); });
+    L.push("","Task 2 · Say it with our phrases");
+    L.push(`Used the phrase in ${S.p.filter(x=>x.ok).length}/${C.length}`);
+    C.forEach((it,i)=>{ const st=S.p[i];
+      L.push((st.done?(st.ok?"✓ ":"✗ "):"— ")+`${it.plain} [${it.c}] → ${st.tries.length?st.tries.join(" → ")+` (${tries(st.tries.length)})`:"not done"}`); });
+    L.push("","Task 3 · Timeline");
+    L.push(`Right part of the show: ${S.t.filter(x=>x.ok).length}/${C.length}`);
+    C.forEach((it,i)=>{ const t=S.t[i]; if(t.tries.length) L.push((t.done?(t.ok?"✓ ":"✗ "):"— ")+`${SENT[i]} → ${t.tries.join(" → ")}`); });
+    const o=S.o;
+    L.push((o.done?(o.ok?"✓ ":"✗ "):"— ")+`Middle of the routine in order: ${o.tries.length?o.tries.map(a=>a.map(i=>MID.indexOf(i)+1).join("-")).join(" | ")+` (${tries(o.tries.length)}; right = 1-2-3-4-5-6)`:"not done"}`);
+    L.push("","Task 4 · Voice message");
+    L.push(`Voice message: ${S.voice?"sent":"not ticked"}`);
+    L.push(`Says she used: ${C.filter((_,i)=>S.used[i]).map(x=>x.c).join(", ")||"—"}`);
+    return L.join("\n");
+  }
+
+  /* ================= START ================= */
+  function restore(z){
+    if(!z) return;
+    if(typeof z.step==="number") S.step=z.step;
+    const same=(k,n)=>Array.isArray(z[k])&&z[k].length===n;
+    if(same("m",C.length)) S.m=z.m;
+    if(same("p",C.length)) S.p=z.p;
+    if(same("t",C.length)) S.t=z.t;
+    if(z.o&&Array.isArray(z.o.order)) S.o=z.o;
+    S.voice=!!z.voice;
+    if(same("used",C.length)) S.used=z.used;
+  }
+  HW.start({ id:"hw4", title:"Your championship story", get:()=>S, set:restore, summary, render });
+})();
+</script>
+</body>
+</html>
