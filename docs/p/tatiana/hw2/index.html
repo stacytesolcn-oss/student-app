@@ -184,7 +184,7 @@ const QS = [
 
 /* ---------- Step 3: collocation match ---------- */
 const LEFT = ["major", "graduate", "work", "become", "start", "know"];
-const RIGHT = ["in economics", "from university", "as a manager", "an entrepreneur", "a business", "when to stop"];
+const RIGHT = ["in economics", "from university", "as a manager", "a yoga teacher", "your own business", "when to stop"];
 const ORDER = [3, 5, 0, 4, 1, 2]; /* shuffled display order of RIGHT */
 
 /* ---------- Step 4: gap-fill + how true ---------- */
@@ -192,7 +192,7 @@ const GF = [
   { t: "I majored [in] something I really use in my work today.", a: ["in"] },
   { t: "I started working right after I graduated [from] university.", a: ["from"] },
   { t: "I have never worked [as] a manager.", a: ["as"] },
-  { t: "I'd like to become an [entrepreneur] one day.", a: ["entrepreneur"] },
+  { t: "I'd like to start my [own] business one day.", a: ["own"] },
   { t: "I think it's easy to [start] a business in Dubai.", a: ["start"] },
   { t: "My first business [failed], but I learned a lot.", a: ["failed"] },
   { t: "I'm a risk [taker].", a: ["taker"] },
@@ -385,7 +385,7 @@ function step5(app){
   app.append(v);
   const s = $("div", "card stems"); ["I majored in…", "After I graduated from…, I…", "I'm not a risk taker, so…"].forEach(x => s.append($("p", null, x)));
   app.append(s);
-  app.append($("p", "clue", "If you can, use some words from today: work as, become an entrepreneur, start a business, it failed, went back to, know when to stop."));
+  app.append($("p", "clue", "If you can, use some words from today: work as, start my own business, it failed, went back to, know when to stop."));
   const l = $("label", "chk"), c = $("input"); c.type = "checkbox"; c.checked = S.voice;
   c.onchange = () => { S.voice = c.checked; render(); };
   l.append(c, document.createTextNode("I've sent my voice message")); app.append(l);
