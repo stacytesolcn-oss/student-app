@@ -149,7 +149,7 @@ label.chk input{width:22px;height:22px;accent-color:#643A24}
   <a class="back" href="../" data-hw-back>← My English</a>
   <header>
     <h1>My story, my words</h1>
-    <p>From our lesson on 14 December · 5 steps · about 30 minutes. You can stop and come back: your answers save.</p>
+    <p>From our lesson on 14 December · 5 steps · about 30 minutes. Tap the numbers to move between steps. You can stop and come back: your answers save.</p>
   </header>
   <div class="progress" id="prog"></div>
   <main id="app"></main>
@@ -157,6 +157,7 @@ label.chk input{width:22px;height:22px;accent-color:#643A24}
 <script src="../../../kit/hw.js"></script>
 <script>
 {
+document.documentElement.classList.add("flip");
 /* ---------- Step 1: her own sentences. [x] = bold chunk, {x} = helper words (not hers). ---------- */
 const SENTS = [
   { t: "Now he has a new [obsession].", good: true },
@@ -224,13 +225,13 @@ function card(n, title, ...ps){
   ps.forEach(p => c.append($("p", null, p))); return c;
 }
 let NEXT = null, CAN = () => true;
-function upd(){ if (NEXT) NEXT.disabled = !CAN(); }
+function upd(){}
 function nav(app, can){
   CAN = can;
   const n = $("div", "nav");
   const b = $("button", "btn ghost", "← Back"); b.type = "button"; b.hidden = S.step === 0;
   b.onclick = () => { S.step--; render(); scrollTo(0, 0); };
-  const f = $("button", "btn", "Next →"); f.type = "button"; NEXT = f; f.disabled = !CAN();
+  const f = $("button", "btn", "Next →"); f.type = "button"; NEXT = f; f.disabled = false;
   f.onclick = () => { S.step++; render(); scrollTo(0, 0); };
   n.append(b); if (S.step < STEPS - 1) n.append(f); app.append(n);
 }
@@ -239,7 +240,7 @@ function nav(app, can){
 function step1(app){
   app.append(card(1, "Good or needs fixing?",
     "These are your sentences from our lesson. Some are correct, and some need fixing.",
-    "Tip: the mistakes are all about a small word. Either it's missing, or it's the wrong one.",
+    "Tip: the mistakes are all about a small word (например, предлог). Either it's missing, or it's the wrong one.",
     "For each sentence, choose. If it needs fixing, write the correct sentence, then tap Check."));
   SENTS.forEach((s, i) => {
     const st = S.s1[i], box = $("div", "item"), done = st.ok || st.tries.length >= 2;
@@ -389,7 +390,7 @@ function step5(app){
 function render(){
   if (S.step < 0 || S.step >= STEPS) S.step = 0;
   const p = document.getElementById("prog"); p.innerHTML = "";
-  for (let i = 0; i < STEPS; i++) p.append($("span", i <= S.step ? "on" : ""));
+  for (let i = 0; i < STEPS; i++) { const sp = $("span", i <= S.step ? "on" : "", String(i + 1)); sp.onclick = () => { S.step = i; render(); scrollTo(0, 0); }; p.append(sp); }
   const app = document.getElementById("app"); app.innerHTML = "";
   [step1, step2, step3, step4, step5][S.step](app);
   HW.save();
