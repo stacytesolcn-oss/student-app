@@ -133,7 +133,7 @@ label.chk input{width:22px;height:22px;accent-color:#643A24}
 .fix:focus{outline:2px solid var(--brown);outline-offset:1px}
 .answer{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--ok-soft);font-size:.98rem}
 .answer b{color:var(--ok)}
-.q{font-weight:700;margin:0 0 6px}
+.q{font-weight:500;margin:0 0 6px}.q b{font-weight:700;color:var(--brown)}
 .match{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:start}
 .match .col{display:flex;flex-direction:column;gap:8px}
 .match .chip{width:100%;text-align:left;border-radius:14px}
@@ -174,12 +174,12 @@ const plain = t => t.replace(/[\[\]]/g, "").replace(/\{(.+?)\}/g, "$1");
 
 /* ---------- Step 2: questions with her words ---------- */
 const QS = [
-  "What are you obsessed with at the moment? What else is your husband obsessed with?",
-  "Are you an extrovert or an introvert? How can you tell?",
-  "When is it hard for you to know when to stop: scrolling, sweets, work, training?",
-  "Are you a risk taker? What's the biggest risk you've taken?",
-  "What was common in Belarus when you were in your twenties?",
-  "Have you ever tried working in a different field? What was it like?"
+  "What are you [obsessed with] at the moment? What else is your husband [obsessed with]? Do you have any new [obsessions]?",
+  "Are you an [extrovert] or an [introvert]? How can you tell?",
+  "When is it hard for you to [know when to stop]: scrolling, sweets, work, training?",
+  "Are you a [risk taker]? What's the biggest risk you've taken?",
+  "What was [common] in Belarus when you were in your twenties?",
+  "Have you ever [tried working in] a different field? What was it like?"
 ];
 
 /* ---------- Step 3: collocation match ---------- */
@@ -245,7 +245,7 @@ function step1(app){
   SENTS.forEach((s, i) => {
     const st = S.s1[i], box = $("div", "item"), done = st.ok || st.tries.length >= 2;
     const sent = $("div", "sent"); sent.style.lineHeight = "1.5";
-    rich(sent, done && s.good ? s.t : s.t.replace(/[\[\]]/g, ""));
+    rich(sent, s.t);
     box.append(sent);
     if (s.good && /\{/.test(s.t) && !done) box.append($("p", "clue", "The words in brackets are mine, to help you."));
     if (!done) {
@@ -298,9 +298,9 @@ function step2(app){
   l.append(c, document.createTextNode("I'd rather answer in a voice message in Telegram")); app.append(l);
   if (S.qvoice) {
     const vb = $("div", "voice"); vb.append($("p", null, "Record one voice message in Telegram and answer at least four questions. Don't read it aloud: just talk.")); app.append(vb);
-    const s = $("div", "item"); QS.forEach((q, i) => s.append($("p", "q", (i + 1) + ". " + q))); app.append(s);
+    const s = $("div", "item"); QS.forEach((q, i) => s.append((pq => (rich(pq, (i + 1) + ". " + q), pq))($("p", "q")))); app.append(s);
   } else QS.forEach((q, i) => {
-    const box = $("div", "item"); box.append($("p", "q", (i + 1) + ". " + q));
+    const box = $("div", "item"), pq = $("p", "q"); rich(pq, (i + 1) + ". " + q); box.append(pq);
     const t = $("textarea"); t.value = S.qa[i]; t.placeholder = "Write here";
     t.oninput = () => { S.qa[i] = t.value; upd(); HW.save(); }; box.append(t); app.append(box);
   });
@@ -407,7 +407,7 @@ function summary(){
   L.push("Right first time: " + first + " of " + SENTS.length + "; fixed " + fixed + " of 4 mistakes");
   L.push("", "Task 2 · Questions with her words");
   if (S.qvoice) L.push("🎙 Voice message (check Telegram)");
-  else { QS.forEach((q, i) => L.push((i + 1) + ". " + q + " → " + (S.qa[i].trim() || "—")));
+  else { QS.forEach((q, i) => L.push((i + 1) + ". " + q.replace(/[\[\]]/g, "") + " → " + (S.qa[i].trim() || "—")));
     L.push("Answered " + S.qa.filter(a => a.trim().length > 3).length + " of " + QS.length); }
   L.push("", "Task 3 · Collocation match");
   let m1 = 0;
