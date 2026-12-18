@@ -193,7 +193,7 @@ const GF = [
   { t: "I started working right after I graduated [from] university.", a: ["from"] },
   { t: "I have never worked [as] a manager.", a: ["as"] },
   { t: "I'd like to become an [entrepreneur] one day.", a: ["entrepreneur"] },
-  { t: "I think it's easy to [start] a business in Dubai.", a: ["start", "open"] },
+  { t: "I think it's easy to [start] a business in Dubai.", a: ["start"] },
   { t: "My first business [failed], but I learned a lot.", a: ["failed"] },
   { t: "I'm a risk [taker].", a: ["taker"] },
   { t: "I always know when [to] stop.", a: ["to"] }
@@ -339,21 +339,27 @@ function step3(app){
 /* ---------- Step 4 ---------- */
 function step4(app){
   app.append(card(4, "Fill in, then: is it true for you?",
-    "Write the missing word, then tap Check. Then choose: is the sentence true for you? You can add a few words about why."));
+    "Write the missing word, then tap Check. In longer words, the first and last letters are already there. Then choose: is the sentence true for you? You can add a few words about why."));
   GF.forEach((it, i) => {
     const st = S.g[i], box = $("div", "item"), done = st.ok || st.tries.length >= 2;
     const line = $("div", "gapline");
     it.t.split(/(\[.+?\])/).forEach(p => {
       if (!/^\[.+\]$/.test(p)) { line.append(document.createTextNode(p)); return; }
+      const w = it.a[0], long = w.length > 3;
       const inp = $("input"); inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "missing word");
-      inp.value = done && !st.ok ? it.a[0] : st.val; inp.disabled = done;
+      inp.value = done && !st.ok ? (long ? w.slice(1, -1) : w) : st.val; inp.disabled = done;
       if (st.ok || done) inp.className = "ok"; else if (st.tries.length) inp.className = "bad";
-      inp.oninput = () => { st.val = inp.value; HW.save(); }; line.append(inp);
+      inp.oninput = () => { st.val = inp.value; HW.save(); };
+      if (long) { inp.style.width = (w.length - 2) * 0.95 + 1.6 + "ch"; inp.placeholder = "_".repeat(w.length - 2);
+        const g = $("span", "gap"); g.append($("b", null, w[0]), inp, $("b", null, w[w.length - 1])); line.append(g); }
+      else line.append(inp);
     });
     box.append(line);
     if (!done) {
       const c = $("button", "btn small", "Check"); c.type = "button";
-      c.onclick = () => { const v = norm(st.val); if (!v) return; st.tries.push(st.val.trim()); st.ok = it.a.includes(v); render(); };
+      c.onclick = () => { const v = norm(st.val); if (!v) return; const w = it.a[0];
+        const full = w.length > 3 && v !== w ? w[0] + v + w[w.length - 1] : v;
+        st.tries.push(full); st.ok = it.a.includes(full); render(); };
       box.append(c);
     }
     if (st.tries.length && !st.ok) box.append($("div", "fb bad", done ? "The answer: " + it.a[0] + "." : "Not quite. Try again."));
