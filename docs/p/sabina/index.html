@@ -1113,9 +1113,9 @@ function packUsed(K){
 function renderProfile(){
   const P = PROFILE, les = P.lessons, tz = P.timezone;
   const nl = les.length ? nextLesson(les, tzOff(P.tzName)) : null;
-  $("pcLesson").innerHTML = '<span class="pill">'+(nl&&nl.onBreak?'On break':nl&&nl.live?'Lesson now':'Next lesson')+'</span>'+
-    (nl&&nl.onBreak ? '<span class="num">'+esc(nl.word)+'</span><span class="lbl2">Next lesson: '+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : nl ? '<span class="num'+(nl.word.length>5?' long':'')+'">'+esc(nl.word)+'</span><span class="lbl2">'+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : '<span class="lbl2">Not scheduled</span>')+
-    (P.zoom && !(nl&&nl.onBreak) ? '<a class="go" href="'+esc(P.zoom)+'" target="_blank" rel="noopener">Join Zoom <i aria-hidden="true">→</i></a>' : '');
+  $("pcLesson").innerHTML = '<span class="pill">'+((nl&&nl.onBreak)||(!nl&&P.onBreak)?'On break':nl&&nl.live?'Lesson now':'Next lesson')+'</span>'+
+    (nl&&nl.onBreak ? '<span class="num">'+esc(nl.word)+'</span><span class="lbl2">Next lesson: '+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : nl ? '<span class="num'+(nl.word.length>5?' long':'')+'">'+esc(nl.word)+'</span><span class="lbl2">'+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : P.onBreak ? '<span class="num long">'+esc(P.onBreak.back)+'</span><span class="lbl2">'+esc(P.onBreak.text)+'</span>' : '<span class="lbl2">Not scheduled</span>')+
+    (P.zoom && !(nl&&nl.onBreak) && !(!nl&&P.onBreak) ? '<a class="go" href="'+esc(P.zoom)+'" target="_blank" rel="noopener">Join Zoom <i aria-hidden="true">→</i></a>' : '');
   const pay = P.nextPayment;
   const payDate = pay ? new Date(pay+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : "";
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
@@ -1124,10 +1124,9 @@ function renderProfile(){
   const enDate = d => new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});
   const PV = (P.prevPacks||[]).filter(x=>x && x.paid && x.end).slice(-1)[0];
   const started = K && Date.parse(K.start+"T00:00:00Z")/DAY <= today();
-  const prevHtml = PV ? '<div class="prevpkg">Previous package: '+PV.size+' lessons — paid '+esc(enDate(PV.paid))+', ended '+esc(enDate(PV.end))+'</div>' : '';
-  const pkgHtml = K ? prevHtml+'<div class="pkg"><div class="row"><b>'+(PV && !K.paid ? 'New package: ' : '')+K.size+'-lesson package'+(K.paid ? ' · paid' : '')+'</b><span>'+(started ? 'Started ' : 'From ')+esc(startDate)+'</span></div>'+
+  const pkgHtml = K ? '<div class="pkg"><div class="row"><b>'+(PV && !K.paid ? 'New package: ' : '')+K.size+'-lesson package'+(K.paid ? ' · paid' : '')+'</b><span>'+(started ? 'Started ' : 'From ')+esc(startDate)+'</span></div>'+
     '<div class="boxes" role="img" aria-label="'+used+' of '+K.size+' lessons done">'+Array.from({length:K.size},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
-    '<span class="note">'+(left>0 ? used+' of '+K.size+' done · '+left+' left' : 'All lessons done. Time for a new package.')+'</span></div>' : '';
+    '<span class="note">'+(left>0 ? used+' of '+K.size+' done · '+(!nl&&P.onBreak&&P.onBreak.pack ? esc(P.onBreak.pack.replace("{left}", left)) : left+' left') : 'All lessons done. Time for a new package.')+'</span></div>' : '';
   $("payBar").hidden = !pay || daysToPay > 7;
   $("payBar").innerHTML = pay ? '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>'+
     (daysToPay < 0 ? '<span class="t"><b>Payment due: '+esc(payDate)+'</b><span>Please pay before our next lesson</span></span>' : '<span class="t"><b>Next payment: '+esc(payDate)+'</b><span>Your monthly lesson package</span></span>')+

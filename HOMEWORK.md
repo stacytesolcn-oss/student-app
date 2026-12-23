@@ -180,3 +180,10 @@ older never-seen cards wait until New words is empty. Code: `NEW WORDS DECK (Jan
 Cards can have 4 sentences: "From our lesson" is always the last one. Focus note renders paragraphs, `• ` lists, `**bold**`;
 `renderFW()` holds the week's notice task (Dec 4: he/she/it -s, answer in a toggle).
 Decks (Dec 4): Life with Ginger, Clothes and shopping, Family and people, Plans and opinions, Garden and plants ("The lost trousers" merged).
+
+## Break without a return date (Dec 23, 2026) — Sabina's page only so far
+End the weekly entries in `profile.lessons` with `until` = last lesson before the break (no future lessons = no lesson or
+payment reminders, next payment empty) and set `profile.onBreak`: `{"back":"…","text":"…","pack":"… {left} …"}`.
+The lesson tile then says "On break", and the package box shows the `pack` text. When Stacy names the new day, add
+`{"day":"…","time":"…","from":"YYYY-MM-DD"}` to `lessons` and remove `onBreak`; next payment = first lesson after the package.
+`profile.recap` (same page) = lesson recap with the wheel in the focus box; remove it to show the plain `note` again.
