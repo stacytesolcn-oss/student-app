@@ -1067,15 +1067,15 @@ document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.addEventListener("c
 const WD = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function nextLesson(les, off){
   const now = Date.now() + off*36e5 + (store.off||0)*DAY;
-  let best = null;
+  let best = null; const skip = new Set((PROFILE.pack||{}).skip||[]); /* no-lesson dates */
   les.forEach(l=>{
     const wd = WD.indexOf(l.day); if(wd<0) return;
     const [hh,mm] = l.time.split(":").map(Number);
     const n = new Date(now), base = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate());
-    for(let k=0;k<8;k++){
+    for(let k=0;k<70;k++){
       const d = base + k*DAY, start = d + (hh*60+(mm||0))*6e4;
       const iso = new Date(d).toISOString().slice(0,10);
-      if((l.from && iso < l.from) || (l.until && iso > l.until)) continue; /* one-week changes: {from, until} */
+      if(skip.has(iso) || (l.from && iso < l.from) || (l.until && iso > l.until)) continue; /* one-week changes: {from, until} */
       if(new Date(d).getUTCDay()===wd && start + 60*6e4 > now){ if(!best || start < best.start) best = {start, day:k, l}; break; }
     }
   });
@@ -1083,6 +1083,7 @@ function nextLesson(les, off){
   const dd = new Date(best.start);
   const word = best.day===0 ? "Today" : best.day===1 ? "Tomorrow" : WD[dd.getUTCDay()].slice(0,3);
   const date = best.day<=1 ? WD[dd.getUTCDay()].slice(0,3)+" "+dd.getUTCDate() : dd.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  if(best.day > 7) return {onBreak:true, word:dd.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}), date:WD[dd.getUTCDay()], time:best.l.time, live:false};
   return {word, date, time:best.l.time, live: best.start <= now};
 }
 
@@ -1112,9 +1113,9 @@ function packUsed(K){
 function renderProfile(){
   const P = PROFILE, les = P.lessons, tz = P.timezone;
   const nl = les.length ? nextLesson(les, tzOff(P.tzName)) : null;
-  $("pcLesson").innerHTML = '<span class="pill">'+(nl&&nl.live?'Lesson now':'Next lesson')+'</span>'+
-    (nl ? '<span class="num'+(nl.word.length>5?' long':'')+'">'+esc(nl.word)+'</span><span class="lbl2">'+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : '<span class="lbl2">Not scheduled</span>')+
-    (P.zoom ? '<a class="go" href="'+esc(P.zoom)+'" target="_blank" rel="noopener">Join Zoom <i aria-hidden="true">→</i></a>' : '');
+  $("pcLesson").innerHTML = '<span class="pill">'+(nl&&nl.onBreak?'On break':nl&&nl.live?'Lesson now':'Next lesson')+'</span>'+
+    (nl&&nl.onBreak ? '<span class="num">'+esc(nl.word)+'</span><span class="lbl2">Next lesson: '+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : nl ? '<span class="num'+(nl.word.length>5?' long':'')+'">'+esc(nl.word)+'</span><span class="lbl2">'+esc(nl.date)+' · '+esc(nl.time)+'<br>'+esc(tz)+'</span>' : '<span class="lbl2">Not scheduled</span>')+
+    (P.zoom && !(nl&&nl.onBreak) ? '<a class="go" href="'+esc(P.zoom)+'" target="_blank" rel="noopener">Join Zoom <i aria-hidden="true">→</i></a>' : '');
   const pay = P.nextPayment;
   const payDate = pay ? new Date(pay+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}) : "";
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
