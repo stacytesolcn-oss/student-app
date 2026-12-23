@@ -115,6 +115,14 @@ a.btn{display:block;text-align:center;text-decoration:none}
 .focus .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .focus blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.3;display:grid;gap:8px}
 .focus blockquote b{font-style:normal;font-family:var(--body);font-size:1rem;font-weight:700;color:var(--brown)}
+.focus.hasrecap blockquote{display:none}
+.recap{display:grid;gap:18px;font-family:var(--body);font-size:1rem;line-height:1.5;margin-top:4px}
+.recap p{margin:0}
+.recap h4{margin:0 0 6px;font-family:var(--body);font-size:1rem;font-weight:700;color:var(--brown)}
+.recap ul{margin:0;padding:0 0 0 18px;display:grid;gap:4px}
+.recap .wheel{display:block;width:100%;max-width:380px;margin:0 auto}
+.recap .wheel text{font-family:var(--body);font-weight:700}
+.focus.hasrecap .sig{margin-top:0}
 .focus .sig{font-family:var(--hand);font-size:1.6rem;line-height:1;justify-self:end;color:var(--brown);margin-top:-8px}
 .sec{font-size:1.75rem;margin-top:6px}
 .secrow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
@@ -438,6 +446,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <div class="focus">
       <div class="top"><span class="pill">Focus of the week</span><span class="ph" id="notePh">Placeholder</span></div>
       <blockquote id="noteText"></blockquote>
+      <div id="recap" class="recap" hidden></div>
       <span class="sig">Stacy</span>
     </div>
 
@@ -1127,6 +1136,7 @@ function renderProfile(){
     $("payBar").innerHTML = pkgHtml+(pay && daysToPay <= 7 ? payLine : (!pay && left<=0 && P.stripe ? '<a href="'+esc(P.stripe)+'" target="_blank" rel="noopener" style="justify-self:start">Pay</a>' : '')); }
   document.querySelector(".focus").hidden = !P.note;
   $("noteText").innerHTML = (P.note||"").split("\n").map(l=>"<p>"+esc(l).replace(/\*(.+?)\*/g,"<b>$1</b>")+"</p>").join(""); $("notePh").hidden = true;
+  renderRecap(P.recap);
   renderWeek();
   renderHomework();
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
@@ -1180,14 +1190,43 @@ function listenList(it, i){
     return '<button class="lw'+(on?' on':'')+'" data-heard="'+k+'" aria-pressed="'+on+'"><span class="lbox">'+(on?CHECK:'')+'</span><span><b>'+esc(x.w)+'</b>'+(x.h?' <span class="lh">— '+esc(x.h)+'</span>':'')+'</span></button>'; }).join("")+'</div>'+
     (it.qs ? (it.listen ? '<p class="qhead">After you '+(it.kind==='read'?'read':'watch')+'</p>' : '')+'<ol class="vqs">'+it.qs.map(q=>'<li>'+esc(q).replace(/\{(.+?)\}/g,'<b>$1</b>')+'</li>').join("")+'</ol>' : '');
 }
+/* Lesson recap in the focus box (replaces the note text while it is set). All content comes from profile.recap
+   in the database, never from this file:
+   {intro, wheel:[{name:["💼 Work & HOLI"],score:9,star:[dx,dy]}], blocks:[{title,text?,items?}], bye}; *word* = bold.
+   The wheel copies the Miro one: 10 rings, 6 parts, first part on top, clockwise; star = position / wheel radius. */
+function renderRecap(R){
+  const box = $("recap"); document.querySelector(".focus").classList.toggle("hasrecap", !!R);
+  box.hidden = !R; if(!R){ box.innerHTML = ""; return; }
+  const b = t => esc(t).replace(/\*(.+?)\*/g,"<b>$1</b>");
+  let h = R.intro ? '<p>'+b(R.intro)+'</p>' : "";
+  if(R.wheel && R.wheel.length){
+    const cx = 145.5, cy = 146, M = 112, n = R.wheel.length, st6 = 2*Math.PI/n;
+    h += '<svg class="wheel" viewBox="0 0 291 292" role="img" aria-label="'+esc(R.wheel.map(x=>x.name.join(" ")+": "+x.score+" out of 10").join(", "))+'">';
+    for(let k=10;k>0;k--) h += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(M*k/10)+'" fill="'+(k%2?'#fbf8f2':'#ffffff')+'" stroke="#c9d2b4" stroke-width=".7"/>';
+    for(let i=0;i<n;i++){ const a = (i+.5)*st6; h += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+M*Math.sin(a)).toFixed(1)+'" y2="'+(cy-M*Math.cos(a)).toFixed(1)+'" stroke="#7a8b5c" stroke-width=".8"/>'; }
+    h += '<circle cx="'+cx+'" cy="'+cy+'" r="2.8" fill="#7a8b5c"/>';
+    for(let k=1;k<=10;k++) h += '<text x="'+(cx+M*(.0186+.0375*(k-1))).toFixed(1)+'" y="'+(cy-M*(.0443+.0927*(k-1))+2.3).toFixed(1)+'" text-anchor="middle" font-size="6.5" fill="#7a8b5c">'+k+'</text>';
+    R.wheel.forEach((x,i)=>{ const a = i*st6, s = Math.sin(a), c = Math.cos(a), side = Math.abs(s) > .3, two = x.name.length > 1,
+        w = side ? 80 : 104, H = two ? 32 : 21, px = side ? (s>0 ? 291-w : 0) : cx-w/2, py = side ? cy-Math.sign(c)*108-H/2 : cy-Math.sign(c)*(M+18)-H/2;
+      h += '<rect x="'+px+'" y="'+py+'" width="'+w+'" height="'+H+'" rx="5" fill="#e3e8d6"/>';
+      x.name.forEach((t,k)=>{ h += '<text x="'+(px+w/2)+'" y="'+(py+H/2+3.8+(two ? (k-.5)*13 : 0)).toFixed(1)+'" text-anchor="middle" font-size="10.5" fill="#1a1a1a">'+esc(t)+'</text>'; });
+      const X = cx+M*x.star[0], Y = cy+M*x.star[1], p = [];
+      for(let k=0;k<10;k++){ const q = k*Math.PI/5, rr = k%2 ? 7.4 : 14; p.push((X+rr*Math.sin(q)).toFixed(1)+","+(Y-rr*Math.cos(q)).toFixed(1)); }
+      h += '<polygon points="'+p.join(" ")+'" fill="#ffc91f" stroke="#ffc91f" stroke-width="2" stroke-linejoin="round"/><text x="'+X.toFixed(1)+'" y="'+(Y+4).toFixed(1)+'" text-anchor="middle" font-size="10.5" fill="#1a1a1a">'+esc(String(x.score))+'</text>'; });
+    h += '</svg>';
+  }
+  (R.blocks||[]).forEach(x=>{ h += '<div><h4>'+esc(x.title)+'</h4>'+(x.items?'<ul>'+x.items.map(t=>'<li>'+b(t)+'</li>').join("")+'</ul>':'')+(x.text?'<p>'+b(x.text)+'</p>':'')+'</div>'; });
+  if(R.bye) h += '<p>'+b(R.bye)+'</p>';
+  box.innerHTML = h;
+}
 function renderWeek(){
   const P = PROFILE, ideas = P.ideas, ph = false;
   document.querySelector("#v-today .secrow").hidden = !ideas.length; $("ideas").hidden = !ideas.length;
   const q = todayQueue();
-  const newFirst = q.length ? q.filter(w=>FIRST.includes(w) && isNew(w)).length : 0;
+  const NB = newBatch(), newFirst = q.length ? q.filter(w=>NB.includes(w) && isNew(w)).length : 0;
   $("pcCards").innerHTML = '<span class="pill">'+(newFirst ? 'New cards' : 'Word cards')+'</span>'+
     (newFirst ? '<span class="num">'+newFirst+'</span><span class="lbl2">'+newFirst+' new card'+(newFirst>1?'s':'')+' to practise today</span><span class="go">Start <i aria-hidden="true">→</i></span>' :
-     (q.length && FIRST.length && FIRST.every(w=>st(w) && st(w).seen===today())) ? '<span class="num">✓</span><span class="lbl2">New cards done!<br>'+q.length+' more if you like</span><span class="go">Extra practice <i aria-hidden="true">→</i></span>' :
+     (q.length && NB.length && NB.every(w=>st(w) && st(w).seen===today())) ? '<span class="num">✓</span><span class="lbl2">New cards done!<br>'+q.length+' more if you like</span><span class="go">Extra practice <i aria-hidden="true">→</i></span>' :
      q.length ? '<span class="num">'+q.length+'</span><span class="lbl2">cards today<br>about '+Math.max(2,Math.round(q.length*0.5))+' min</span><span class="go">Start <i aria-hidden="true">→</i></span>'
               : '<span class="num">✓</span><span class="lbl2">All done for today.<br>See you tomorrow!</span><span class="go">Extra practice <i aria-hidden="true">→</i></span>'); newNote();
   const t0 = today(), wd0 = (new Date(t0*DAY).getUTCDay()+6)%7, mon0 = t0 - wd0;
@@ -1266,7 +1305,7 @@ function render(){
   const q = todayQueue(), all = counts(ALL);
   $("badge").hidden = !q.length; $("badge").textContent = q.length;
   const startBtn = '<button class="btn" data-start>'+("Start practice")+'</button>';
-  $("cardsSummary").innerHTML = '<span class="eyebrow">Today</span><h3>'+(q.length ? (q.every(w=>FIRST.includes(w)&&isNew(w)) ? q.length+" new card"+(q.length>1?"s":"")+" to practise today" : q.length+" cards to practise today") : "All done for today ✓")+'</h3>'+chipsHTML(all)+(q.length?startBtn:""); newNote();
+  $("cardsSummary").innerHTML = '<span class="eyebrow">Today</span><h3>'+(q.length ? (q.every(w=>newBatch().includes(w)&&isNew(w)) ? q.length+" new card"+(q.length>1?"s":"")+" to practise today" : q.length+" cards to practise today") : "All done for today ✓")+'</h3>'+chipsHTML(all)+(q.length?startBtn:""); newNote();
   document.querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>{ const q2 = todayQueue(); if(q2.length) openDeck("Today's cards", q2, true); else show("cards"); }));
   const tile = (attrs, cls, n, color, name, sub, arr) => '<button class="topic '+cls+'" '+attrs+'><span class="dot" style="background:var(--'+color+'-soft);color:var(--'+color+')">'+n+'</span>'+
     '<span class="t"><strong>'+esc(name)+'</strong><span>'+esc(sub)+'</span></span><span class="arr" aria-hidden="true">'+arr+'</span></button>';
