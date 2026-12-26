@@ -194,4 +194,4 @@ Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page 
 `profile.plan` = the January–June plan shown on My plan: `{title, intro, blocks:[{name, sub, skills}], every, homework:{note, items}}`;
 the focus box shows "See our plan" while it is set. The page works with no cards ("coming soon"); add `CARDS`, `META`, `TOPICS` as usual.
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
-Still empty: `zoom`, `stripe`, `pack`.
+Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Still empty: `stripe`.

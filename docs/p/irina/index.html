@@ -560,7 +560,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
         <li>Преподаватель составляет программу занятий и подбирает подходящие материалы исходя из целей и потребностей ученика. Ученику предоставляется доступ к интерактивной доске со всеми материалами уроков. По договорённости преподаватель также высылает домашнее задание и материалы для самостоятельной работы, даёт обратную связь.</li>
         <li>Преподаватель создаёт для ученика личную страничку, где прописываются ранее обговорённые цели занятий. Также на личной страничке ученика хранится вся информация о пройденном материале, домашнем задании и т.д. Личная страничка ученика используется для того, чтобы отслеживать прогресс.</li>
         <li>Стоимость урока <b><span id="termMin">60</span> минут</b> с предоставлением <b>доступа ко всем материалам и обратной связью — <span id="termPrice"></span></b>.</li>
-        <li>Занятия <b>оплачиваются абонементом на месяц</b>.</li>
+        <li>Занятия <b>оплачиваются по одному, перед каждым занятием</b>.</li>
         <li>За учеником <b>фиксируется определённый день и время занятий</b>. Расписание на следующий месяц <b>дополнительно согласовывается</b> на последней неделе предыдущего месяца. При необходимости в него можно внести изменения по договорённости. После начала месяца расписание фиксируется.</li>
         <li>При возникновении непредвиденных обстоятельств возможна <b>отмена не более одного занятия в месяц</b>. Об отмене необходимо сообщить за <b>2 часа</b> до занятия.</li>
         <li>Также возможен <b>перенос двух занятий</b> (одного занятия, если ученик занимается раз в неделю) по договорённости внутри месяца или на следующий месяц. О переносе занятия необходимо сообщить за 12 часов до занятия.</li>
@@ -999,7 +999,9 @@ function renderProfile(){
   const daysToPay = pay ? Math.round((Date.parse(pay+"T00:00:00Z")/DAY) - today()) : 99;
   const K = P.pack, used = K ? packUsed(K) : 0, left = K ? K.size - used : 0;
   const startDate = K ? new Date(K.start+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"}) : "";
-  const pkgHtml = K ? '<div class="pkg"><div class="row"><b>'+(K.paid ? 'Paid package: ' : 'Package: ')+K.size+' lessons</b><span>from '+esc(startDate)+'</span></div>'+
+  const one = !!K && K.size === 1; /* pays lesson by lesson */
+  const pkgHtml = one ? '<div class="pkg"><div class="row"><b>'+(K.paid ? 'Paid ✓' : 'Pay before the lesson')+'</b><span>lesson on '+esc(startDate)+'</span></div>'+
+    (K.paid && pay ? '<span class="small">Next payment: '+esc(payDate)+'</span>' : '')+'</div>' : K ? '<div class="pkg"><div class="row"><b>'+(K.paid ? 'Paid package: ' : 'Package: ')+K.size+' lessons</b><span>from '+esc(startDate)+'</span></div>'+
     '<div class="boxes" role="img" aria-label="'+used+' of '+K.size+' lessons done">'+Array.from({length:K.size},(_,i)=>'<i class="'+(i<used?'on':'')+'">'+(i<used?CHECK:'')+'</i>').join("")+'</div>'+
     (left>0 ? '' : '<span class="note">All lessons in this package are done.</span>')+
     (pay ? '<span class="small">Next payment: '+esc(payDate)+'</span>' : '')+'</div>' : '';
@@ -1019,7 +1021,7 @@ function renderProfile(){
   $("miroLink").hidden = !P.miro; $("miroLink").previousElementSibling.hidden = !P.miro;
   $("miroLink").href = P.miro || "#"; $("miroPh").hidden = true;
   $("planPay").hidden = !K && !pay && !P.stripe;
-  $("planPay").innerHTML = '<div class="top"><span class="eyebrow">'+(K ? 'My lesson package' : pay ? (daysToPay < 0 ? 'Payment due' : 'Next payment') : 'Payment')+'</span></div>'+
+  $("planPay").innerHTML = '<div class="top"><span class="eyebrow">'+(one ? 'Lesson payment' : K ? 'My lesson package' : pay ? (daysToPay < 0 ? 'Payment due' : 'Next payment') : 'Payment')+'</span></div>'+
     (K ? pkgHtml : (pay ? '<div class="when">'+esc(payDate)+'</div>' : '')+'<p class="note">Lessons are paid as a package.</p>')+
     (P.stripe ? '<a class="btn" href="'+esc(P.stripe)+'" target="_blank" rel="noopener">Pay online</a>' : '');
   $("termPrice").textContent = P.price; $("termMin").textContent = P.minutes || 60;
