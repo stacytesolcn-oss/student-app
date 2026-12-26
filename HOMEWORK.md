@@ -192,8 +192,9 @@ The lesson tile then says "On break", and the package box shows the `pack` text.
 Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page from Tatiana's template. Back on Wed 13 Jan 2027, 09:00
 (`lessons[0].from`). All her details are only in the database, not in the page file.
 `profile.plan` = the January–June plan shown on My plan: `{title, intro, blocks:[{name, sub, skills}], every, homework:{note, items}}`;
-the focus box shows "See our plan" while it is set. Cards (final, Dec 26): front = graph (`CARDS[w].g`), meaning, `ex[0]` with a gap. Back = phrase, audio, `ex[2]` (lesson) and `ex[1]` in full,
-"Now say one sentence about your work." Max 6 a day. No graph on the back, no word lists, no tips: earlier versions had them and Stacy found them confusing.
+the focus box shows "See our plan" while it is set. Cards (approved by Stacy, Dec 26): front = graph (`CARDS[w].g`), meaning, all three examples with gaps. Back = phrase, audio, ONE easy prompt:
+`q` (question), `start` (first words of the answer) and `gb` (graph) only where it helps. No tips or word lists. Max 6 a day; similar phrases
+(just below / well within / remained within, exceeded / went above) start on different days: card order = `CARDS` order.
 Made-up figures only (public repo).
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
 Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Pay button (shared 35 € Stripe link) shows on the front page whenever the next lesson is unpaid.
