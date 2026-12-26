@@ -205,3 +205,9 @@ practiseTitle, practise:[{title, note, go:"cards"|"homework"|"watch"}]}`. After 
 `practise`. Next block = change `block` and `goal`, keep `done`. `app_profile_patch` replaces the whole `track` key, so send all of it.
 "I can do it" checklist (the student checks each skill herself) opens in Progress when every skill in the block is in `done`, or earlier with
 `track.check: true`. Her checks are saved in `student_state` → `cards.can` = `{"<skill>": day number}`. Look at them before changing `block`.
+
+## Fewer card reminders on holiday (Dec 26, 2026) — any app student
+`profile.practiceLess` = `{"until":"YYYY-MM-DD","days":["Wednesday","Sunday"]}`: before `until` (the first normal day) the evening practice reminder goes
+out only on those weekdays. Lesson, payment and homework-due messages and notices are not affected. No deploy: a database trigger
+(`practice_less_guard` on `reminder_log`) refuses the log row, so the bot doesn't send. Teacher view → "Coming up" still lists the practice placeholder every day.
+In use: Irina until 13 Jan 2027.
