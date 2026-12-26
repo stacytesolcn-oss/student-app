@@ -187,3 +187,11 @@ payment reminders, next payment empty) and set `profile.onBreak`: `{"back":"…"
 The lesson tile then says "On break", and the package box shows the `pack` text. When Stacy names the new day, add
 `{"day":"…","time":"…","from":"YYYY-MM-DD"}` to `lessons` and remove `onBreak`; next payment = first lesson after the package.
 `profile.recap` (same page) = lesson recap with the wheel in the focus box; remove it to show the plain `note` again.
+
+## Irina (new page, Dec 26, 2026)
+Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page from Tatiana's template. Back on Wed 13 Jan 2027, 09:00
+(`lessons[0].from`). All her details are only in the database, not in the page file.
+`profile.plan` = the January–June plan shown on My plan: `{title, intro, blocks:[{name, sub, skills}], every, homework:{note, items}}`;
+the focus box shows "See our plan" while it is set. The page works with no cards ("coming soon"); add `CARDS`, `META`, `TOPICS` as usual.
+"Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
+Still empty: `zoom`, `stripe`, `pack`.
