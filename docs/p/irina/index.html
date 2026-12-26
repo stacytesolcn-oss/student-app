@@ -405,9 +405,9 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
 .graph .on{fill:var(--blue-ink)}.graph .off{fill:var(--sand);opacity:.55}.graph text.in{fill:var(--card)}
 .graph .ln{fill:none;stroke:var(--sand);stroke-width:2.5}.graph .th{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 4}
 .graph .zone{fill:#C0453A;opacity:.2}.graph .ring,.graph .ringon{fill:none;stroke-width:22;stroke:var(--sand-soft)}.graph .ringon{stroke:var(--blue-ink)}
-.flash{scroll-margin-top:12px}.flash:not(.flipped) .face.b{position:absolute;inset:0;min-height:0;overflow:hidden}.peek:not(.on) .bub{visibility:hidden}
-.usebox .uw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.uw i{font-style:normal;color:var(--muted)}
-.uw b{background:var(--brown);color:var(--on-brown);border-radius:999px;padding:4px 13px;font-weight:600}.uw span{background:var(--sand-soft);color:var(--ink);border-radius:10px;padding:4px 10px;font-size:.92rem}
+.flash:not(.flipped) .face.b{overflow:hidden}.peek:not(.on) .bub{visibility:hidden}
+.onegap{font-size:1.12rem;line-height:1.6}.turn mark{background:var(--hl);color:inherit;border-radius:5px;padding:1px 4px;font-weight:700}
+.own1{text-align:center;font-weight:600}.turn p + p{margin-top:6px}
 .goals p{font-family:var(--display);font-size:1.4rem;line-height:1.3;font-style:italic}
 .sched{display:grid;gap:10px}
 .sched div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-variant-numeric:tabular-nums}
@@ -492,11 +492,9 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <details class="how">
       <summary>How the cards work</summary>
       <ol>
-        <li>Look at the graph and read the meaning and the two sentences. The first sentence is about the graph. One phrase is missing: you see only the first and last letter of each word.</li>
-        <li>Say the phrase out loud. Then tap the card to check.</li>
-        <li>On the back, listen and repeat. Then look at the new graph and answer the question out loud.</li>
-        <li>Be honest: did you say the exact phrase before you checked? Choose <b>I said it right</b>, <b>Almost</b> or <b>I didn't know</b>.</li>
-        <li>Cards you know come back later and later. Cards you don't know come back soon. A few minutes a day is enough.</li>
+        <li>Look at the graph and read the meaning. Say the missing phrase out loud.</li>
+        <li>Tap the card to check. Listen to the phrase and read two examples.</li>
+        <li>Say one sentence about your work. Then choose <b>I said it right</b>, <b>Almost</b> or <b>I didn't know</b>.</li>
       </ol>
     </details>
     <span class="eyebrow">Extra practice</span>
@@ -599,7 +597,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
           <div class="face b" id="backFace"></div>
         </div>
       </div>
-      <p class="checkhint" id="checkhint">Say the phrase out loud, then tap the card to check.</p>
+      <p class="checkhint" id="checkhint">Say the missing phrase out loud, then tap the card to check.</p>
       <div class="rate" id="rate" hidden>
         <p>Did you say the exact phrase before you checked?</p>
         <div class="row">
@@ -793,19 +791,19 @@ html,body{overflow-x:clip}
 
 /* ex: 3 sentences. [ ] = the gapped phrase, { } = words that go with it (bold). The 3rd sentence is from our lessons unless noOwn:true. */
 const CARDS = {
-"the number of":{"def": "how many: things you can count (payments, tests, cases)", "ex": ["In May, [the number of] {duplicate payments} was 4.", "This year, [the number of] {overdue tests} has increased.", "In April, [the number of] {late payments} was 3."], "q": "What can you say about reversal entries in March?", "g": {"k": "dots", "title": "Duplicate payments in May", "n": 4, "unit": "payments"}, "gb": {"k": "dots", "title": "Reversal entries in March", "n": 8, "unit": "entries"}},
-"the share of":{"def": "what part of the total, usually in %", "ex": ["[The share of] {tests completed on time} is 90%.", "Last quarter, [the share of] {late payments} fell to 5%.", "In June, [the share of] {manual postings} was 1.5%."], "q": "What can you say about payments made in advance?", "g": {"k": "pie", "title": "Tests completed on time", "p": 90}, "gb": {"k": "pie", "title": "Payments made in advance", "p": 20}},
-"the amount of":{"def": "how much: usually money", "ex": ["In Q3, [the amount of] {customer overpayments} was €60,000.", "We need to check [the amount of] {tax} we paid.", "[The amount of] {money paid in advance} was about 4 million rubles."], "q": "What can you say about money paid in advance in February?", "g": {"k": "bar", "title": "Customer overpayments, €", "labels": ["Q1", "Q2", "Q3", "Q4"], "v": [40, 25, 60, 30], "hi": [2], "u": "k"}, "gb": {"k": "bar", "title": "Money paid in advance, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [20, 35, 15, 25], "hi": [1], "u": "k"}},
-"stood at":{"def": "was. We use it to say a number at one moment", "ex": ["At the end of March, {our costs} [stood at] €80,000.", "Last quarter, {inflation} [stood at] 4%.", "In May, {the share} of manual postings [stood at] 0.6%."], "q": "How many open tests were there in February? Say the number.", "g": {"k": "bar", "title": "Our costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 95, 80, 70], "hi": [2], "u": "k"}, "gb": {"k": "bar", "title": "Open tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [20, 12, 15, 9], "hi": [1]}},
-"reached":{"def": "went up to this number", "ex": ["In July, {sales} [reached] €90,000.", "By December, {the number} of completed tests [reached] 100.", "In July, {the share} of manual postings [reached] 0.9%."], "q": "What happened to the number of completed tests by April?", "g": {"k": "line", "title": "Sales, €", "labels": ["Apr", "May", "Jun", "Jul"], "v": [45, 60, 75, 90], "hi": [3], "u": "k"}, "gb": {"k": "line", "title": "Completed tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [20, 45, 70, 100], "hi": [3]}},
-"against a threshold of":{"def": "compared with a limit of. First say the real number, then the limit", "ex": ["In March, we had 8 overdue tests [against a threshold of] {5}.", "Late payments were 4% of the total [against a threshold of] {3%}.", "In June, it was 1.5% [against a threshold of] {1%}."], "q": "Look at March. Say the real payment delay, then compare it with the limit.", "g": {"k": "bar", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 8, 4], "hi": [2], "t": 5}, "gb": {"k": "bar", "title": "Payment delay, days", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 9, 5], "hi": [2], "t": 7}},
-"just below":{"def": "under the limit, but very close to it", "ex": ["In March, project costs were [just below] {the budget}.", "We signed 98 contracts, [just below] {the target} of 100.", "In June, the share of manual postings was [just below] {the threshold}."], "q": "What can you say about late payments in March?", "g": {"k": "bar", "title": "Project costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 97, 70], "hi": [2], "t": 100, "tl": "budget", "u": "k"}, "gb": {"k": "bar", "title": "Late payments, %", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [2, 2.5, 4.8, 3], "hi": [2], "t": 5, "u": "%"}},
-"well within":{"def": "under the limit, with a lot of space left", "ex": ["In February, our spending was [well within] {the budget}.", "We paid in 5 days, [well within] {the limit} of 30 days.", "In May, the share of manual postings was [well within] {the threshold}."], "q": "Was the number of overdue tests a problem in March? Say why not.", "g": {"k": "bar", "title": "Our spending, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [85, 30, 90, 80], "hi": [1], "t": 100, "tl": "budget", "u": "k"}, "gb": {"k": "bar", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [9, 8, 2, 9], "hi": [2], "t": 10}},
-"remained within":{"def": "stayed under the limit the whole time", "ex": ["From January to April, project costs [remained within] {the budget}.", "This quarter, all our indicators [remained within] {the limits}.", "The number of late payments [remained within] {the threshold}."], "q": "Look at all four months. What can you say about the payment delay?", "g": {"k": "line", "title": "Project costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 65, 80], "hi": [0, 1, 2, 3], "t": 100, "tl": "budget", "u": "k"}, "gb": {"k": "line", "title": "Payment delay, days", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 3, 5], "hi": [0, 1, 2, 3], "t": 7}},
-"went above":{"def": "was under the limit, then moved over it", "ex": ["In March, the number of overdue tests [went above] {the limit}.", "In December, our costs [went above] {the budget}.", "In June, the share of manual postings [went above] {the threshold}."], "q": "What happened to customer overpayments in March?", "g": {"k": "line", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 7, 9], "hi": [2, 3], "t": 5, "tl": "limit"}, "gb": {"k": "line", "title": "Customer overpayments, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [20, 30, 55, 65], "hi": [2, 3], "t": 40, "u": "k"}},
-"exceeded":{"def": "was more than the limit or target. More formal than “was over”", "ex": ["In March, we [exceeded] {the target} of 100 contracts.", "One department [exceeded] {the spending limit}.", "In June, the share of manual postings [exceeded] {the threshold} for the first time this year."], "q": "Was March a good month for tests? Say why.", "g": {"k": "bar", "title": "Contracts signed", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 130, 90], "hi": [2], "t": 100, "tl": "target"}, "gb": {"k": "bar", "title": "Tests completed on time, %", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [70, 78, 96, 75], "hi": [2], "t": 80, "tl": "target", "u": "%"}},
-"almost twice":{"def": "nearly two times this number", "ex": ["In June, the number of reversal entries was [almost twice] {the usual number}.", "In March, delivery costs were [almost twice] {the budget}.", "In June, the share of manual postings was [almost twice] {the threshold}."], "q": "Compare the payment delay in March with the limit.", "g": {"k": "bar", "title": "Reversal entries", "labels": ["Apr", "May", "Jun", "Jul"], "v": [9, 8, 19, 9], "hi": [2], "t": 10, "tl": "usual number"}, "gb": {"k": "bar", "title": "Payment delay, days", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [5, 6, 13, 6], "hi": [2], "t": 7, "tl": "limit"}},
-"in the red zone":{"def": "at a bad level. It can be too high or too low", "ex": ["In April, the share of tests completed on time {was} [in the red zone].", "This indicator {has been} [in the red zone] for two months.", "In June, the share of manual postings {was} [in the red zone]."], "q": "What was the problem with overdue tests in March?", "g": {"k": "bar", "title": "Tests completed on time, %", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [95, 92, 90, 50], "hi": [3], "u": "%", "zone": [0, 70]}, "gb": {"k": "bar", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 12, 4], "hi": [2], "zone": [8, 20]}}
+"the number of":{"def": "how many. For things you can count: 1, 2, 3…", "ex": ["In May, [the number of] {duplicate payments} was 4.", "This year, [the number of] {overdue tests} has increased.", "In April, [the number of] {late payments} was 3."], "q": "What can you say about reversal entries in March?", "g": {"k": "dots", "title": "Duplicate payments in May", "n": 4, "unit": "payments"}},
+"the share of":{"def": "what part of the total, in %", "ex": ["[The share of] {tests completed on time} is 90%.", "Last quarter, [the share of] {late payments} fell to 5%.", "In June, [the share of] {manual postings} was 1.5%."], "q": "What can you say about payments made in advance?", "g": {"k": "pie", "title": "Tests completed on time", "p": 90}},
+"the amount of":{"def": "how much money", "ex": ["In Q3, [the amount of] {customer overpayments} was €60,000.", "We need to check [the amount of] {tax} we paid.", "[The amount of] {money paid in advance} was about 4 million rubles."], "q": "What can you say about money paid in advance in February?", "g": {"k": "bar", "title": "Customer overpayments, €", "labels": ["Q1", "Q2", "Q3", "Q4"], "v": [40, 25, 60, 30], "hi": [2], "u": "k"}},
+"stood at":{"def": "was. We use it only with a number", "ex": ["At the end of March, {our costs} [stood at] €80,000.", "Last quarter, {inflation} [stood at] 4%.", "In May, {the share} of manual postings [stood at] 0.6%."], "q": "How many open tests were there in February? Say the number.", "g": {"k": "bar", "title": "Our costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 95, 80, 70], "hi": [2], "u": "k"}},
+"reached":{"def": "went up to this number", "ex": ["In July, {sales} [reached] €90,000.", "By December, {the number} of completed tests [reached] 100.", "In July, {the share} of manual postings [reached] 0.9%."], "q": "What happened to the number of completed tests by April?", "g": {"k": "line", "title": "Sales, €", "labels": ["Apr", "May", "Jun", "Jul"], "v": [45, 60, 75, 90], "hi": [3], "u": "k"}},
+"against a threshold of":{"def": "compared with a limit of. First the real number, then the limit", "ex": ["In March, we had 8 overdue tests [against a threshold of] {5}.", "Late payments were 4% of the total [against a threshold of] {3%}.", "In June, it was 1.5% [against a threshold of] {1%}."], "q": "Look at March. Say the real payment delay, then compare it with the limit.", "g": {"k": "bar", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 8, 4], "hi": [2], "t": 5}},
+"just below":{"def": "a little under the limit. The limit is 100, and you have 97", "ex": ["In March, project costs were [just below] {the budget}.", "We signed 98 contracts, [just below] {the target} of 100.", "In June, the share of manual postings was [just below] {the threshold}."], "q": "What can you say about late payments in March?", "g": {"k": "bar", "title": "Project costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 97, 70], "hi": [2], "t": 100, "tl": "budget", "u": "k"}},
+"well within":{"def": "far under the limit. The limit is 100, and you have only 30", "ex": ["In February, our spending was [well within] {the budget}.", "We paid in 5 days, [well within] {the limit} of 30 days.", "In May, the share of manual postings was [well within] {the threshold}."], "q": "Was the number of overdue tests a problem in March? Say why not.", "g": {"k": "bar", "title": "Our spending, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [85, 30, 90, 80], "hi": [1], "t": 100, "tl": "budget", "u": "k"}},
+"remained within":{"def": "stayed under the limit all the time", "ex": ["From January to April, project costs [remained within] {the budget}.", "This quarter, all our indicators [remained within] {the limits}.", "The number of late payments [remained within] {the threshold}."], "q": "Look at all four months. What can you say about the payment delay?", "g": {"k": "line", "title": "Project costs, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 65, 80], "hi": [0, 1, 2, 3], "t": 100, "tl": "budget", "u": "k"}},
+"went above":{"def": "was under the limit, and then moved over it", "ex": ["In March, the number of overdue tests [went above] {the limit}.", "In December, our costs [went above] {the budget}.", "In June, the share of manual postings [went above] {the threshold}."], "q": "What happened to customer overpayments in March?", "g": {"k": "line", "title": "Overdue tests", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 7, 9], "hi": [2, 3], "t": 5, "tl": "limit"}},
+"exceeded":{"def": "was more than the limit or the target", "ex": ["In March, we [exceeded] {the target} of 100 contracts.", "One department [exceeded] {the spending limit}.", "In June, the share of manual postings [exceeded] {the threshold} for the first time this year."], "q": "Was March a good month for tests? Say why.", "g": {"k": "bar", "title": "Contracts signed", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 130, 90], "hi": [2], "t": 100, "tl": "target"}},
+"almost twice":{"def": "nearly two times (×2). The usual number is 10, and now it's 19", "ex": ["In June, the number of reversal entries was [almost twice] {the usual number}.", "In March, delivery costs were [almost twice] {the budget}.", "In June, the share of manual postings was [almost twice] {the threshold}."], "q": "Compare the payment delay in March with the limit.", "g": {"k": "bar", "title": "Reversal entries", "labels": ["Apr", "May", "Jun", "Jul"], "v": [9, 8, 19, 9], "hi": [2], "t": 10, "tl": "usual number"}},
+"in the red zone":{"def": "at a bad level. There is a problem", "ex": ["In April, the share of tests completed on time {was} [in the red zone].", "This indicator {has been} [in the red zone] for two months.", "In June, the share of manual postings {was} [in the red zone]."], "q": "What was the problem with overdue tests in March?", "g": {"k": "bar", "title": "Tests completed on time, %", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [95, 92, 90, 50], "hi": [3], "u": "%", "zone": [0, 70]}}
 };
 
 /* part of speech, IPA (American), and what goes before / after: [before, phrase form, after] */
@@ -823,23 +821,6 @@ const META = {
 "exceeded":{"pos": "verb · formal", "ipa": "/ɪkˈsiː.dɪd/", "pat": [["", "exceeded", "the threshold / limit / budget / target"]], "added": "2026-12-26"},
 "almost twice":{"pos": "phrase", "ipa": "/ˈɑːl.moʊst ˈtwaɪs/", "pat": [["be", "almost twice", "the threshold / limit / budget / usual number"]], "added": "2026-12-26"},
 "in the red zone":{"pos": "phrase", "ipa": "/ɪn ðə ˈred ˌzoʊn/", "pat": [["be", "in the red zone", ""]], "added": "2026-12-26"}
-};
-
-/* Goes with: [before, up to 3 words after]. Kept short on purpose (Stacy, Dec 26) */
-const USE = {
-"the number of":["", ["late payments", "overdue tests", "duplicate payments"]],
-"the share of":["", ["manual postings", "late payments", "tests completed on time"]],
-"the amount of":["", ["money paid in advance", "customer overpayments", "tax"]],
-"stood at":["", ["4%", "€80,000", "12"]],
-"reached":["", ["€90,000", "100", "the target"]],
-"against a threshold of":["", ["1%", "5", "7 days"]],
-"just below":["was / were", ["the threshold", "the budget", "the target"]],
-"well within":["was / were", ["the threshold", "the limit", "the budget"]],
-"remained within":["", ["the threshold", "the limit", "the budget"]],
-"went above":["", ["the threshold", "the limit", "the budget"]],
-"exceeded":["", ["the threshold", "the limit", "the target"]],
-"almost twice":["was / were", ["the threshold", "the budget", "the usual number"]],
-"in the red zone":["was / were", []]
 };
 
 const PHOTOS = {};
@@ -1248,7 +1229,7 @@ function patternHTML(pat){
     (hasL?'<div class="hd hl">before</div>':'')+'<div></div>'+(hasR?'<div class="hd">after</div>':'')+
     pat.map(r=>(hasL?'<div class="l">'+esc(r[0])+'</div>':'')+'<div class="m">'+esc(r[1])+'</div>'+(hasR?'<div class="r">'+esc(r[2])+'</div>':'')).join("")+'</div></div>';
 }
-/* ---------- graphs on cards: CARDS[w].g (front), .gb (back). Example data only, never the student's real figures ----------
+/* ---------- graphs on cards: CARDS[w].g, on the front only. Example data only, never the student's real figures ----------
    {k:"bar"|"line", title, labels, v, hi:[highlighted], t?:threshold, tl?:its name, u?:unit, zone?:[from,to]} · {k:"dots", n, unit} · {k:"pie", p} */
 function graph(c){
   if(!c) return "";
@@ -1274,31 +1255,23 @@ function graph(c){
   }
   return '<div class="graph"><div class="gt"><b>'+esc(c.title)+'</b>'+(c.t?'<span><i></i>'+esc((c.tl||"threshold")+": "+val(c.t))+'</span>':c.zone?'<span><i class="z"></i>red zone</span>':'')+'</div><svg viewBox="0 0 300 '+H+'" role="img" aria-label="'+esc(alt)+'">'+o+'</svg></div>';
 }
-/* Front: the graph sentence + ONE more. The second one alternates: from our lesson, then another example. */
-const turnN = {};
-function frontSentences(w){
-  const ex = CARDS[w].ex; turnN[w] = w in turnN ? turnN[w]+1 : ((st(w)||{}).n||0);
-  const own = turnN[w] % 2 === 0; return [[ex[0],false],[ex[own?2:1],own]];
-}
-function useHTML(w){
-  const [b,a] = USE[w];
-  return '<div class="colbox usebox"><div class="label">What goes with it</div><div class="uw">'+(b?'<i>'+esc(b)+'</i>':'')+'<b>'+esc(w)+'</b>'+a.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></div>';
-}
 function showCard(){
   const w = queue[0], c = CARDS[w], m = META[w];
   $("flash").classList.remove("flipped");
   $("againTag").hidden = !missed.has(w);
-  $("front").innerHTML =
-    '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+graph(c.g)+
-    '<ol class="ex">'+frontSentences(w).map(([s,own])=>{ return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
-    '<div class="tap">Say the phrase, then tap to check</div>';
+  /* Front: graph, meaning, ONE sentence with a gap. Back: the phrase and two full examples. No graph on the back (Stacy, Dec 26). */
+  const full = x => esc(x).replace(/\[(.+?)\]/g,'<mark>$1</mark>').replace(/[{}]/g,"");
+  $("front").innerHTML = graph(c.g)+
+    '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+
+    '<div class="onegap">'+sentence(c.ex[0].replace(/[{}]/g,""))+'</div>'+
+    '<div class="tap">Say the missing phrase, then tap to check</div>';
   $("backFace").innerHTML =
-    '<div class="ans"><span class="pos">('+esc(m.pos)+')</span><div class="answer">'+esc(w)+'</div>'+(m.past?'<div class="pastf"><span>Прошедшее время:</span> '+esc(m.past)+'</div>':'')+
+    '<div class="ans"><div class="answer">'+esc(w)+'</div>'+
         '<span class="say" role="button" tabindex="0" id="say" aria-label="Listen"><span>'+esc(m.ipa)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>'+
     '<div class="sayerr" id="sayerr"></div></div>'+
-    useHTML(w)+
-    '<div class="turn"><div class="label">Your turn</div>'+graph(c.gb)+'<p>'+esc(c.q)+'</p><span class="turn-hint">Answer out loud with the phrase.</span></div>'+
-    '<div class="tap">Tap to see the sentences again</div>';
+    '<div class="turn"><div class="label">Examples</div><p>'+full(c.ex[2])+'</p><p>'+full(c.ex[1])+'</p></div>'+
+    '<p class="own1">Now say one sentence about your work.</p>'+
+    '<div class="tap">Tap to see the graph again</div>';
   const say = $("say"), speak = e => { e.stopPropagation(); e.preventDefault(); play(w); };
   say.addEventListener("click", speak);
   say.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" ") speak(e); });
@@ -1311,7 +1284,7 @@ function flip(){
   if($("flash").classList.contains("flipped")){
     $("rate").hidden = false; $("checkhint").hidden = true;
     const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(()=>{ try{ const tall = $("flash").offsetHeight > innerHeight*.7; $(tall ? "flash" : "rate").scrollIntoView({behavior: calm ? "auto" : "smooth", block: tall ? "start" : "nearest"}); }catch(e){} }, 350);
+    setTimeout(()=>{ try{ $("rate").scrollIntoView({behavior: calm ? "auto" : "smooth", block:"nearest"}); }catch(e){} }, 350);
   }
 }
 $("flash").addEventListener("click", flip);
