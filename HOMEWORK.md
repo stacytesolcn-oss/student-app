@@ -195,6 +195,8 @@ Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page 
 the focus box shows "See our plan" while it is set. Cards (approved by Stacy, Dec 26): front = graph (`CARDS[w].g`), meaning, all three examples with gaps. Back = phrase, audio, a new graph (`gb`) and the same task
 every time (`q`: "Describe March in one sentence."), then a "Show a sample sentence" button that opens `a`. No yes/no questions. No tips or word lists. Max 6 a day; similar phrases
 (just below / well within / remained within, exceeded / went above) start on different days: card order = `CARDS` order.
-Made-up figures only (public repo).
+Examples use only her own indicators (late payments, manual postings, reversal entries, duplicate payments, customer overpayments, money paid
+in advance, vendor master data, tests) and recycle the number / share / amount of. Nothing on a front may show a word from the phrase
+(red-zone legend only with `zl:1`, on backs). Made-up figures only (public repo).
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
 Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Pay button (shared 35 € Stripe link) shows on the front page whenever the next lesson is unpaid.
