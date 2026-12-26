@@ -405,12 +405,9 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
 .graph .on{fill:var(--blue-ink)}.graph .off{fill:var(--sand);opacity:.55}.graph text.in{fill:var(--card)}
 .graph .ln{fill:none;stroke:var(--sand);stroke-width:2.5}.graph .th{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 4}
 .graph .zone{fill:#C0453A;opacity:.2}.graph .ring,.graph .ringon{fill:none;stroke-width:22;stroke:var(--sand-soft)}.graph .ringon{stroke:var(--blue-ink)}
-.usebox{display:grid;gap:10px}
-.flash{scroll-margin-top:12px}.peek:not(.on) .bub{visibility:hidden}.flash:not(.flipped) .face.b{position:absolute;inset:0;min-height:0;overflow:hidden}
-.urow{display:grid;gap:5px}.ul{font-size:.82rem;color:var(--muted)}
-.uw{display:flex;flex-wrap:wrap;gap:6px}.uw span{background:var(--sand-soft);color:var(--ink);border-radius:10px;padding:4px 10px;font-size:.92rem;line-height:1.35}
-.uphrase{justify-self:start;background:var(--brown);color:var(--on-brown);border-radius:999px;padding:6px 16px;font-weight:600}
-.utip{border-top:1px solid var(--line);padding-top:10px;font-size:.92rem;line-height:1.4}
+.flash{scroll-margin-top:12px}.flash:not(.flipped) .face.b{position:absolute;inset:0;min-height:0;overflow:hidden}.peek:not(.on) .bub{visibility:hidden}
+.usebox .uw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.uw i{font-style:normal;color:var(--muted)}
+.uw b{background:var(--brown);color:var(--on-brown);border-radius:999px;padding:4px 13px;font-weight:600}.uw span{background:var(--sand-soft);color:var(--ink);border-radius:10px;padding:4px 10px;font-size:.92rem}
 .goals p{font-family:var(--display);font-size:1.4rem;line-height:1.3;font-style:italic}
 .sched{display:grid;gap:10px}
 .sched div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-variant-numeric:tabular-nums}
@@ -495,9 +492,9 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <details class="how">
       <summary>How the cards work</summary>
       <ol>
-        <li>Look at the graph and read the meaning and the three sentences. The first sentence is about the graph. One phrase is missing: you see only the first and last letter of each word.</li>
+        <li>Look at the graph and read the meaning and the two sentences. The first sentence is about the graph. One phrase is missing: you see only the first and last letter of each word.</li>
         <li>Say the phrase out loud. Then tap the card to check.</li>
-        <li>On the back, look at “How to use it”: the words you can put before and after the phrase. Listen and repeat. Then look at the new graph and answer the question out loud.</li>
+        <li>On the back, listen and repeat. Then look at the new graph and answer the question out loud.</li>
         <li>Be honest: did you say the exact phrase before you checked? Choose <b>I said it right</b>, <b>Almost</b> or <b>I didn't know</b>.</li>
         <li>Cards you know come back later and later. Cards you don't know come back soon. A few minutes a day is enough.</li>
       </ol>
@@ -828,21 +825,21 @@ const META = {
 "in the red zone":{"pos": "phrase", "ipa": "/ɪn ðə ˈred ˌzoʊn/", "pat": [["be", "in the red zone", ""]], "added": "2026-12-26"}
 };
 
-/* How to use each phrase: b/a = [label, words] before/after it, tip, alt = more front sentences (sentence 2 changes every time she sees the card) */
+/* Goes with: [before, up to 3 words after]. Kept short on purpose (Stacy, Dec 26) */
 const USE = {
-"the number of":{"b": [], "a": [["things you can count", ["late payments", "overdue tests", "duplicate payments", "reversal entries", "errors", "open cases"]], ["then", ["was 4", "increased", "fell to 2"]]], "tip": "The verb is singular: the number of errors was 10 (not were).", "alt": ["[The number of] {errors} fell to 2 in May.", "We check [the number of] {reversal entries} every month.", "At the end of June, [the number of] {open cases} was 12."]},
-"the share of":{"b": [], "a": [["part of a total", ["manual postings", "late payments", "overdue invoices", "tests completed on time", "tests with a negative result"]], ["then", ["was 1.5%", "increased to 3%", "fell to 5%"]]], "tip": "Use it with %. For money, say the amount of.", "alt": ["In May, [the share of] {overdue invoices} increased to 3%.", "This month, [the share of] {manual postings} is too high.", "We report [the share of] {tests with a negative result} every quarter."]},
-"the amount of":{"b": [], "a": [["money", ["money paid in advance", "customer overpayments", "customer debt", "tax", "cash"]], ["then", ["was €60,000", "increased", "went down"]]], "tip": "No “of” if there is no noun after it: the total amount paid in advance was €35,000.", "alt": ["In May, [the amount of] {customer debt} increased.", "What was [the amount of] {money paid in advance} in June?", "The report shows [the amount of] {cash} at the end of the month."]},
-"stood at":{"b": [["what?", ["our costs", "customer debt", "inflation", "the share of manual postings", "the number of open cases"]]], "a": [["number", ["4%", "€80,000", "12"]]], "tip": "It's just a fact at one moment. It doesn't say if the number is good or bad.", "alt": ["At the end of the year, {customer debt} [stood at] €50,000.", "In April, {the number} of open cases [stood at] 12.", "At the end of Q2, {the share} of late payments [stood at] 5%."]},
-"reached":{"b": [["what?", ["sales", "our costs", "customer debt", "the number of completed tests", "the share of manual postings"]]], "a": [["number or level", ["€90,000", "100", "the target", "the threshold", "the credit limit", "a record level"]]], "tip": "No “to” after it: it reached 100 (not reached to 100).", "alt": ["In Q4, {sales} [reached] a record level.", "In May, we [reached] {the target}.", "In June, the customer's debt [reached] {the credit limit}."]},
-"against a threshold of":{"b": [["the real number first", ["it was 1.5%", "it stood at 4%", "we had 8 overdue tests"]]], "a": [["the limit", ["1%", "3%", "5", "7 days", "€40,000"]]], "tip": "You can change one word: against a limit of, against a target of, against a budget of.", "alt": ["The payment delay was 9 days [against a threshold of] {7}.", "The share of late payments stood at 4% [against a threshold of] {3%}.", "Customer overpayments were €55,000 [against a threshold of] {€40,000}."]},
-"just below":{"b": [["what? + was / were", ["our costs were", "sales were", "the customer's debt was", "the share of manual postings was"]]], "a": [["the line", ["the threshold", "the limit", "the credit limit", "the budget", "the target", "last year's level"]]], "tip": "Very close to the line: 97 of 100. Don't forget was / were.", "alt": ["The customer's debt was [just below] {the credit limit}.", "In April, sales were [just below] {last year's level}.", "We had 4 overdue tests, [just below] {the limit} of 5."]},
-"well within":{"b": [["what? + was / were", ["our spending was", "all the numbers were", "the customer's debt was", "the share of manual postings was"]]], "a": [["the line", ["the threshold", "the limit", "the credit limit", "the budget", "the normal range"]]], "tip": "Far from the line: 30 of 100. For 97 of 100, say just below.", "alt": ["The customer's debt is [well within] {the credit limit}.", "This month, all the numbers are [well within] {the normal range}.", "The payment delay was 2 days, [well within] {the threshold}."]},
-"remained within":{"b": [["what?", ["our costs", "all our indicators", "the customer's debt", "the number of late payments"]]], "a": [["the line", ["the threshold", "the limit", "the credit limit", "the budget", "the normal range"]], ["how long?", ["all year", "this quarter", "from January to April"]]], "tip": "It's about a period, not one moment.", "alt": ["All year, the customer's debt [remained within] {the credit limit}.", "This quarter, the share of manual postings [remained within] {the normal range}.", "From May to July, the payment delay [remained within] {the threshold}."]},
-"went above":{"b": [["what?", ["our costs", "the customer's debt", "the number of overdue tests", "the share of late payments"]]], "a": [["the line", ["the threshold", "the limit", "the credit limit", "the budget", "the target", "5%"]]], "tip": "It's a movement: first under the line, then over it. No “was”: it went above (not it was went above).", "alt": ["In May, the customer's debt [went above] {the credit limit}.", "The share of late payments [went above] {5%} in June.", "In Q4, sales [went above] {the target}."]},
-"exceeded":{"b": [["who or what?", ["we", "the customer", "sales", "our costs", "the share of manual postings"]]], "a": [["the line", ["the threshold", "the limit", "the credit limit", "the spending limit", "the budget", "the target", "expectations"]]], "tip": "Good or bad? It depends on what comes after it: the target is good, the limit is bad.", "alt": ["In May, the customer [exceeded] {the credit limit}.", "This year, our sales [exceeded] {expectations}.", "Delivery costs [exceeded] {the budget} by €5,000."]},
-"almost twice":{"b": [["what? + was / were", ["our costs were", "the payment delay was", "the number of errors was", "the share of manual postings was"]]], "a": [["compare with", ["the threshold", "the limit", "the budget", "the usual number", "last year's number", "the average"]]], "tip": "A little less than ×2: 19 and 10. No “than”: almost twice the limit.", "alt": ["The number of errors was [almost twice] {last year's number}.", "The payment delay was [almost twice] {the average}.", "The customer's debt was [almost twice] {the credit limit}."]},
-"in the red zone":{"b": [["what? + verb", ["this indicator is", "late payments were", "three indicators are", "customer debt stayed"]]], "a": [["how long?", ["for two months", "all quarter", "for the first time this year"]]], "tip": "Don't forget was / were: it was in the red zone.", "alt": ["This month, three indicators {are} [in the red zone].", "Late payments {were} [in the red zone] for the first time this year.", "Customer debt {stayed} [in the red zone] all quarter."]}
+"the number of":["", ["late payments", "overdue tests", "duplicate payments"]],
+"the share of":["", ["manual postings", "late payments", "tests completed on time"]],
+"the amount of":["", ["money paid in advance", "customer overpayments", "tax"]],
+"stood at":["", ["4%", "€80,000", "12"]],
+"reached":["", ["€90,000", "100", "the target"]],
+"against a threshold of":["", ["1%", "5", "7 days"]],
+"just below":["was / were", ["the threshold", "the budget", "the target"]],
+"well within":["was / were", ["the threshold", "the limit", "the budget"]],
+"remained within":["", ["the threshold", "the limit", "the budget"]],
+"went above":["", ["the threshold", "the limit", "the budget"]],
+"exceeded":["", ["the threshold", "the limit", "the target"]],
+"almost twice":["was / were", ["the threshold", "the budget", "the usual number"]],
+"in the red zone":["was / were", []]
 };
 
 const PHOTOS = {};
@@ -861,7 +858,7 @@ const PROFILE = {
   plan: null   /* {title, intro, blocks:[{name, sub, skills:[]}], every:[], homework:{note, items:[]}} */
 };
 try{ Object.assign(PROFILE, window.__PROFILE || {}); }catch(e){}
-const DAILY_CAP = 12;
+const DAILY_CAP = 6;
 /* Pop-ups: a random pose (never the same twice in a row) after any finished card set or all homework.
    flat = a photo edge is cut flat (bottom, or bottom + right for edge), so it stays upright and hides that edge. */
 const POSES = [
@@ -916,7 +913,7 @@ const isNew = w => !st(w);
 const isDue = w => st(w) && st(w).due <= today();
 const grow = i => i < 1 ? 1 : i < 3 ? 3 : i < 7 ? 7 : Math.min(180, Math.round(i*2));
 const doneToday = () => store.log[today()] || 0;
-const DAILY_MIN = 8;
+const DAILY_MIN = 6;
 let early = new Set();
 /* ===== NEW CARDS FIRST (shared) ===== */
 /* Cards with META[w].added (YYYY-MM-DD) in the last 14 days come first while unseen, and the cards box says so.
@@ -1277,16 +1274,15 @@ function graph(c){
   }
   return '<div class="graph"><div class="gt"><b>'+esc(c.title)+'</b>'+(c.t?'<span><i></i>'+esc((c.tl||"threshold")+": "+val(c.t))+'</span>':c.zone?'<span><i class="z"></i>red zone</span>':'')+'</div><svg viewBox="0 0 300 '+H+'" role="img" aria-label="'+esc(alt)+'">'+o+'</svg></div>';
 }
+/* Front: the graph sentence + ONE more. The second one alternates: from our lesson, then another example. */
 const turnN = {};
 function frontSentences(w){
-  const ex = CARDS[w].ex.slice(), u = USE[w]; if(!u || !u.alt) return ex;
-  const all = [ex[1]].concat(u.alt); turnN[w] = w in turnN ? turnN[w]+1 : ((st(w)||{}).n||0);
-  ex[1] = all[turnN[w] % all.length]; return ex;
+  const ex = CARDS[w].ex; turnN[w] = w in turnN ? turnN[w]+1 : ((st(w)||{}).n||0);
+  const own = turnN[w] % 2 === 0; return [[ex[0],false],[ex[own?2:1],own]];
 }
-function useHTML(w, pat){
-  const u = USE[w]; if(!u) return patternHTML(pat);
-  const row = ([l,ws]) => '<div class="urow"><span class="ul">'+esc(l)+'</span><div class="uw">'+ws.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></div>';
-  return '<div class="colbox usebox"><div class="label">How to use it</div>'+u.b.map(row).join("")+'<div class="uphrase">'+esc(w)+'</div>'+u.a.map(row).join("")+'<p class="utip">'+esc(u.tip)+'</p></div>';
+function useHTML(w){
+  const [b,a] = USE[w];
+  return '<div class="colbox usebox"><div class="label">What goes with it</div><div class="uw">'+(b?'<i>'+esc(b)+'</i>':'')+'<b>'+esc(w)+'</b>'+a.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></div>';
 }
 function showCard(){
   const w = queue[0], c = CARDS[w], m = META[w];
@@ -1294,14 +1290,14 @@ function showCard(){
   $("againTag").hidden = !missed.has(w);
   $("front").innerHTML =
     '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+graph(c.g)+
-    '<ol class="ex">'+frontSentences(w).map((s,k)=>{ const own = k===2 && !c.noOwn; return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
+    '<ol class="ex">'+frontSentences(w).map(([s,own])=>{ return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
     '<div class="tap">Say the phrase, then tap to check</div>';
   $("backFace").innerHTML =
     '<div class="ans"><span class="pos">('+esc(m.pos)+')</span><div class="answer">'+esc(w)+'</div>'+(m.past?'<div class="pastf"><span>Прошедшее время:</span> '+esc(m.past)+'</div>':'')+
         '<span class="say" role="button" tabindex="0" id="say" aria-label="Listen"><span>'+esc(m.ipa)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>'+
     '<div class="sayerr" id="sayerr"></div></div>'+
-    useHTML(w, m.pat)+
-    '<div class="turn"><div class="label">Your turn</div>'+graph(c.gb)+'<p>'+esc(c.q)+'</p><span class="turn-hint">Answer out loud with the phrase. Then say one true sentence about your own work: use other words before and after the phrase.</span></div>'+
+    useHTML(w)+
+    '<div class="turn"><div class="label">Your turn</div>'+graph(c.gb)+'<p>'+esc(c.q)+'</p><span class="turn-hint">Answer out loud with the phrase.</span></div>'+
     '<div class="tap">Tap to see the sentences again</div>';
   const say = $("say"), speak = e => { e.stopPropagation(); e.preventDefault(); play(w); };
   say.addEventListener("click", speak);
@@ -1315,7 +1311,7 @@ function flip(){
   if($("flash").classList.contains("flipped")){
     $("rate").hidden = false; $("checkhint").hidden = true;
     const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(()=>{ try{ const tall = $("flash").offsetHeight > innerHeight*.75; $(tall ? "flash" : "rate").scrollIntoView({behavior: calm ? "auto" : "smooth", block: tall ? "start" : "nearest"}); }catch(e){} }, 350);
+    setTimeout(()=>{ try{ const tall = $("flash").offsetHeight > innerHeight*.7; $(tall ? "flash" : "rate").scrollIntoView({behavior: calm ? "auto" : "smooth", block: tall ? "start" : "nearest"}); }catch(e){} }, 350);
   }
 }
 $("flash").addEventListener("click", flip);

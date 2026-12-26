@@ -196,5 +196,5 @@ the focus box shows "See our plan" while it is set. Cards (from Dec 26) are the 
 spec in the comment above `graph()`. Made-up figures only (public repo). All graphs and sentences are about her job (controls, payments, tests, costs, sales); sentences 1–2 follow dictionary patterns, sentence 3 is from the lesson.
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
 Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Pay button (shared 35 € Stripe link) shows on the front page whenever the next lesson is unpaid.
-`USE[w]` (Dec 26) = the "How to use it" box on the back: `b` / `a` = [label, words] before / after the phrase, `tip`, and `alt` = three more front sentences.
-Sentence 2 on the front changes every time she sees the card (ex[1] → alt), so she practises new collocations; sentence 1 stays with the graph.
+Kept light on purpose (Stacy, Dec 26: too much on a card confuses her). Front = meaning, graph, the graph sentence + ONE more (lesson sentence and another
+example take turns). Back = phrase, audio, `USE[w]` = [before, up to 3 words after], one graph question. Max 6 cards a day. Don't add tips or longer lists.
