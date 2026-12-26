@@ -410,6 +410,11 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
 .track .tdo .t{flex:1;min-width:0;display:grid;gap:3px;line-height:1.4}
 .track .tdo .t span{font-size:.92rem}
 .track .tdo .arr{font-size:1.4rem;color:var(--muted)}
+.track .cans{display:grid;gap:8px}
+.track .can{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;text-align:left;font:inherit;line-height:1.35;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.track .can .bx{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center;flex:none;font-size:.85rem;font-weight:700}
+.track .can[aria-pressed="true"]{background:var(--blue-soft)}
+.track .can[aria-pressed="true"] .bx{background:var(--brown);border-color:var(--brown);color:var(--on-brown)}
 .eplan .okd{color:var(--brown);font-weight:700;white-space:nowrap}
 .planlink{justify-self:start;border:0;border-radius:999px;background:var(--brown);color:var(--on-brown);padding:12px 18px;font-family:var(--caps);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .planlink i{font-style:normal;margin-left:4px}
@@ -1189,13 +1194,17 @@ var progWeek = 0;
 function renderTrack(){
   const T = PROFILE.track, E = PROFILE.plan, el = $("track"), B = T && E && E.blocks[(T.block||1)-1];
   el.hidden = !B; if(!B) return;
-  const D = T.done||{}, n = B.skills.filter(x=>D[x]).length, c = counts(ALL);
+  const D = T.done||{}, n = B.skills.filter(x=>D[x]).length, c = counts(ALL), C = store.can||{}, open = !!T.check || n===B.skills.length;
   el.innerHTML = '<span class="eyebrow">Block '+(T.block||1)+' of '+E.blocks.length+'</span><h2>'+esc(B.name)+'</h2>'+
     (T.goal?'<p class="tgoal"><b>Our goal for this block</b>'+esc(T.goal)+'</p>':'')+
     '<h3>What we covered: '+n+' of '+B.skills.length+'</h3><div class="tbar"><i style="width:'+(100*n/B.skills.length)+'%"></i></div>'+
     '<ul>'+B.skills.map(x=>'<li class="'+(D[x]?'on':'')+'"><span class="ck" aria-label="'+(D[x]?'covered':'not yet')+'">'+(D[x]?'✓':'')+'</span><span class="n">'+esc(x)+'</span>'+(D[x]?'<span class="d">'+esc(D[x])+'</span>':'')+'</li>').join("")+'</ul>'+
     ((T.practise||[]).length?'<h3>'+esc(T.practiseTitle||"To practise now")+'</h3>'+T.practise.map(p=>'<button class="tdo" data-tgo="'+esc(p.go||"cards")+'"><span class="t"><b>'+esc(p.title)+'</b>'+(p.note?'<span>'+esc(p.note)+'</span>':'')+
-      ((p.go||"cards")==="cards"?'<span>'+(c.l+c.k)+' of '+ALL.length+' cards started, '+c.k+' know well</span>':'')+'</span><span class="arr" aria-hidden="true">›</span></button>').join(""):'');
+      ((p.go||"cards")==="cards"?'<span>'+(c.l+c.k)+' of '+ALL.length+' cards started, '+c.k+' know well</span>':'')+'</span><span class="arr" aria-hidden="true">›</span></button>').join(""):'')+
+    '<h3>'+(open?'I can do it':'After this block')+'</h3>'+(open?'<p class="note">Check everything you can do now. If you\'re not sure, leave it empty and we\'ll practise it again.</p><div class="cans">'+
+      B.skills.map((x,i)=>'<button class="can" data-can="'+i+'" aria-pressed="'+!!C[x]+'"><span class="bx" aria-hidden="true">'+(C[x]?'✓':'')+'</span>'+esc(x)+'</button>').join("")+'</div>'
+      :'<p class="note">You\'ll go over this list and check everything you can do.</p>');
+  el.querySelectorAll("[data-can]").forEach(b=>b.addEventListener("click",()=>{ const x = B.skills[b.dataset.can]; store.can = store.can||{}; if(store.can[x]) delete store.can[x]; else store.can[x] = today(); save(); renderTrack(); }));
   el.querySelectorAll("[data-tgo]").forEach(b=>b.addEventListener("click",()=>{ show(b.dataset.tgo); scrollTo(0,0); }));
 }
 function renderProgress(){

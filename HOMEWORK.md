@@ -203,3 +203,5 @@ Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows 
 `profile.track` = progress against the plan (top of Progress; ticks also show on My plan): `{block:1, goal, done:{"<skill exactly as in plan>":"23 Dec"},
 practiseTitle, practise:[{title, note, go:"cards"|"homework"|"watch"}]}`. After each lesson: add the covered skills with the lesson date and replace
 `practise`. Next block = change `block` and `goal`, keep `done`. `app_profile_patch` replaces the whole `track` key, so send all of it.
+"I can do it" checklist (the student checks each skill herself) opens in Progress when every skill in the block is in `done`, or earlier with
+`track.check: true`. Her checks are saved in `student_state` → `cards.can` = `{"<skill>": day number}`. Look at them before changing `block`.
