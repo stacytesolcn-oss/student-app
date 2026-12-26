@@ -193,6 +193,6 @@ Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page 
 (`lessons[0].from`). All her details are only in the database, not in the page file.
 `profile.plan` = the January–June plan shown on My plan: `{title, intro, blocks:[{name, sub, skills}], every, homework:{note, items}}`;
 the focus box shows "See our plan" while it is set. Cards (from Dec 26) are the usual format plus a graph on each side: `CARDS[w].g` (front, sentence 1 describes it) and `.gb` (back, under Your turn);
-spec in the comment above `graph()`. Made-up figures only (public repo). Sentences 1–2 come from other fields, sentence 3 from the lesson.
+spec in the comment above `graph()`. Made-up figures only (public repo). All graphs and sentences are about her job (controls, payments, tests, costs, sales); sentences 1–2 follow dictionary patterns, sentence 3 is from the lesson.
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
-Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. No Pay button (Stacy, Dec 26): the evening-before reminder is enough.
+Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Pay button (shared 35 € Stripe link) shows on the front page whenever the next lesson is unpaid.
