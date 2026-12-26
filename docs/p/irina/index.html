@@ -395,6 +395,16 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
 .eplan .every{background:var(--butter-soft);border-color:transparent}
 .planlink{justify-self:start;border:0;border-radius:999px;background:var(--brown);color:var(--on-brown);padding:12px 18px;font-family:var(--caps);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .planlink i{font-style:normal;margin-left:4px}
+.graph{background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px 8px}
+.turn .graph{padding:4px 0 0;border-radius:0}
+.graph .gt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:.86rem;line-height:1.35;margin-bottom:6px}
+.graph .gt b{font-weight:600}.graph .gt span{color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.graph .gt i{width:18px;border-top:2px dashed var(--ink)}.graph .gt i.z{height:10px;border:0;border-radius:3px;background:#C0453A;opacity:.35}
+.graph svg{display:block;width:100%;height:auto;overflow:visible}
+.graph text{font-family:var(--body);font-size:13px;fill:var(--muted)}.graph text.hl,.graph text.v{fill:var(--ink);font-weight:700}.graph text.bigv{font-size:28px}
+.graph .on{fill:var(--blue-ink)}.graph .off{fill:var(--sand);opacity:.55}.graph text.in{fill:var(--card)}
+.graph .ln{fill:none;stroke:var(--sand);stroke-width:2.5}.graph .th{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:6 4}
+.graph .zone{fill:#C0453A;opacity:.2}.graph .ring,.graph .ringon{fill:none;stroke-width:22;stroke:var(--sand-soft)}.graph .ringon{stroke:var(--blue-ink)}
 .goals p{font-family:var(--display);font-size:1.4rem;line-height:1.3;font-style:italic}
 .sched{display:grid;gap:10px}
 .sched div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-variant-numeric:tabular-nums}
@@ -479,9 +489,9 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
     <details class="how">
       <summary>How the cards work</summary>
       <ol>
-        <li>Read the meaning and the three sentences. One phrase is missing: you see only the first and last letter of each word.</li>
+        <li>Look at the graph and read the meaning and the three sentences. The first sentence is about the graph. One phrase is missing: you see only the first and last letter of each word.</li>
         <li>Say the phrase out loud. Then tap the card to check.</li>
-        <li>On the back, look at the words that go before and after it. Listen and repeat. Answer the question out loud.</li>
+        <li>On the back, look at the words that go before and after it. Listen and repeat. Then look at the new graph and answer the question out loud.</li>
         <li>Be honest: did you say the exact phrase before you checked? Choose <b>I said it right</b>, <b>Almost</b> or <b>I didn't know</b>.</li>
         <li>Cards you know come back later and later. Cards you don't know come back soon. A few minutes a day is enough.</li>
       </ol>
@@ -780,16 +790,43 @@ html,body{overflow-x:clip}
 
 /* ex: 3 sentences. [ ] = the gapped phrase, { } = words that go with it (bold). The 3rd sentence is from our lessons unless noOwn:true. */
 const CARDS = {
+"the number of":{"def": "how many: things you can count (people, cases, payments)", "ex": ["[The number of] {late trains} today was five.", "[The number of] {people} in our group is small.", "In April, [the number of] {late payments} was 3."], "q": "What can you say about new clients this month?", "g": {"k": "dots", "title": "Late trains today", "n": 5, "unit": "trains"}, "gb": {"k": "dots", "title": "New clients this month", "n": 8, "unit": "clients"}},
+"the share of":{"def": "what part of the total, usually in %", "ex": ["[The share of] {people who work from home} is 30%.", "Last year, [the share of] {online sales} was 45%.", "In June, [the share of] {manual postings} was 1.5%."], "q": "What can you say about tests completed on time?", "g": {"k": "pie", "title": "People who work from home", "p": 30}, "gb": {"k": "pie", "title": "Tests completed on time", "p": 90}},
+"the amount of":{"def": "how much: money, or things you can't count (water, time)", "ex": ["[The amount of] {money} we spent on food was €400.", "Check [the amount of] {sugar} in this drink.", "[The amount of] {money paid in advance} was about 4 million rubles."], "q": "This is the budget for a trip. What can you say about the hotel?", "g": {"k": "bar", "title": "Our spending, €", "labels": ["Rent", "Food", "Taxi", "Gym"], "v": [900, 400, 150, 80], "hi": [1], "u": "€"}, "gb": {"k": "bar", "title": "Money for a trip, €", "labels": ["Flights", "Hotel", "Food", "Tours"], "v": [350, 700, 250, 120], "hi": [1], "u": "€"}},
+"stood at":{"def": "was. We use it to say a number at one moment", "ex": ["In March, {the price} of a ticket [stood at] €180.", "At midday, {the temperature} [stood at] 31 degrees.", "In May, {the share} of manual postings [stood at] 0.6%."], "q": "How many visitors were there in February? Say the number.", "g": {"k": "bar", "title": "Ticket price, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [150, 210, 180, 240], "hi": [2], "u": "€"}, "gb": {"k": "bar", "title": "Visitors to a museum", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [300, 400, 350, 500], "hi": [1]}},
+"reached":{"def": "went up to this number", "ex": ["In July, {the temperature} in Madrid [reached] 36 degrees.", "Last week, our page [reached] 10,000 followers.", "In July, {the share} of manual postings [reached] 0.9%."], "q": "What happened to the number of followers by April?", "g": {"k": "line", "title": "Temperature in Madrid, °C", "labels": ["Apr", "May", "Jun", "Jul"], "v": [18, 24, 30, 36], "hi": [3], "u": "°"}, "gb": {"k": "line", "title": "Instagram followers", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [200, 450, 700, 1000], "hi": [3]}},
+"against a threshold of":{"def": "compared with a limit of. First say the real number, then the limit", "ex": ["On Wednesday, the noise level was 70 decibels [against a threshold of] {60}.", "The room was at 27 degrees [against a threshold of] {25}.", "In June, it was 1.5% [against a threshold of] {1%}."], "q": "Look at March. Say the real delivery time, then compare it with the limit.", "g": {"k": "bar", "title": "Noise in the office, dB", "labels": ["Mon", "Tue", "Wed", "Thu"], "v": [50, 55, 70, 52], "hi": [2], "t": 60}, "gb": {"k": "bar", "title": "Delivery time, days", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [3, 4, 8, 4], "hi": [2], "t": 5}},
+"just below":{"def": "under the limit, but very close to it", "ex": ["At 10:20, the car's speed was [just below] {the limit}.", "The trip cost €980, [just below] {our budget} of €1,000.", "In June, the share of manual postings was [just below] {the threshold}."], "q": "The limit is 23 kg. What can you say about bag 3?", "g": {"k": "bar", "title": "Speed of a car, km/h", "labels": ["10:00", "10:10", "10:20", "10:30"], "v": [35, 42, 48, 38], "hi": [2], "t": 50, "tl": "limit"}, "gb": {"k": "bar", "title": "Weight of the bags, kg", "labels": ["Bag 1", "Bag 2", "Bag 3", "Bag 4"], "v": [15, 18, 22, 12], "hi": [2], "t": 23, "tl": "limit"}},
+"well within":{"def": "under the limit, with a lot of space left", "ex": ["In February, our spending was [well within] {the budget}.", "My bag weighs 8 kilos, so it's [well within] {the limit}.", "In May, the share of manual postings was [well within] {the threshold}."], "q": "Look at 10:20. Was the car's speed a problem? Why not?", "g": {"k": "bar", "title": "Our spending, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [850, 300, 900, 800], "hi": [1], "t": 1000, "tl": "budget", "u": "€"}, "gb": {"k": "bar", "title": "Speed of a car, km/h", "labels": ["10:00", "10:10", "10:20", "10:30"], "v": [42, 46, 15, 44], "hi": [2], "t": 50, "tl": "limit"}},
+"remained within":{"def": "stayed under the limit the whole time", "ex": ["From Monday to Thursday, the temperature [remained within] {the limit}.", "This year, our travel costs [remained within] {the budget}.", "The number of late payments [remained within] {the threshold}."], "q": "Look at all four months. Did this team spend too much?", "g": {"k": "line", "title": "Temperature in the office, °C", "labels": ["Mon", "Tue", "Wed", "Thu"], "v": [20, 22, 21, 23], "hi": [0, 1, 2, 3], "t": 25, "tl": "limit"}, "gb": {"k": "line", "title": "Team spending, €", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [600, 750, 650, 800], "hi": [0, 1, 2, 3], "t": 1000, "tl": "budget"}},
+"went above":{"def": "was under the limit, then moved over it", "ex": ["On Wednesday, the temperature in the office [went above] {the limit}.", "In summer, the price of a room [went above] €100.", "In June, the share of manual postings [went above] {the threshold}."], "q": "What happened to the noise level at 11:00?", "g": {"k": "line", "title": "Temperature in the office, °C", "labels": ["Mon", "Tue", "Wed", "Thu"], "v": [20, 22, 27, 28], "hi": [2, 3], "t": 25, "tl": "limit"}, "gb": {"k": "line", "title": "Noise in the office, dB", "labels": ["9:00", "10:00", "11:00", "12:00"], "v": [45, 52, 68, 72], "hi": [2, 3], "t": 60, "tl": "limit"}},
+"exceeded":{"def": "was more than the limit or target. More formal than “was over”", "ex": ["In March, ticket sales [exceeded] {the target}.", "The driver [exceeded] {the speed limit}.", "In June, the share of manual postings [exceeded] {the threshold} for the first time this year."], "q": "The limit is 23 kg. Which bag is a problem? Say why.", "g": {"k": "bar", "title": "Tickets sold", "labels": ["Jan", "Feb", "Mar", "Apr"], "v": [60, 75, 130, 90], "hi": [2], "t": 100, "tl": "target"}, "gb": {"k": "bar", "title": "Weight of the bags, kg", "labels": ["Bag 1", "Bag 2", "Bag 3", "Bag 4"], "v": [18, 20, 29, 16], "hi": [2], "t": 23, "tl": "limit"}},
+"almost twice":{"def": "nearly two times this number", "ex": ["In August, the price of a room was [almost twice] {the usual price}.", "The new office is [almost twice] {the size} of the old one.", "In June, the share of manual postings was [almost twice] {the threshold}."], "q": "Compare the number of visitors on Saturday with a usual day.", "g": {"k": "bar", "title": "Price of a hotel room, €", "labels": ["Jun", "Jul", "Aug", "Sep"], "v": [90, 110, 190, 95], "hi": [2], "t": 100, "tl": "usual price", "u": "€"}, "gb": {"k": "bar", "title": "Visitors to a café", "labels": ["Thu", "Fri", "Sat", "Sun"], "v": [45, 55, 96, 52], "hi": [2], "t": 50, "tl": "usual day"}},
+"in the red zone":{"def": "at a bad or dangerous level. It can be too high or too low", "ex": ["At 6 pm, my battery {was} [in the red zone].", "We spent too much, and now our budget {is} [in the red zone].", "In June, the share of manual postings {was} [in the red zone]."], "q": "What was the problem with the temperature on Wednesday?", "g": {"k": "bar", "title": "Phone battery, %", "labels": ["9 am", "12 pm", "3 pm", "6 pm"], "v": [90, 65, 40, 10], "hi": [3], "u": "%", "zone": [0, 20]}, "gb": {"k": "bar", "title": "Temperature in the server room, °C", "labels": ["Mon", "Tue", "Wed", "Thu"], "v": [20, 22, 33, 23], "hi": [2], "u": "°", "zone": [27, 40]}}
 };
 
 /* part of speech, IPA (American), and what goes before / after: [before, phrase form, after] */
 const META = {
+"the number of":{"pos": "phrase", "ipa": "/ðə ˈnʌm.bɚ əv/", "pat": [["", "the number of", "people / cases / payments"]], "added": "2026-12-26"},
+"the share of":{"pos": "phrase", "ipa": "/ðə ˈʃer əv/", "pat": [["", "the share of", "people / sales / manual postings"]], "added": "2026-12-26"},
+"the amount of":{"pos": "phrase", "ipa": "/ði əˈmaʊnt əv/", "pat": [["", "the amount of", "money / time / sugar"]], "added": "2026-12-26"},
+"stood at":{"pos": "verb phrase", "ipa": "/ˈstʊd æt/", "pat": [["the price / temperature / share", "stood at", "+ number"]], "added": "2026-12-26"},
+"reached":{"pos": "verb", "ipa": "/riːtʃt/", "pat": [["the temperature / share", "reached", "+ number"]], "added": "2026-12-26"},
+"against a threshold of":{"pos": "phrase", "ipa": "/əˈɡenst ə ˈθreʃ.hoʊld əv/", "pat": [["was + number", "against a threshold of", "+ number"]], "added": "2026-12-26"},
+"just below":{"pos": "phrase", "ipa": "/ˈdʒʌst bɪˈloʊ/", "pat": [["be", "just below", "the limit / threshold / budget"]], "added": "2026-12-26"},
+"well within":{"pos": "phrase", "ipa": "/ˈwel wɪˈðɪn/", "pat": [["be", "well within", "the limit / threshold / budget"]], "added": "2026-12-26"},
+"remained within":{"pos": "verb phrase", "ipa": "/rɪˈmeɪnd wɪˈðɪn/", "pat": [["", "remained within", "the limit / threshold / budget"]], "added": "2026-12-26"},
+"went above":{"pos": "verb phrase", "ipa": "/ˈwent əˈbʌv/", "pat": [["", "went above", "the limit / threshold / + number"]], "added": "2026-12-26"},
+"exceeded":{"pos": "verb · formal", "ipa": "/ɪkˈsiː.dɪd/", "pat": [["", "exceeded", "the limit / threshold / target"]], "added": "2026-12-26"},
+"almost twice":{"pos": "phrase", "ipa": "/ˈɑːl.moʊst ˈtwaɪs/", "pat": [["be", "almost twice", "the price / size / threshold"]], "added": "2026-12-26"},
+"in the red zone":{"pos": "phrase", "ipa": "/ɪn ðə ˈred ˌzoʊn/", "pat": [["be", "in the red zone", ""]], "added": "2026-12-26"}
 };
 
 const PHOTOS = {};
 
 /* Topic decks for extra practice. New cards are introduced in deck order, then any card not in a deck. */
 const TOPICS = [
+ {"name": "My numbers", "sub": "Results, limits and thresholds", "color": "plum", "words": ["the number of", "the share of", "the amount of", "stood at", "reached", "against a threshold of", "just below", "well within", "remained within", "went above", "exceeded", "almost twice", "in the red zone"]}
 ];
 
 const ALL = Object.keys(CARDS);
@@ -1191,12 +1228,38 @@ function patternHTML(pat){
     (hasL?'<div class="hd hl">before</div>':'')+'<div></div>'+(hasR?'<div class="hd">after</div>':'')+
     pat.map(r=>(hasL?'<div class="l">'+esc(r[0])+'</div>':'')+'<div class="m">'+esc(r[1])+'</div>'+(hasR?'<div class="r">'+esc(r[2])+'</div>':'')).join("")+'</div></div>';
 }
+/* ---------- graphs on cards: CARDS[w].g (front), .gb (back). Example data only, never the student's real figures ----------
+   {k:"bar"|"line", title, labels, v, hi:[highlighted], t?:threshold, tl?:its name, u?:unit, zone?:[from,to]} · {k:"dots", n, unit} · {k:"pie", p} */
+function graph(c){
+  if(!c) return "";
+  const T = (x,y,t,o="") => '<text x="'+x+'" y="'+y+'" '+o+'>'+esc(t)+'</text>', val = v => c.u==="€" ? "€"+v : v+(c.u||"");
+  let o = "", alt = c.title+": ", H = 150;
+  if(c.k==="dots"){ H = 70; const x0 = 150-(c.n-1)*14; for(let i=0;i<c.n;i++) o += '<circle class="on" cx="'+(x0+i*28)+'" cy="22" r="10"/>'; o += T(150,60,c.n+" "+c.unit,'text-anchor="middle" class="v"'); alt += c.n+" "+c.unit; }
+  else if(c.k==="pie"){ H = 120; const L = 2*Math.PI*30; o = '<circle class="ring" cx="110" cy="60" r="30"/><circle class="ringon" cx="110" cy="60" r="30" transform="rotate(-90 110 60)" stroke-dasharray="'+(L*c.p/100)+' '+L+'"/>'+T(185,69,c.p+"%",'class="v bigv"'); alt += c.p+"%"; }
+  else {
+    const max = Math.max(...c.v, c.t||0, c.zone&&c.zone[0]>0?c.zone[0]:0)*1.18, b = 126, y = v => b - v/max*112, X = i => 48+i*68, hi = i => c.hi.includes(i);
+    if(c.zone){ const top = y(Math.min(c.zone[1],max)), bot = y(c.zone[0]); o += '<rect class="zone" x="0" y="'+top+'" width="300" height="'+(bot-top)+'"/>'; }
+    if(c.k==="line") o += '<polyline class="ln" points="'+c.v.map((v,i)=>X(i)+","+y(v)).join(" ")+'"/>';
+    c.v.forEach((v,i)=>{
+      o += c.k==="line" ? '<circle class="'+(hi(i)?"on":"off")+'" cx="'+X(i)+'" cy="'+y(v)+'" r="'+(hi(i)?6:4)+'"/>' : '<rect class="'+(hi(i)?"on":"off")+'" x="'+(X(i)-20)+'" y="'+y(v)+'" width="40" height="'+(b-y(v))+'" rx="3"/>';
+      o += T(X(i),144,c.labels[i],'text-anchor="middle"'+(hi(i)?' class="hl"':''));
+    });
+    if(c.t) o += '<line class="th" x1="0" x2="300" y1="'+y(c.t)+'" y2="'+y(c.t)+'"/>';
+    const hit = yy => c.t && y(c.t) > yy-15 && y(c.t) < yy+4; /* number would sit on the threshold line */
+    const under = c.k==="line" && c.v.some((v,i)=>hi(i) && hit(y(v)-11));
+    c.v.forEach((v,i)=>{ if(!hi(i)) return; let yy = y(v)+17;
+      if(c.k==="bar" && y(v) < b-26){ if(hit(yy)) yy = y(c.t)+17; o += T(X(i),yy,val(v),'text-anchor="middle" class="v in"'); }
+      else o += T(X(i),c.k==="line" ? y(v)+(under?22:-11) : y(v)-6,val(v),'text-anchor="middle" class="v"'); });
+    alt += c.v.map((v,i)=>c.labels[i]+" "+val(v)).join(", ")+(c.t?"; "+(c.tl||"threshold")+" "+val(c.t):"");
+  }
+  return '<div class="graph"><div class="gt"><b>'+esc(c.title)+'</b>'+(c.t?'<span><i></i>'+esc((c.tl||"threshold")+": "+val(c.t))+'</span>':c.zone?'<span><i class="z"></i>red zone</span>':'')+'</div><svg viewBox="0 0 300 '+H+'" role="img" aria-label="'+esc(alt)+'">'+o+'</svg></div>';
+}
 function showCard(){
   const w = queue[0], c = CARDS[w], m = META[w];
   $("flash").classList.remove("flipped");
   $("againTag").hidden = !missed.has(w);
   $("front").innerHTML =
-    '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+
+    '<div><div class="label">Meaning</div><div class="def">'+esc(c.def)+'</div></div>'+graph(c.g)+
     '<ol class="ex">'+c.ex.map((s,k)=>{ const own = k===2 && !c.noOwn; return '<li'+(own?' class="own"':'')+'>'+(own?'<span class="own-tag">From our lesson</span>':'')+sentence(s)+'</li>'; }).join("")+'</ol>'+
     '<div class="tap">Say the phrase, then tap to check</div>';
   $("backFace").innerHTML =
@@ -1204,7 +1267,7 @@ function showCard(){
     '<div class="ans"><span class="pos">('+esc(m.pos)+')</span><div class="answer">'+esc(w)+'</div>'+(m.past?'<div class="pastf"><span>Прошедшее время:</span> '+esc(m.past)+'</div>':'')+
         '<span class="say" role="button" tabindex="0" id="say" aria-label="Listen"><span>'+esc(m.ipa)+'</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span>'+
     '<div class="sayerr" id="sayerr"></div></div>'+
-    '<div class="turn"><div class="label">Your turn</div><p>'+esc(c.q)+'</p><span class="turn-hint">Answer out loud. Use the phrase and the words that go with it (before and after).</span></div>'+
+    '<div class="turn"><div class="label">Your turn</div>'+graph(c.gb)+'<p>'+esc(c.q)+'</p><span class="turn-hint">Answer out loud. Use the phrase and the words that go with it (before and after).</span></div>'+
     '<div class="tap">Tap to see the sentences again</div>';
   const say = $("say"), speak = e => { e.stopPropagation(); e.preventDefault(); play(w); };
   say.addEventListener("click", speak);

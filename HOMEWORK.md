@@ -192,6 +192,7 @@ The lesson tile then says "On break", and the package box shows the `pack` text.
 Slug `irina`, row name "Irina", fullName "Irina BMW", Madrid time, English page from Tatiana's template. Back on Wed 13 Jan 2027, 09:00
 (`lessons[0].from`). All her details are only in the database, not in the page file.
 `profile.plan` = the January–June plan shown on My plan: `{title, intro, blocks:[{name, sub, skills}], every, homework:{note, items}}`;
-the focus box shows "See our plan" while it is set. The page works with no cards ("coming soon"); add `CARDS`, `META`, `TOPICS` as usual.
+the focus box shows "See our plan" while it is set. Cards (from Dec 26) are the usual format plus a graph on each side: `CARDS[w].g` (front, sentence 1 describes it) and `.gb` (back, under Your turn);
+spec in the comment above `graph()`. Made-up figures only (public repo). Sentences 1–2 come from other fields, sentence 3 from the lesson.
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
-Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Still empty: `stripe`.
+Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. No Pay button (Stacy, Dec 26): the evening-before reminder is enough.
