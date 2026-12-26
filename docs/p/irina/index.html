@@ -393,6 +393,24 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
 .eplan ul{margin:0;padding:14px 18px 16px 36px;display:grid;gap:8px;font-size:1rem;line-height:1.4}
 .eplan .panel ul{padding:0 0 0 20px}
 .eplan .every{background:var(--butter-soft);border-color:transparent}
+.track{display:grid;gap:12px}
+.track h2{font-size:1.75rem;line-height:1.1}
+.track h3{margin-top:6px}
+.track .tgoal{background:var(--blue-soft);border-radius:16px;padding:12px 14px;line-height:1.45}
+.track .tgoal b{display:block;font-size:.88rem;margin-bottom:2px}
+.track .tbar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.track .tbar i{display:block;height:100%;background:var(--brown)}
+.track ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.track li{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.track li .ck,.eplan li .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;flex:none;font-size:.8rem;font-weight:700}
+.track li.on .ck{background:var(--brown);border-color:var(--brown);color:var(--on-brown)}
+.track li .n{flex:1;min-width:0}
+.track li .d{color:var(--muted);font-size:.86rem;white-space:nowrap;line-height:1.6}
+.track .tdo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--butter-soft);border:0;border-radius:16px;padding:12px 14px}
+.track .tdo .t{flex:1;min-width:0;display:grid;gap:3px;line-height:1.4}
+.track .tdo .t span{font-size:.92rem}
+.track .tdo .arr{font-size:1.4rem;color:var(--muted)}
+.eplan .okd{color:var(--brown);font-weight:700;white-space:nowrap}
 .planlink{justify-self:start;border:0;border-radius:999px;background:var(--brown);color:var(--on-brown);padding:12px 18px;font-family:var(--caps);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .planlink i{font-style:normal;margin-left:4px}
 .graph{background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px 8px}
@@ -532,6 +550,7 @@ details.how ol{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size
       <h1>Progress</h1>
       <div class="rule"></div>
     </div>
+    <div class="panel track" id="track" hidden></div>
     <div class="panel tracker">
       <div class="top"><span class="eyebrow">My English this week</span><span class="tcount" id="tcount"></span></div>
       <div class="days" id="days"></div>
@@ -1082,8 +1101,8 @@ function renderProfile(){
 let planDrawn = "";
 function renderPlan(){
   const E = PROFILE.plan, el = $("engPlan"); $("planLink").hidden = el.hidden = !E;
-  const key = JSON.stringify(E||null); if(!E || key === planDrawn) return; planDrawn = key; /* keep opened blocks open */
-  const ul = a => '<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+  const done = (PROFILE.track||{}).done||{}, key = JSON.stringify([E||null,done]); if(!E || key === planDrawn) return; planDrawn = key; /* keep opened blocks open */
+  const ul = a => '<ul>'+a.map(x=>'<li>'+esc(x)+(done[x]?' <span class="okd" aria-label="covered">✓</span>':'')+'</li>').join("")+'</ul>';
   el.innerHTML = '<h2>'+esc(E.title)+'</h2>'+(E.intro?'<p class="pintro">'+esc(E.intro)+'</p>':'')+
     E.blocks.map((b,i)=>'<details class="eblock"'+(i===0?' open':'')+'><summary><span class="no">'+(i+1)+'</span><span class="t"><b>'+esc(b.name)+'</b><span>'+esc(b.sub||"")+'</span></span><span class="arr" aria-hidden="true">›</span></summary>'+ul(b.skills)+'</details>').join("")+
     ((E.every||[]).length?'<div class="panel every"><h3>In every block</h3>'+ul(E.every)+'</div>':'')+
@@ -1166,7 +1185,21 @@ function renderHomework(){
 }
 const LOGS = [["cards","Word cards"],["watch","Watched something"],["listen","Listened to something"],["read","Read something"],["speak","Spoke English"],["write","Wrote in English"],["homework","Did my homework"]];
 var progWeek = 0;
+/* ---------- progress against our plan: PROFILE.track (database) + PROFILE.plan ---------- */
+function renderTrack(){
+  const T = PROFILE.track, E = PROFILE.plan, el = $("track"), B = T && E && E.blocks[(T.block||1)-1];
+  el.hidden = !B; if(!B) return;
+  const D = T.done||{}, n = B.skills.filter(x=>D[x]).length, c = counts(ALL);
+  el.innerHTML = '<span class="eyebrow">Block '+(T.block||1)+' of '+E.blocks.length+'</span><h2>'+esc(B.name)+'</h2>'+
+    (T.goal?'<p class="tgoal"><b>Our goal for this block</b>'+esc(T.goal)+'</p>':'')+
+    '<h3>What we covered: '+n+' of '+B.skills.length+'</h3><div class="tbar"><i style="width:'+(100*n/B.skills.length)+'%"></i></div>'+
+    '<ul>'+B.skills.map(x=>'<li class="'+(D[x]?'on':'')+'"><span class="ck" aria-label="'+(D[x]?'covered':'not yet')+'">'+(D[x]?'✓':'')+'</span><span class="n">'+esc(x)+'</span>'+(D[x]?'<span class="d">'+esc(D[x])+'</span>':'')+'</li>').join("")+'</ul>'+
+    ((T.practise||[]).length?'<h3>'+esc(T.practiseTitle||"To practise now")+'</h3>'+T.practise.map(p=>'<button class="tdo" data-tgo="'+esc(p.go||"cards")+'"><span class="t"><b>'+esc(p.title)+'</b>'+(p.note?'<span>'+esc(p.note)+'</span>':'')+
+      ((p.go||"cards")==="cards"?'<span>'+(c.l+c.k)+' of '+ALL.length+' cards started, '+c.k+' know well</span>':'')+'</span><span class="arr" aria-hidden="true">›</span></button>').join(""):'');
+  el.querySelectorAll("[data-tgo]").forEach(b=>b.addEventListener("click",()=>{ show(b.dataset.tgo); scrollTo(0,0); }));
+}
 function renderProgress(){
+  renderTrack();
   const t = today(), wd = (new Date(t*DAY).getUTCDay()+6)%7, mon = t - wd - 7*progWeek;
   let n = 0;
   $("days").innerHTML = ["M","T","W","T","F","S","S"].map((L,i)=>{

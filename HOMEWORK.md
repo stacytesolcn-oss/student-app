@@ -200,3 +200,6 @@ in advance, vendor master data, tests) and recycle the number / share / amount o
 (red-zone legend only with `zl:1`, on backs). Made-up figures only (public repo).
 "Next lesson" on this page looks up to 120 days ahead (other pages: 8 days, so a long break shows "Not scheduled").
 Pays per lesson, before each lesson: `pack.size` 1 (like Maria); the page shows "Pay before the lesson" instead of a package. Pay button (shared 35 € Stripe link) shows on the front page whenever the next lesson is unpaid.
+`profile.track` = progress against the plan (top of Progress; ticks also show on My plan): `{block:1, goal, done:{"<skill exactly as in plan>":"23 Dec"},
+practiseTitle, practise:[{title, note, go:"cards"|"homework"|"watch"}]}`. After each lesson: add the covered skills with the lesson date and replace
+`practise`. Next block = change `block` and `goal`, keep `done`. `app_profile_patch` replaces the whole `track` key, so send all of it.
